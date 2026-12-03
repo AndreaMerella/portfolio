@@ -451,6 +451,62 @@
         }
     </style>
 
+    <style id="waxtrace-card-anim">
+        /* ── WAXtrace card animated vinyl ─────────────────────────────── */
+        #proj-waxtrace .img-wrap {
+            background: #050505 !important;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .wt-card-scene {
+            width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 14px;
+        }
+        .wt-vinyl-wrap {
+            animation: wt-beat .484s cubic-bezier(.2,.8,.3,1) infinite;
+            filter: drop-shadow(0 0 24px rgba(255,215,0,.35));
+        }
+        .wt-vinyl-wrap svg { width: 180px; height: 180px; overflow: visible; }
+        .wt-vinyl-sheen { transform-origin: 256px 256px; animation: wt-spin 3s linear infinite; }
+        @keyframes wt-beat {
+            0%,100% { transform: scale(1); }
+            50%      { transform: scale(1.072); }
+        }
+        @keyframes wt-spin { to { transform: rotate(360deg); } }
+        .wt-wordmark {
+            display: flex;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            animation: wt-word-beat .968s ease-out infinite;
+        }
+        .wt-wordmark b {
+            font-weight: 900;
+            background: linear-gradient(90deg, #FFD700 0%, #fff8b0 50%, #FFD700 100%);
+            background-size: 200%;
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: wt-shimmer 5s ease-in-out infinite;
+        }
+        .wt-wordmark i {
+            font-style: normal; font-weight: 300;
+            background: linear-gradient(90deg, #d8d8d8 0%, #ffffff 50%, #d8d8d8 100%);
+            background-size: 200%;
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: wt-shimmer 5s ease-in-out infinite .25s;
+        }
+        @keyframes wt-shimmer {
+            0%, 55% { background-position: 100% 0; }
+            100%     { background-position: -50% 0; }
+        }
+        @keyframes wt-word-beat {
+            0%       { filter: drop-shadow(0 0 10px rgba(255,215,0,.55)); }
+            40%, 100% { filter: drop-shadow(0 0 2px rgba(255,215,0,.12)); }
+        }
+    </style>
+
     <!-- JSON-LD Structured Data -->
     <script type="application/ld+json">
     {
@@ -727,9 +783,56 @@
         <!-- WAXTRACE -->
         <div class="project-block group" id="proj-waxtrace">
             <span class="project-sticker" style="background:#e8a020;color:#0c0a08;">VINYL DIGGER</span>
-            <div class="img-wrap" style="background: radial-gradient(135deg, #0e0b06 0%, #1a1200 50%, #0a0800 100%);">
-                <div class="media-target w-full h-full" style="display:flex;align-items:center;justify-content:center;padding:0 24px;">
-                    <img src="assets/images/waxtrace-logo.svg" alt="WAXtrace" style="width:85%;max-width:320px;height:auto;filter:drop-shadow(0 0 18px rgba(232,160,32,0.35));">
+            <div class="img-wrap">
+                <div class="wt-card-scene">
+                    <div class="wt-vinyl-wrap">
+                        <svg viewBox="48 48 416 416" aria-hidden="true">
+                            <defs>
+                                <clipPath id="wtDiscH"><circle cx="256" cy="256" r="193"/></clipPath>
+                                <radialGradient id="wtShineH" cx="256" cy="256" r="193" gradientUnits="userSpaceOnUse">
+                                    <stop offset=".3" stop-color="#fff" stop-opacity="0"/>
+                                    <stop offset=".65" stop-color="#fff" stop-opacity=".2"/>
+                                    <stop offset="1" stop-color="#fff" stop-opacity=".06"/>
+                                </radialGradient>
+                                <filter id="wtSoftH" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
+                            </defs>
+                            <circle cx="256" cy="256" r="200" fill="#050505" stroke="#FFD700" stroke-width="12"/>
+                            <g clip-path="url(#wtDiscH)">
+                                <circle cx="256" cy="256" r="191" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="185" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="179" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="173" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="167" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="161" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="155" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="149" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="143" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="137" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="131" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="125" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="119" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="113" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="107" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="101" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="95" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="89" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="83" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="162" fill="none" stroke="#000" stroke-opacity=".85" stroke-width="3.5"/>
+                                <circle cx="256" cy="256" r="131" fill="none" stroke="#000" stroke-opacity=".85" stroke-width="3.5"/>
+                                <circle cx="256" cy="256" r="101" fill="none" stroke="#000" stroke-opacity=".85" stroke-width="3.5"/>
+                                <g class="wt-vinyl-sheen" filter="url(#wtSoftH)">
+                                    <path d="M256 256L113.3 127.5A192 192 0 0 1 184.1 78.0Z" fill="url(#wtShineH)"/>
+                                    <path d="M256 256L398.7 384.5A192 192 0 0 1 327.9 434.0Z" fill="url(#wtShineH)"/>
+                                </g>
+                                <circle cx="256" cy="256" r="62" fill="#050505"/>
+                            </g>
+                            <g transform="translate(257 257) scale(.86) translate(-257 -257)">
+                                <path d="M118 184L156 330L195 234L234 330L272 184M298 184H396M347 184V330" fill="none" stroke="#050505" stroke-width="50" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                                <path d="M118 184L156 330L195 234L234 330L272 184M298 184H396M347 184V330" fill="none" stroke="#FFD700" stroke-width="36" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="wt-wordmark"><b>WAX</b><i>TRACE</i></div>
                 </div>
             </div>
             <div class="project-content p-6 flex flex-col justify-between h-[210px] relative z-10">
