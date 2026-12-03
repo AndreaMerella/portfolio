@@ -104,8 +104,8 @@
         .grid-cell { border: 0.5px solid rgba(0,0,0,0.04); transition: background-color 0.8s ease; pointer-events: auto; }
         .grid-cell.active { transition: 0s; }
 
-        #custom-cursor { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99999; width: 25px; height: 25px; mix-blend-mode: exclusion; background: #fff; border-radius: 50%; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform-origin: center; transition: background 0.3s, border-radius 0.3s; }
-        .cursor-trail { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 99998; border-radius: 50%; mix-blend-mode: difference; background: #fff; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: opacity 0.3s; }
+        #custom-cursor { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 300000; width: 25px; height: 25px; mix-blend-mode: exclusion; background: #fff; border-radius: 50%; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform-origin: center; transition: background 0.3s, border-radius 0.3s; }
+        .cursor-trail { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 299998; border-radius: 50%; mix-blend-mode: difference; background: #fff; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: opacity 0.3s; }
 
         /* === BESPOKE MODE SWITCHERS UI === */
         .ui-panel { position: fixed; top: 2rem; right: 2rem; z-index: 100; display: flex; gap: 0.5rem; transition: 0.4s; }
