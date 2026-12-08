@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<style>
+  .beat { transform-box: fill-box; transform-origin: center; animation: beat .484s cubic-bezier(.2,.8,.3,1) infinite; }
+  .wt-vinyl-sheen { transform-origin: 256px 256px; animation: spin 3s linear infinite; }
+  .word { animation: glow .968s ease-out infinite; }
+  @keyframes beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.072); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes glow { 0% { filter: drop-shadow(0 0 10px rgba(255,215,0,.55)); } 40%,100% { filter: drop-shadow(0 0 2px rgba(255,215,0,.12)); } }
+  @media (prefers-reduced-motion: reduce) { .beat, .wt-vinyl-sheen, .word { animation: none; } }
+</style>
+<defs><radialGradient id="halo"><stop offset="0" stop-color="#FFD700" stop-opacity=".22"/><stop offset="1" stop-color="#FFD700" stop-opacity="0"/></radialGradient></defs>
+<rect width="1600" height="900" fill="#050505"/>
+<circle cx="800" cy="370" r="330" fill="url(#halo)"/>
+<g transform="translate(800 370) scale(1.05) translate(-256 -256)">
+  <g class="beat">
+<defs>
+                                <clipPath id="wtDiscH"><circle cx="256" cy="256" r="193"/></clipPath>
+                                <radialGradient id="wtShineH" cx="256" cy="256" r="193" gradientUnits="userSpaceOnUse">
+                                    <stop offset=".3" stop-color="#fff" stop-opacity="0"/>
+                                    <stop offset=".65" stop-color="#fff" stop-opacity=".2"/>
+                                    <stop offset="1" stop-color="#fff" stop-opacity=".06"/>
+                                </radialGradient>
+                                <filter id="wtSoftH" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
+                            </defs>
+                            <circle cx="256" cy="256" r="200" fill="#050505" stroke="#FFD700" stroke-width="12"/>
+                            <g clip-path="url(#wtDiscH)">
+                                <circle cx="256" cy="256" r="191" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="185" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="179" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="173" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="167" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="161" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="155" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="149" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="143" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="137" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="131" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="125" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="119" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="113" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="107" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="101" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="95" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="89" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="83" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
+                                <circle cx="256" cy="256" r="162" fill="none" stroke="#000" stroke-opacity=".85" stroke-width="3.5"/>
+                                <circle cx="256" cy="256" r="131" fill="none" stroke="#000" stroke-opacity=".85" stroke-width="3.5"/>
+                                <circle cx="256" cy="256" r="101" fill="none" stroke="#000" stroke-opacity=".85" stroke-width="3.5"/>
+                                <g class="wt-vinyl-sheen" filter="url(#wtSoftH)">
+                                    <path d="M256 256L113.3 127.5A192 192 0 0 1 184.1 78.0Z" fill="url(#wtShineH)"/>
+                                    <path d="M256 256L398.7 384.5A192 192 0 0 1 327.9 434.0Z" fill="url(#wtShineH)"/>
+                                </g>
+                                <circle cx="256" cy="256" r="62" fill="#050505"/>
+                            </g>
+                            <g transform="translate(257 257) scale(.86) translate(-257 -257)">
+                                <path d="M118 184L156 330L195 234L234 330L272 184M298 184H396M347 184V330" fill="none" stroke="#050505" stroke-width="50" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                                <path d="M118 184L156 330L195 234L234 330L272 184M298 184H396M347 184V330" fill="none" stroke="#FFD700" stroke-width="36" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3"/>
+                            </g>
+                        
+  </g>
+</g>
+<g class="word" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="64" letter-spacing="10" text-anchor="middle">
+  <text x="800" y="745"><tspan font-weight="900" fill="#FFD700">WAX</tspan><tspan font-weight="300" fill="#ececec">TRACE</tspan></text>
+</g>
+</svg>

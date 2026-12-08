@@ -57,7 +57,7 @@
       role: "Concept, audio & development",
       stack: "PWA · Audio analysis · Recognition API",
       url: "https://waxtrace.nl", urlLabel: "waxtrace.nl",
-      media: { kind: "logo", src: "media/waxtrace-logo.svg", alt: "WAXtrace logo" },
+      media: { kind: "img", src: "media/waxtrace.svg", alt: "WAXtrace vinyl logo", bg: "#050505" },
       body: [
         "Built for DJs and diggers in the record shop: identify any record by listening to it, detect its BPM and musical key on the Camelot wheel, and keep everything in a personal crate.",
         "When nothing matches — white labels, test pressings, unreleased tracks — WAXtrace saves the fingerprint to your crate anyway."
@@ -318,10 +318,12 @@
     function build() {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       master = ctx.createGain(); master.gain.value = 0;
-      const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -20; comp.knee.value = 14; comp.ratio.value = 6; comp.attack.value = 0.002; comp.release.value = 0.2;
+      const soften = ctx.createBiquadFilter(); soften.type = "highshelf"; soften.frequency.value = 5000; soften.gain.value = -6;
       analyser = ctx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0.7;
       timeData = new Float32Array(analyser.fftSize);
-      master.connect(comp).connect(analyser).connect(ctx.destination);
+      master.connect(soften).connect(comp).connect(analyser).connect(ctx.destination);
       verb = ctx.createConvolver(); verb.buffer = impulse();
       verbGain = ctx.createGain(); verb.connect(verbGain).connect(master);
 
@@ -374,7 +376,7 @@
       if (on) ctx.resume();
       const t = ctx.currentTime;
       master.gain.cancelScheduledValues(t);
-      master.gain.setTargetAtTime(on ? 0.9 : 0, t, on ? 0.3 : 0.12);
+      master.gain.setTargetAtTime(on ? 0.75 : 0, t, on ? 0.3 : 0.12);
       if (!on) setTimeout(() => { if (!on) ctx.suspend(); }, 900);
     }
     const ready = () => ctx && on;
@@ -411,7 +413,7 @@
       if (!ready()) return;
       const t = ctx.currentTime, ed = edition(), f = noteHz(step, 220);
       if (ed === "day") {
-        [1, 2, 3.01].forEach((m, i) => osc("sine", f * m, t, 1.8 - i * 0.4, 0.12 * vel / (i + 1)));
+        [1, 2, 3].forEach((m, i) => osc("sine", f * m, t, 1.6 - i * 0.45, 0.1 * vel / Math.pow(i + 1, 1.6)));
       } else if (ed === "loud") {
         // Rubber-band pluck: a springy sine plus a short thwack an octave down.
         boing(f, t, 0.55, 0.2 * vel, 0.3, 14);
@@ -427,9 +429,11 @@
     }
     // A tick: hover feedback. Walks up and down the scale like a finger on strings.
     let walk = 4, dir = 1, lastTick = 0;
+    let quietUntil = 0;
     function tick(step = null, vel = 0.35) {
       if (!ready()) return;
       const now = performance.now();
+      if (now < quietUntil) return;
       if (now - lastTick < 45) return;
       lastTick = now;
       if (step === null) { walk += dir; if (walk > 11 || walk < 2) dir *= -1; step = walk; }
@@ -479,6 +483,26 @@
         });
       }
     }
+    // Page turn: a soft swish and one quiet note, used when a case study opens or changes.
+    let lastPage = 0;
+    function page(step = 0) {
+      if (!ready()) return;
+      const now = performance.now();
+      if (now - lastPage < 250) return;
+      lastPage = now; quietUntil = now + 350;
+      const t = ctx.currentTime, ed = edition();
+      const n = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+      n.buffer = ctx.createBuffer(1, ctx.sampleRate * 0.4, ctx.sampleRate);
+      const d = n.buffer.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      bp.type = "bandpass"; bp.Q.value = 1.2;
+      bp.frequency.setValueAtTime(500, t); bp.frequency.exponentialRampToValueAtTime(2200, t + 0.28);
+      env(g, t, 0.035, 0.34, 0.06);
+      n.connect(bp).connect(g); g.connect(master); n.start(t); n.stop(t + 0.4);
+      const f = noteHz(step % 5 + 5, 220) / 2;
+      if (ed === "loud") boing(f * 2, t + 0.05, 0.4, 0.09, 0.2, 10);
+      else if (ed === "night") { const o = osc("triangle", f, t + 0.05, 1.2, 0.06); osc("sine", f * 2, t + 0.05, 0.9, 0.025); }
+      else { osc("sine", f * 2, t + 0.05, 1.1, 0.06); osc("sine", f * 4, t + 0.05, 0.5, 0.015); }
+    }
     // Edition change: a short transition gesture in the new voice.
     function shift(ed) {
       voice(ed);
@@ -495,7 +519,7 @@
       scrubFilter.frequency.setTargetAtTime(300 + pos * 2400, t, 0.1);
     }
     function wave() { if (!ready()) return null; analyser.getFloatTimeDomainData(timeData); return timeData; }
-    return { setOn, drone, tune, pluck, tick, word, shift, scrubTo, wave, get on() { return on; } };
+    return { setOn, drone, tune, pluck, tick, page, word, shift, scrubTo, wave, get on() { return on; } };
   })();
 
   const soundBtn = $("#sound");
@@ -742,7 +766,7 @@
     csPanel.focus({ preventScroll: true });
     if (push) history.pushState({ cs: id }, "", `#case-${id}`);
     document.title = `${p.fullTitle || p.title} — Andrea Merella`;
-    Audio.pluck(i % 10, 0.6);
+    Audio.page(i);
   }
   function closeCase(push = true) {
     if (!cs.classList.contains("is-open")) return;
