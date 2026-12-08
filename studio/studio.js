@@ -243,7 +243,7 @@
   const featuredEl = $("#featured");
   featuredEl.innerHTML = FEATURED.map((id) => {
     const p = byId[id];
-    return `<a class="feat reveal" href="#work/${p.id}" data-open="${p.id}">
+    return `<a class="feat reveal" href="#case-${p.id}" data-open="${p.id}">
       <div class="frame">${mediaHTML(p, { autoplay: p.media.kind === "video" })}</div>
       <span class="cta mono">Case study →</span>
       <div class="cap"><div><h3>${p.title}</h3><p>${p.lede}</p></div><span class="mono mute">${p.type}</span></div>
@@ -253,7 +253,7 @@
   const indexEl = $("#index");
   indexEl.innerHTML = PROJECTS.map((p, i) => `
     <li class="row${FEATURED.includes(p.id) ? " is-feat" : ""}" data-tags="${p.tags.join(" ")}" style="--accent:${p.accent}">
-      <a href="#work/${p.id}" data-open="${p.id}" data-i="${i}">
+      <a href="#case-${p.id}" data-open="${p.id}" data-i="${i}">
         <span class="n mono">${pad2(i + 1)}</span>
         <h3>${p.title}</h3>
         <span class="thumb">${mediaHTML(p)}</span>
@@ -529,7 +529,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     CASE STUDY OVERLAY (deep-linkable: #work/<id>)
+     CASE STUDY OVERLAY (deep-linkable: #case-<id>)
      ------------------------------------------------------------------------ */
   const cs = $("#cs"), csPanel = $("#cs-panel"), csBody = $("#cs-body");
   let lastFocus = null;
@@ -564,7 +564,7 @@
     document.body.classList.add("is-locked");
     csPanel.scrollTop = 0;
     csPanel.focus({ preventScroll: true });
-    if (push) history.pushState({ cs: id }, "", `#work/${id}`);
+    if (push) history.pushState({ cs: id }, "", `#case-${id}`);
     document.title = `${p.fullTitle || p.title} — Andrea Merella`;
     Audio.pluck(i % 10, 0.6);
   }
@@ -595,7 +595,7 @@
     }
   });
   function fromHash() {
-    const m = location.hash.match(/^#work\/([\w-]+)/);
+    const m = location.hash.match(/^#case-([\w-]+)/);
     if (m) openCase(m[1], false); else closeCase(false);
   }
   addEventListener("popstate", fromHash);
