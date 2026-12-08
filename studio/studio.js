@@ -230,7 +230,7 @@
     if (m.kind === "logo") {
       return `<div class="logo-plate"><img src="${m.src}" alt="${m.alt}" loading="lazy"></div>`;
     }
-    return `<div class="plate" style="--accent:${p.accent}">
+    return `<div class="plate" style="--pc:${p.accent}">
       <div class="p-top mono"><span>${m.label}</span><span>${pad2(PROJECTS.indexOf(p) + 1)}</span></div>
       ${waveSVG(p)}
       <div class="p-name">${m.name}</div>
@@ -252,7 +252,7 @@
 
   const indexEl = $("#index");
   indexEl.innerHTML = PROJECTS.map((p, i) => `
-    <li class="row${FEATURED.includes(p.id) ? " is-feat" : ""}" data-tags="${p.tags.join(" ")}" style="--accent:${p.accent}">
+    <li class="row${FEATURED.includes(p.id) ? " is-feat" : ""}" data-tags="${p.tags.join(" ")}" style="--rowc:${p.accent}; --accent-row:color-mix(in srgb, ${p.accent} 45%, #f6f4ee)">
       <a href="#case-${p.id}" data-open="${p.id}" data-i="${i}">
         <span class="n mono">${pad2(i + 1)}</span>
         <h3>${p.title}</h3>
@@ -280,56 +280,79 @@
   });
 
   /* ------------------------------------------------------------------------
-     AUDIO ENGINE (opt-in)
+     EDITIONS — Day / Night / Loud. Same structure, different voice:
+     colours, type accents and the sound palette all change together.
+     ------------------------------------------------------------------------ */
+  const EDITIONS = ["day", "night", "loud"];
+  const root = document.documentElement;
+  const edition = () => root.dataset.edition || "day";
+  const THEME_COLOR = { day: "#f4f2ed", night: "#0e0e0d", loud: "#0044ff" };
+
+  /* ------------------------------------------------------------------------
+     AUDIO ENGINE (opt-in). Every voice is shaped by the current edition:
+       day   — glassy sine bells, bright and clean
+       night — warm triangle plucks in a big reverb, dark drone
+       loud  — punchy square/saw, pitch-swept "boings", wobble bass
      ------------------------------------------------------------------------ */
   const Audio = (() => {
-    let ctx = null, master, droneBus, filter, analyser, verb, timeData, oscs = [];
+    let ctx = null, master, droneBus, filter, analyser, verb, verbGain, timeData, oscs = [], lfoGain, scrub, scrubFilter;
     let on = false;
-    // A minor pentatonic across a few octaves: friendly in any order.
-    const SCALE = [0, 3, 5, 7, 10];
+    const SCALE = [0, 3, 5, 7, 10]; // minor pentatonic: friendly in any order
     const noteHz = (step, base = 220) => base * Math.pow(2, (SCALE[((step % 5) + 5) % 5] + 12 * Math.floor(step / 5)) / 12);
+    const DRONE = {
+      day:   { types: ["sine", "sine", "triangle", "sine"], f: [110, 110.6, 164.8, 220], cutoff: 1400, lfo: 300, verb: 0.45 },
+      night: { types: ["sawtooth", "sawtooth", "sawtooth", "sine"], f: [55, 55.33, 82.41, 110], cutoff: 420, lfo: 180, verb: 0.35 },
+      loud:  { types: ["square", "sawtooth", "square", "sine"], f: [55, 55.5, 110, 55], cutoff: 600, lfo: 520, verb: 0.15 }
+    };
 
     function impulse(seconds = 2.8, decay = 3) {
       const len = ctx.sampleRate * seconds, buf = ctx.createBuffer(2, len, ctx.sampleRate);
-      for (let c = 0; c < 2; c++) {
-        const d = buf.getChannelData(c);
-        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
-      }
+      for (let c = 0; c < 2; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
       return buf;
+    }
+    function noiseBuffer() {
+      const b = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      return b;
     }
     function build() {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
       master = ctx.createGain(); master.gain.value = 0;
-      const comp = ctx.createDynamicsCompressor();
-      comp.threshold.value = -18; comp.ratio.value = 4;
+      const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 4;
       analyser = ctx.createAnalyser(); analyser.fftSize = 1024; analyser.smoothingTimeConstant = 0.7;
       timeData = new Float32Array(analyser.fftSize);
       master.connect(comp).connect(analyser).connect(ctx.destination);
-
       verb = ctx.createConvolver(); verb.buffer = impulse();
-      const verbGain = ctx.createGain(); verbGain.gain.value = 0.35;
-      verb.connect(verbGain).connect(master);
+      verbGain = ctx.createGain(); verb.connect(verbGain).connect(master);
 
-      // Drone: detuned saws + sub sine through a resonant low-pass.
       droneBus = ctx.createGain(); droneBus.gain.value = 0;
-      filter = ctx.createBiquadFilter(); filter.type = "lowpass"; filter.frequency.value = 420; filter.Q.value = 6;
+      filter = ctx.createBiquadFilter(); filter.type = "lowpass"; filter.Q.value = 6;
       droneBus.connect(filter); filter.connect(master); filter.connect(verb);
-      [[55, "sawtooth", 0.16], [55 * 1.006, "sawtooth", 0.16], [82.41, "sawtooth", 0.07], [110, "sine", 0.22]].forEach(([f, type, g]) => {
-        const o = ctx.createOscillator(), og = ctx.createGain();
-        o.type = type; o.frequency.value = f; og.gain.value = g;
+      [0.16, 0.16, 0.07, 0.22].forEach((g) => {
+        const o = ctx.createOscillator(), og = ctx.createGain(); og.gain.value = g;
         o.connect(og).connect(droneBus); o.start(); oscs.push(o);
       });
-      // Slow LFO on the filter keeps the drone alive.
-      const lfo = ctx.createOscillator(), lfoGain = ctx.createGain();
-      lfo.frequency.value = 0.07; lfoGain.gain.value = 180;
+      const lfo = ctx.createOscillator(); lfoGain = ctx.createGain(); lfo.frequency.value = 0.07;
       lfo.connect(lfoGain).connect(filter.frequency); lfo.start();
-      // Air: band-passed noise.
-      const nb = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), nd = nb.getChannelData(0);
-      for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
-      const noise = ctx.createBufferSource(); noise.buffer = nb; noise.loop = true;
+      const air = ctx.createBufferSource(); air.buffer = noiseBuffer(); air.loop = true;
       const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 3200; bp.Q.value = 0.8;
-      const ng = ctx.createGain(); ng.gain.value = 0.018;
-      noise.connect(bp).connect(ng).connect(droneBus); noise.start();
+      const ag = ctx.createGain(); ag.gain.value = 0.016;
+      air.connect(bp).connect(ag).connect(droneBus); air.start();
+
+      // Scroll scrub: band-passed noise whose level follows scroll speed, like tape under a playhead.
+      const sn = ctx.createBufferSource(); sn.buffer = noiseBuffer(); sn.loop = true;
+      scrubFilter = ctx.createBiquadFilter(); scrubFilter.type = "bandpass"; scrubFilter.Q.value = 6; scrubFilter.frequency.value = 900;
+      scrub = ctx.createGain(); scrub.gain.value = 0;
+      sn.connect(scrubFilter).connect(scrub).connect(master); sn.start();
+      voice(edition());
+    }
+    function voice(ed) {
+      if (!ctx) return;
+      const d = DRONE[ed] || DRONE.day, t = ctx.currentTime;
+      oscs.forEach((o, i) => { o.type = d.types[i]; o.frequency.setTargetAtTime(d.f[i], t, 0.4); });
+      filter.frequency.setTargetAtTime(d.cutoff, t, 0.3);
+      lfoGain.gain.setTargetAtTime(d.lfo, t, 0.3);
+      verbGain.gain.setTargetAtTime(d.verb, t, 0.3);
     }
     function setOn(v) {
       on = v;
@@ -338,60 +361,152 @@
       if (on) ctx.resume();
       const t = ctx.currentTime;
       master.gain.cancelScheduledValues(t);
-      master.gain.setTargetAtTime(on ? 0.9 : 0, t, on ? 0.4 : 0.15);
+      master.gain.setTargetAtTime(on ? 0.9 : 0, t, on ? 0.3 : 0.12);
       if (!on) setTimeout(() => { if (!on) ctx.suspend(); }, 900);
     }
-    function drone(level) {
-      if (!ctx || !on) return;
-      droneBus.gain.setTargetAtTime(level * 0.22, ctx.currentTime, 0.6);
+    const ready = () => ctx && on;
+    function env(g, t, peak, dur, attack = 0.006) {
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(peak, t + attack);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     }
+    function osc(type, f, t, dur, peak, dest = [master, verb], attack) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f, t); env(g, t, peak, dur, attack);
+      o.connect(g); dest.forEach((d) => g.connect(d)); o.start(t); o.stop(t + dur + 0.05);
+      return o;
+    }
+    function drone(level) { if (ready()) droneBus.gain.setTargetAtTime(level * (edition() === "loud" ? 0.12 : 0.2), ctx.currentTime, 0.6); }
     function tune(nx, ny) {
-      if (!ctx || !on) return;
-      const t = ctx.currentTime;
-      filter.frequency.setTargetAtTime(160 + Math.pow(nx, 2) * 2600, t, 0.12);
+      if (!ready()) return;
+      const t = ctx.currentTime, base = DRONE[edition()].cutoff;
+      filter.frequency.setTargetAtTime(base * 0.4 + Math.pow(nx, 2) * 2600, t, 0.12);
       filter.Q.setTargetAtTime(2 + (1 - ny) * 14, t, 0.2);
     }
+    // A note: the main musical gesture (hero clicks, opening a case study, keys).
     function pluck(step, vel = 1) {
-      if (!ctx || !on) return;
-      const t = ctx.currentTime, f = noteHz(step, 220);
-      const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter();
-      o.type = "triangle"; o2.type = "sine"; o.frequency.value = f; o2.frequency.value = f * 2.001;
-      lp.type = "lowpass"; lp.frequency.setValueAtTime(5200, t); lp.frequency.exponentialRampToValueAtTime(600, t + 1.4);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22 * vel, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.2);
-      o.connect(lp); o2.connect(lp); lp.connect(g); g.connect(master); g.connect(verb);
-      o.start(t); o2.start(t); o.stop(t + 2.3); o2.stop(t + 2.3);
+      if (!ready()) return;
+      const t = ctx.currentTime, ed = edition(), f = noteHz(step, 220);
+      if (ed === "day") {
+        [1, 2, 3.01].forEach((m, i) => osc("sine", f * m, t, 1.8 - i * 0.4, 0.12 * vel / (i + 1)));
+      } else if (ed === "loud") {
+        const o = osc("square", f / 2, t, 0.5, 0.09 * vel, [master]);
+        o.frequency.exponentialRampToValueAtTime(f, t + 0.08);
+        osc("sine", f / 4, t, 0.4, 0.2 * vel, [master]);
+      } else {
+        const lp = ctx.createBiquadFilter(), g = ctx.createGain();
+        lp.type = "lowpass"; lp.frequency.setValueAtTime(5200, t); lp.frequency.exponentialRampToValueAtTime(600, t + 1.4);
+        env(g, t, 0.22 * vel, 2.2, 0.008);
+        [f, f * 2.001].forEach((ff, i) => { const o = ctx.createOscillator(); o.type = i ? "sine" : "triangle"; o.frequency.value = ff; o.connect(lp); o.start(t); o.stop(t + 2.3); });
+        lp.connect(g); g.connect(master); g.connect(verb);
+      }
     }
-    function tick(step, vel = 0.35) {
-      if (!ctx || !on) return;
-      const t = ctx.currentTime, f = noteHz(step, 440);
-      const o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = "sine"; o.frequency.value = f;
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12 * vel, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.5);
-      o.connect(g); g.connect(master); g.connect(verb);
-      o.start(t); o.stop(t + 0.55);
+    // A tick: hover feedback. Walks up and down the scale like a finger on strings.
+    let walk = 4, dir = 1, lastTick = 0;
+    function tick(step = null, vel = 0.35) {
+      if (!ready()) return;
+      const now = performance.now();
+      if (now - lastTick < 45) return;
+      lastTick = now;
+      if (step === null) { walk += dir; if (walk > 11 || walk < 2) dir *= -1; step = walk; }
+      const t = ctx.currentTime, ed = edition(), f = noteHz(step, 440);
+      if (ed === "day") { osc("sine", f, t, 0.6, 0.09 * vel); osc("sine", f * 2, t, 0.25, 0.03 * vel); }
+      else if (ed === "loud") { const o = osc("triangle", f * 2, t, 0.18, 0.12 * vel, [master]); o.frequency.exponentialRampToValueAtTime(f, t + 0.04); }
+      else osc("sine", f, t, 0.5, 0.12 * vel);
     }
-    function wave() {
-      if (!ctx || !on) return null;
-      analyser.getFloatTimeDomainData(timeData);
-      return timeData;
+    // Signature sounds for the two hero words.
+    function word(which) {
+      if (!ready()) return;
+      const t = ctx.currentTime, ed = edition();
+      if (ed === "day") {
+        const chord = which === "sound" ? [523.25, 659.25, 783.99, 1046.5] : [880, 1318.51];
+        chord.forEach((f, i) => osc("sine", f, t + i * 0.035, 1.8, 0.05));
+      } else if (ed === "loud") {
+        const o = osc("sine", which === "sound" ? 150 : 1200, t, 0.4, 0.35, [master]);
+        o.frequency.exponentialRampToValueAtTime(which === "sound" ? 600 : 600, t + (which === "sound" ? 0.15 : 0.1));
+      } else {
+        const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
+        o.type = "sawtooth"; o.frequency.value = which === "sound" ? 40 : 65; lp.type = "lowpass";
+        const r = which === "sound" ? 0.25 : 0.1;
+        [100, 900, 100, 900, 100].forEach((v, i) => lp.frequency.linearRampToValueAtTime(v, t + i * r));
+        env(g, t, 0.22, r * 4.4, 0.03);
+        o.connect(lp).connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + r * 4.5);
+      }
     }
-    return { setOn, drone, tune, pluck, tick, wave, get on() { return on; } };
+    // Edition change: a short transition gesture in the new voice.
+    function shift(ed) {
+      voice(ed);
+      if (!ready()) return;
+      const t = ctx.currentTime;
+      if (ed === "day") { const o = osc("sine", 880, t, 0.6, 0.1); o.frequency.linearRampToValueAtTime(1760, t + 0.4); }
+      else if (ed === "night") { const o = osc("triangle", 220, t, 0.9, 0.16); o.frequency.exponentialRampToValueAtTime(110, t + 0.5); }
+      else { const o = osc("square", 120, t, 0.35, 0.12, [master]); o.frequency.exponentialRampToValueAtTime(50, t + 0.3); osc("sine", 1200, t + 0.05, 0.25, 0.08, [master]); }
+    }
+    function scrubTo(speed, pos) {
+      if (!ready()) return;
+      const t = ctx.currentTime;
+      scrub.gain.setTargetAtTime(Math.min(0.09, speed * 0.0016), t, 0.05);
+      scrubFilter.frequency.setTargetAtTime(300 + pos * 2400, t, 0.1);
+    }
+    function wave() { if (!ready()) return null; analyser.getFloatTimeDomainData(timeData); return timeData; }
+    return { setOn, drone, tune, pluck, tick, word, shift, scrubTo, wave, get on() { return on; } };
   })();
 
   const soundBtn = $("#sound");
+  const hint = $("#hint");
   function setSound(v) {
     Audio.setOn(v);
     soundBtn.setAttribute("aria-pressed", v);
     $(".lbl", soundBtn).textContent = v ? "Sound on" : "Sound off";
-    $("#hint").textContent = v ? "Move to tune the filter · Click to play" : "Move to tune the signal · Turn sound on to play it";
-    if (v) { Audio.drone(heroVisible ? 1 : 0); Audio.pluck(5, 0.7); }
+    hint.textContent = v
+      ? (finePointer ? "Move to tune · Click to play · Keys A–K play notes" : "Drag to tune · Tap to play")
+      : "Move to tune the signal · Tap “sound” to switch it on";
+    if (v) { Audio.drone(heroVisible ? 1 : 0); setTimeout(() => Audio.word("sound"), 60); }
   }
   soundBtn.addEventListener("click", () => setSound(!Audio.on));
 
+  function setEdition(ed, { sound = true } = {}) {
+    if (!EDITIONS.includes(ed)) return;
+    root.dataset.edition = ed;
+    try { localStorage.setItem("am-edition", ed); } catch (_) {}
+    $$("#editions button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.ed === ed));
+    $('meta[name="theme-color"]').setAttribute("content", THEME_COLOR[ed]);
+    readFieldColors();
+    if (sound) Audio.shift(ed);
+  }
+  $("#editions").addEventListener("click", (e) => { const b = e.target.closest("[data-ed]"); if (b) setEdition(b.dataset.ed); });
+
+  /* ------------------------------------------------------------------------
+     THE TWO WORDS — "sound" switches the sound on and sings,
+     "systems" cycles the edition. Both stretch their letters when touched.
+     ------------------------------------------------------------------------ */
+  function stretch(el) {
+    if (reduceMotion || el._busy) return;
+    el._busy = true;
+    const start = performance.now();
+    (function step(now) {
+      const k = (now - start) / 900;
+      if (k >= 1) { el.style.removeProperty("--w"); setTimeout(() => { el._busy = false; }, 400); return; }
+      const w = 118 + Math.sin(k * Math.PI * 5) * 40 * Math.pow(1 - k, 2);
+      el.style.setProperty("--w", `${Math.max(62, Math.min(125, w)).toFixed(1)}%`);
+      requestAnimationFrame(step);
+    })(start);
+  }
+  $$(".word").forEach((w) => {
+    w.addEventListener("pointerenter", () => { if (w._busy) return; stretch(w); Audio.word(w.dataset.word); });
+    w.addEventListener("click", (e) => {
+      e.stopPropagation();
+      w._busy = false; stretch(w);
+      if (w.dataset.word === "sound") {
+        if (!Audio.on) setSound(true); else Audio.word("sound");
+      } else {
+        setEdition(EDITIONS[(EDITIONS.indexOf(edition()) + 1) % EDITIONS.length]);
+      }
+    });
+  });
+
   /* ------------------------------------------------------------------------
      HERO SIGNAL FIELD
-     Horizontal signal lines, bent by the cursor, a travelling ripple on click,
-     and — when sound is on — the actual output waveform.
      ------------------------------------------------------------------------ */
   const canvas = $("#field");
   const ctx2d = canvas.getContext("2d");
@@ -400,15 +515,27 @@
   const mouse = { x: 0.62, y: 0.6, tx: 0.62, ty: 0.6, active: false };
   const pulses = [];
   let heroVisible = true, t0 = performance.now();
+  const field = { ink: [20, 20, 20], hot: "#2433ff" };
 
+  function readFieldColors() {
+    const cs = getComputedStyle(hero);
+    const probe = document.createElement("i");
+    probe.style.color = cs.getPropertyValue("--ink").trim();
+    hero.appendChild(probe);
+    field.ink = getComputedStyle(probe).color.match(/\d+(\.\d+)?/g).slice(0, 3).map(Number);
+    probe.remove();
+    field.hot = cs.getPropertyValue("--hot").trim() || "#ff4a1c";
+  }
   function resize() {
     DPR = Math.min(devicePixelRatio || 1, 2);
     W = hero.clientWidth; H = hero.clientHeight;
     canvas.width = W * DPR; canvas.height = H * DPR;
     LINES = W < 700 ? 26 : 44;
   }
-  addEventListener("resize", resize);
-  resize();
+  // Resize on width changes only: mobile toolbars changing height must not jolt the field.
+  let lastW = 0;
+  addEventListener("resize", () => { if (hero.clientWidth !== lastW || Math.abs(hero.clientHeight - H) > 160) { lastW = hero.clientWidth; resize(); } });
+  resize(); lastW = W; readFieldColors();
 
   hero.addEventListener("pointermove", (e) => {
     const r = hero.getBoundingClientRect();
@@ -416,13 +543,27 @@
     Audio.tune(mouse.tx, mouse.ty);
   });
   hero.addEventListener("pointerleave", () => { mouse.active = false; });
+  function ripple(x, y, step) {
+    pulses.push({ x, y, t: performance.now() });
+    if (pulses.length > 6) pulses.shift();
+    Audio.pluck(step);
+  }
   hero.addEventListener("pointerdown", (e) => {
     if (e.target.closest("a,button")) return;
     const r = hero.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    pulses.push({ x, y, t: performance.now() });
-    if (pulses.length > 6) pulses.shift();
-    Audio.pluck(Math.round(x * 9) + Math.round((1 - y) * 3));
+    ripple(x, y, Math.round(x * 9) + Math.round((1 - y) * 3));
+  });
+
+  // Computer keyboard as an instrument (only while sound is on).
+  const KEYS = "asdfghjk";
+  addEventListener("keydown", (e) => {
+    if (!Audio.on || e.repeat || e.metaKey || e.ctrlKey || e.altKey || cs.classList.contains("is-open")) return;
+    if (e.target.closest("input, textarea, [contenteditable]")) return;
+    const i = KEYS.indexOf(e.key.toLowerCase());
+    if (i < 0) return;
+    if (heroVisible) ripple(0.15 + i * 0.1, 0.55 + Math.sin(i) * 0.15, i + 3);
+    else Audio.pluck(i + 3);
   });
 
   function drawField(now) {
@@ -430,52 +571,39 @@
     mouse.x += (mouse.tx - mouse.x) * 0.08; mouse.y += (mouse.ty - mouse.y) * 0.08;
     ctx2d.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx2d.clearRect(0, 0, W, H);
-
-    const top = H * 0.2, bottom = H * 0.96, span = bottom - top;
-    const gap = span / (LINES - 1);
+    const [r, g, b] = field.ink;
+    const loud = edition() === "loud";
+    const top = H * 0.2, bottom = H * 0.96, gap = (bottom - top) / (LINES - 1);
     const step = W < 700 ? 6 : 5;
     const audio = Audio.wave();
-    const mx = mouse.x * W, my = mouse.y * H;
-    const hover = mouse.active ? 1 : 0.45;
+    const mx = mouse.x * W, my = mouse.y * H, hover = mouse.active ? 1 : 0.45;
     let hot = -1, hotD = 1e9;
     for (let i = 0; i < LINES; i++) { const d = Math.abs(top + i * gap - my); if (d < hotD) { hotD = d; hot = i; } }
 
     for (let i = 0; i < LINES; i++) {
-      const by = top + i * gap;
-      const li = i / (LINES - 1);
+      const by = top + i * gap, li = i / (LINES - 1);
       const dyM = (by - my) / (H * 0.22);
-      const lineInfluence = Math.exp(-dyM * dyM) * hover;
+      const inf = Math.exp(-dyM * dyM) * hover;
       const isHot = i === hot && mouse.active;
       ctx2d.beginPath();
       for (let x = 0; x <= W + step; x += step) {
-        const nx = x / W;
-        const env = Math.pow(Math.sin(Math.PI * nx), 1.6);
+        const nx = x / W, env = Math.pow(Math.sin(Math.PI * nx), 1.6);
         let y = Math.sin(nx * 7 + t * 0.6 + i * 0.35) * 2.2 + Math.sin(nx * 23 - t * 1.1 + i * 0.9) * 1.1;
-        // Cursor: a gaussian lens that pulls a travelling wave out of the lines.
         const dx = (x - mx) / (W * 0.16);
-        const lens = Math.exp(-dx * dx) * lineInfluence;
-        y += Math.sin(x * 0.045 - t * 5 + i * 0.25) * 26 * lens;
-        // Click ripples.
+        y += Math.sin(x * 0.045 - t * 5 + i * 0.25) * 26 * Math.exp(-dx * dx) * inf;
         for (const p of pulses) {
-          const age = (now - p.t) / 1000;
-          const d = Math.hypot(x - p.x * W, by - p.y * H);
-          const front = age * 620;
-          const k = Math.exp(-Math.pow((d - front) / 50, 2)) * Math.exp(-age * 1.6);
-          y += Math.sin(d * 0.08 - age * 18) * 22 * k;
+          const age = (now - p.t) / 1000, d = Math.hypot(x - p.x * W, by - p.y * H);
+          y += Math.sin(d * 0.08 - age * 18) * 22 * Math.exp(-Math.pow((d - age * 620) / 50, 2)) * Math.exp(-age * 1.6);
         }
-        if (audio) {
-          const ai = Math.floor(((nx + li * 0.13) % 1) * (audio.length - 1));
-          y += audio[ai] * 70 * env * (0.35 + lineInfluence);
-        }
+        if (audio) y += audio[Math.floor(((nx + li * 0.13) % 1) * (audio.length - 1))] * 70 * env * (0.35 + inf);
         y *= env * (0.55 + li * 0.6);
         if (x === 0) ctx2d.moveTo(x, by + y); else ctx2d.lineTo(x, by + y);
       }
-      const a = 0.08 + li * 0.2 + lineInfluence * 0.35;
-      ctx2d.strokeStyle = isHot ? "rgba(255,74,28,0.95)" : `rgba(236,233,226,${Math.min(a, 0.7).toFixed(3)})`;
-      ctx2d.lineWidth = isHot ? 1.4 : 1;
+      const a = Math.min((loud ? 0.22 : 0.1) + li * 0.22 + inf * 0.35, 0.75);
+      ctx2d.strokeStyle = isHot ? field.hot : `rgba(${r},${g},${b},${a.toFixed(3)})`;
+      ctx2d.lineWidth = isHot ? (loud ? 3 : 1.6) : (loud ? 1.4 : 1);
       ctx2d.stroke();
     }
-    // Drop old pulses.
     while (pulses.length && now - pulses[0].t > 3500) pulses.shift();
   }
 
@@ -606,15 +734,21 @@
      ------------------------------------------------------------------------ */
   const clock = $("#clock");
   const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit" });
-  const tickClock = () => { clock.textContent = `AMS ${fmt.format(new Date())}`; };
+  const tickClock = () => { clock.textContent = `${fmt.format(new Date())} local time`; };
   tickClock(); setInterval(tickClock, 15000);
 
   // Scroll position as SMPTE timecode at 25 fps: the page is a timeline.
   const tc = $("#tc"), nav = $("#nav");
   const sections = $$("main section[id]");
   const navLinks = $$(".nav-links a");
+  let lastY = scrollY, lastT = performance.now(), scrubIdle = 0;
   function onScroll() {
     const y = scrollY;
+    const now = performance.now(), speed = Math.abs(y - lastY) / Math.max(16, now - lastT) * 16;
+    lastY = y; lastT = now;
+    const maxY = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    Audio.scrubTo(speed, y / maxY);
+    clearTimeout(scrubIdle); scrubIdle = setTimeout(() => Audio.scrubTo(0, y / maxY), 90);
     nav.classList.toggle("is-scrolled", y > 40);
     tc.classList.toggle("is-hidden", y < innerHeight * 0.75);
     const frames = Math.floor(y / 4);
@@ -677,5 +811,13 @@
   const vio = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }));
   $$(".feat video").forEach((v) => vio.observe(v));
 
+  // Every link and button answers with a note when sound is on (rows and words have their own).
+  document.addEventListener("pointerover", (e) => {
+    const el = e.target.closest("a, button, .svc");
+    if (!el || el.contains(e.relatedTarget) || el.closest("#index") || el.classList.contains("word")) return;
+    Audio.tick();
+  });
+
+  setEdition(edition(), { sound: false });
   requestAnimationFrame(() => document.documentElement.classList.add("is-ready"));
 })();

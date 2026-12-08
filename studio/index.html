@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-edition="day">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,8 +7,8 @@
   <meta name="claude:search" content="A dark, editorial portfolio site for an audio specialist and creative developer. Visitors browse featured projects, filter a project index with hover previews and open full case studies. The hero is a field of signal lines that bends under the cursor and becomes a playable synth when sound is turned on. Studio-style personal website.">
   <meta name="description" content="Andrea Merella is an audio specialist and creative developer in Amsterdam. Sound design, interactive web experiences and full-stack products.">
   <link rel="canonical" href="https://andreamerella.com/studio/">
-  <meta name="theme-color" content="#0d0d0c">
-  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#f4f2ed">
+  <meta name="color-scheme" content="light dark">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://andreamerella.com/studio/">
@@ -22,8 +22,8 @@
   <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96.png">
   <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 
-  <link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try { var e = localStorage.getItem("am-edition"); if (e === "day" || e === "night" || e === "loud") document.documentElement.dataset.edition = e; } catch (_) {}</script>
   <link rel="stylesheet" href="studio.css">
 
   <script type="application/ld+json">
@@ -49,11 +49,12 @@
   </script>
 </head>
 <body>
+  <div class="grain" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <a class="brand" href="#top" aria-label="Andrea Merella — back to top">
-      <b>Andrea Merella</b><span class="mono">Sound &amp; Systems</span>
+      <span class="mark" aria-hidden="true"><i></i></span><span class="name">Andrea Merella</span>
     </a>
     <nav class="nav-links mono" aria-label="Primary">
       <a href="#work">Work</a>
@@ -63,7 +64,11 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-right">
-      <span class="clock mono" id="clock">AMS --:--</span>
+      <div class="editions mono" id="editions" role="group" aria-label="Edition">
+        <button data-ed="day" aria-pressed="true"><span>Day</span></button>
+        <button data-ed="night" aria-pressed="false"><span>Night</span></button>
+        <button data-ed="loud" aria-pressed="false"><span>Loud</span></button>
+      </div>
       <button class="sound-toggle mono" id="sound" aria-pressed="false" aria-label="Toggle sound">
         <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span class="lbl">Sound off</span>
@@ -74,30 +79,30 @@
   <main id="top">
 
     <!-- ============ HERO ============ -->
-    <section class="hero wrap" aria-label="Introduction">
+    <section class="hero band wrap" aria-label="Introduction">
       <canvas id="field" aria-hidden="true"></canvas>
 
       <div class="hero-meta mono fade-in">
         <p><span class="dot"></span>&nbsp; Open to projects &amp; roles</p>
         <p class="mute">Audio specialist<br>Creative developer</p>
-        <p class="mute">Amsterdam, NL<br>52.37°N 4.90°E</p>
+        <p class="mute">Amsterdam, NL<br><span id="clock">--:-- CET</span></p>
       </div>
 
       <h1>
         <span class="ln"><span>I design how things</span></span>
-        <span class="ln"><span><em>sound</em>, and build the</span></span>
-        <span class="ln"><span><em>systems</em> they run on.</span></span>
+        <span class="ln"><span><button class="word w1" data-word="sound" data-tip="Play me">sound</button>, and build the</span></span>
+        <span class="ln"><span><button class="word w2" data-word="systems" data-tip="Switch edition">systems</button> they run on.</span></span>
       </h1>
 
       <div class="hero-foot fade-in">
         <p class="intro"><strong>Andrea Merella</strong> works where sound design, creative coding and product engineering meet — from browser-native audio tools to full-stack apps people use every day.</p>
-        <p class="hint mono mute" id="hint">Move to tune the signal · Click to play a note</p>
+        <p class="hint mono mute" id="hint">Move to tune the signal · Tap “sound” to switch it on</p>
         <p class="scroll mono mute"><a href="#work">Selected work ↓</a></p>
       </div>
     </section>
 
     <!-- ============ WORK ============ -->
-    <section class="section wrap" id="work" aria-labelledby="work-title">
+    <section class="section band wrap" id="work" aria-labelledby="work-title">
       <div class="section-head reveal">
         <span class="idx mono mute">01 — Work</span>
         <h2 id="work-title">Selected work</h2>
@@ -111,11 +116,11 @@
     </section>
 
     <!-- ============ SERVICES ============ -->
-    <section class="section wrap" id="services" aria-labelledby="svc-title">
+    <section class="section band wrap" id="services" aria-labelledby="svc-title">
       <div class="section-head reveal">
         <span class="idx mono mute">02 — Services</span>
-        <h2 id="svc-title">Three disciplines, <em>one signal chain</em>.</h2>
-        <span class="aside mono mute">Hands-on, end to end</span>
+        <h2 id="svc-title">Four channels, <em>one signal chain</em>.</h2>
+        <span class="aside mono mute">Hands-on, concept to release</span>
       </div>
 
       <div class="services">
@@ -152,6 +157,17 @@
             <li>UX, UI &amp; interface systems <span class="mono">UI</span></li>
           </ul>
         </article>
+        <article class="svc reveal">
+          <div class="head mono"><span>CH 04</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <h3>Performance</h3>
+          <p>The artistic side: voice, music and live audiovisual work.</p>
+          <ul>
+            <li>Voiceover &amp; voice acting <span class="mono">VO</span></li>
+            <li>Character &amp; narration <span class="mono">VA</span></li>
+            <li>Releases, edits &amp; remixes <span class="mono">EP</span></li>
+            <li>Live audiovisual sets <span class="mono">AV</span></li>
+          </ul>
+        </article>
       </div>
 
       <div class="stack mono reveal">
@@ -162,7 +178,7 @@
     </section>
 
     <!-- ============ ABOUT ============ -->
-    <section class="section wrap" id="about" aria-labelledby="about-title">
+    <section class="section band wrap" id="about" aria-labelledby="about-title">
       <div class="section-head reveal">
         <span class="idx mono mute">03 — About</span>
         <h2 id="about-title">The studio</h2>
@@ -174,32 +190,33 @@
         <div class="body reveal">
           <p>I’m Andrea Merella, an audio specialist and creative developer based in Amsterdam. My work sits between sound design, interactive media and web engineering.</p>
           <p>I design and build the whole chain myself — concept, sound, interface and code — which keeps ideas intact from the first sketch to a product that ships.</p>
-          <p>Alongside client and product work, I release music under my own name.</p>
+          <p>The artistic side never left: I release music under my own name and work as a voice actor and voiceover artist.</p>
         </div>
 
         <div class="facts">
           <div class="fact reveal"><span class="mono mute">Based in</span><div class="v">Amsterdam, NL</div></div>
-          <div class="fact reveal"><span class="mono mute">Disciplines</span><div class="v">Sound · Code · Design</div></div>
+          <div class="fact reveal"><span class="mono mute">Disciplines</span><div class="v">Sound · Code · Voice</div></div>
           <div class="fact reveal"><span class="mono mute">Shipped</span><div class="v"><span id="count">11</span> projects</div></div>
-          <div class="fact reveal"><span class="mono mute">Also</span><div class="v"><a href="../" class="serif">The playground edition ↗</a></div></div>
+          <div class="fact reveal"><span class="mono mute">Also</span><div class="v"><a href="../">The playground edition ↗</a></div></div>
         </div>
       </div>
     </section>
 
     <!-- ============ LISTEN ============ -->
-    <section class="section wrap" id="listen" aria-labelledby="listen-title">
+    <section class="section band wrap" id="listen" aria-labelledby="listen-title">
       <div class="section-head reveal">
         <span class="idx mono mute">04 — Listen</span>
-        <h2 id="listen-title">Records</h2>
-        <span class="aside mono mute">Released as Andrea Merella</span>
+        <h2 id="listen-title">Music &amp; <em>voice</em></h2>
+        <span class="aside mono mute">The artistic side</span>
       </div>
 
-      <div class="listen">
+      <div class="voice">
         <div class="embed reveal" id="embed" data-src="https://open.spotify.com/embed/artist/0XPPJdH7cRPxVBSjXfi9iE?utm_source=generator&amp;theme=0">
           <span class="ph mono">Loading player…</span>
         </div>
-        <div class="links reveal">
-          <p>Production, sound design and mixing — the same ears behind every project above.</p>
+        <div class="music reveal">
+          <h3>Records &amp; performance</h3>
+          <p>Production, edits and sound design under my own name, plus voiceover and voice acting. The same ears and the same voice behind every project above.</p>
           <a class="out" href="https://open.spotify.com/artist/0XPPJdH7cRPxVBSjXfi9iE" target="_blank" rel="noopener">Spotify <span>↗</span></a>
           <a class="out" href="https://soundcloud.com/andrea_merella" target="_blank" rel="noopener">SoundCloud <span>↗</span></a>
           <a class="out" href="https://andreamerella.bandcamp.com/" target="_blank" rel="noopener">Bandcamp <span>↗</span></a>
@@ -209,7 +226,7 @@
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+    <section class="contact band wrap" id="contact" aria-labelledby="contact-title">
       <span class="mono mute reveal" style="display:block;margin-bottom:28px">05 — Contact</span>
       <h2 class="big reveal" id="contact-title">Let’s make something<br>that <em>sounds right</em>.</h2>
 
