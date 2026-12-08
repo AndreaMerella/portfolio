@@ -66,18 +66,18 @@
     },
     {
       id: "dufattur", title: "Du Fattur", accent: "#3b82f6",
-      lede: "An operating system for freelancers who would rather not do admin.",
-      short: "Full-stack freelance OS — proforma invoicing, analytics, PDF export.",
-      tags: ["product"], type: "SaaS · Full-stack",
+      lede: "The freelance OS: correct invoices in any language, paid by QR or link.",
+      short: "Invoicing for EU freelancers — any language, paid by QR or link, VAT made clear.",
+      tags: ["product"], type: "SaaS · PWA",
       role: "Product design & full-stack development",
-      stack: "Next.js · Supabase · PDF generation",
+      stack: "PWA · Supabase · PDF generation",
       url: "https://dufattur.nl", urlLabel: "dufattur.nl",
-      media: { kind: "plate", label: "The Freelance OS", name: "Du<i>Fattur</i>" },
+      media: { kind: "img", src: "media/dufattur.svg", alt: "Du Fattur app icon and identity", bg: "#0a0a0a" },
       body: [
-        "Du Fattur handles the business side of freelancing in the Netherlands: proforma invoices, revenue analytics and clean PDF exports from one dashboard.",
-        "It runs on a Supabase backend with a bilingual Italian / English interface."
+        "Du Fattur handles the business side of freelancing in Europe: invoices that are correct for the client’s country and written in the client’s language, with payment by QR code or link.",
+        "VAT rules such as reverse charge are applied for you, and a quarterly overview shows what to file and by when. It installs as an app and runs on a Supabase backend."
       ],
-      highlights: ["Proforma invoicing & PDF export", "Revenue analytics dashboard", "Bilingual IT / EN interface", "Supabase backend"]
+      highlights: ["Invoices in the client’s language", "Payment by QR code or link", "VAT / BTW quarter overview & reverse charge", "PDF export · installable PWA"]
     },
     {
       id: "casanina", title: "Casa Nina", accent: "#b5703a",
@@ -142,17 +142,18 @@
     },
     {
       id: "grifone", title: "Grifone Spotter", accent: "#e5002a",
-      lede: "A live map of Genoa CFC supporters, wherever they are.",
-      short: "Real-time geolocated fan tracker for Genoa CFC supporters.",
-      tags: ["product", "web"], type: "Sports · Geolocation",
-      role: "Design & development",
-      stack: "Geolocation · Real-time map",
+      lede: "A heritage hunt across Genova for Genoa CFC fans.",
+      short: "Find, photograph and map every griffin in Genova — badges, leaderboard, rossoblù.",
+      tags: ["product", "interactive"], type: "Community app · Geolocation",
+      role: "Concept, design & development",
+      stack: "Geolocation · Live map · Photo capture",
       url: "https://andreamerella.github.io/grifone-spotter/", urlLabel: "Launch app",
-      media: { kind: "plate", label: "Rossoblù network", name: "Grifone<br><i>Spotter</i>" },
+      media: { kind: "img", src: "media/grifone.svg", alt: "Grifone Spotter badge and identity", bg: "#011E41" },
       body: [
-        "A real-time, geolocated tracker that lets Genoa CFC fans spot, map and connect with fellow supporters across Liguria and beyond."
+        "Genoa CFC, Italy’s oldest football club, has a griffin as its symbol — and the city is full of them: statues, crests on lampposts, marble plaques, stickers, graffiti.",
+        "Grifone Spotter turns finding them into a game. Walk the city, photograph a griffin, tag what kind it is and a pin drops on the shared map. Fans earn badges, climb the Classifica Ricercatori and claim their neighbourhood."
       ],
-      highlights: ["Live geolocated map", "Community-driven", "Mobile-first"]
+      highlights: ["Photo spotting → pin on a shared map", "Badges & the Classifica Ricercatori leaderboard", "Neighbourhood takeovers", "Mobile-first, in Italian"]
     },
     {
       id: "hmu", title: "Heavy Marine Utility", accent: "#e2643a",
