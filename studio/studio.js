@@ -10,6 +10,9 @@
   // EDIT ME: the public address shown in the Contact section.
   const CONTACT_EMAIL = "hello@andreamerella.com";
 
+  // Asset paths are relative to this script, so the page can live at / or /studio/.
+  const BASE = document.currentScript && document.currentScript.src ? new URL(".", document.currentScript.src).href : "";
+  const asset = (path) => BASE + path;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
   const $ = (s, el = document) => el.querySelector(s);
@@ -52,7 +55,7 @@
     {
       id: "waxtrace", title: "WAXtrace", accent: "#e8a020",
       lede: "A crate-digging companion that listens to records with you.",
-      short: "PWA vinyl digger — identify records, detect BPM & key, save white labels.",
+      short: "PWA vinyl digger: identify records, detect BPM & key, save white labels.",
       tags: ["sound", "product"], type: "Music tool · PWA",
       role: "Concept, audio & development",
       stack: "PWA · Audio analysis · Recognition API",
@@ -60,14 +63,14 @@
       media: { kind: "img", src: "media/waxtrace.svg", alt: "WAXtrace vinyl logo", bg: "#050505" },
       body: [
         "Built for DJs and diggers in the record shop: identify any record by listening to it, detect its BPM and musical key on the Camelot wheel, and keep everything in a personal crate.",
-        "When nothing matches — white labels, test pressings, unreleased tracks — WAXtrace saves the fingerprint to your crate anyway."
+        "When nothing matches (white labels, test pressings, unreleased tracks), WAXtrace saves the fingerprint to your crate anyway."
       ],
       highlights: ["Track recognition from a live recording", "BPM + key detection (Camelot wheel)", "Crate for white labels & unreleased music"]
     },
     {
       id: "dufattur", title: "Du Fattur", accent: "#3b82f6",
       lede: "The freelance OS: correct invoices in any language, paid by QR or link.",
-      short: "Invoicing for EU freelancers — any language, paid by QR or link, VAT made clear.",
+      short: "Invoicing for EU freelancers in any language, paid by QR or link, VAT made clear.",
       tags: ["product"], type: "SaaS · PWA",
       role: "Product design & full-stack development",
       stack: "PWA · Supabase · PDF generation",
@@ -143,14 +146,14 @@
     {
       id: "grifone", title: "Grifone Spotter", accent: "#e5002a",
       lede: "A heritage hunt across Genova for Genoa CFC fans.",
-      short: "Find, photograph and map every griffin in Genova — badges, leaderboard, rossoblù.",
+      short: "Find, photograph and map every griffin in Genova. Badges, leaderboard, rossoblù.",
       tags: ["product", "interactive"], type: "Community app · Geolocation",
       role: "Concept, design & development",
       stack: "Geolocation · Live map · Photo capture",
       url: "https://andreamerella.github.io/grifone-spotter/", urlLabel: "Launch app",
       media: { kind: "img", src: "media/grifone.svg", alt: "Grifone Spotter badge and identity", bg: "#011E41" },
       body: [
-        "Genoa CFC, Italy’s oldest football club, has a griffin as its symbol — and the city is full of them: statues, crests on lampposts, marble plaques, stickers, graffiti.",
+        "Genoa CFC, Italy’s oldest football club, has a griffin as its symbol, and the city is full of them: statues, crests on lampposts, marble plaques, stickers, graffiti.",
         "Grifone Spotter turns finding them into a game. Walk the city, photograph a griffin, tag what kind it is and a pin drops on the shared map. Fans earn badges, climb the Classifica Ricercatori and claim their neighbourhood."
       ],
       highlights: ["Photo spotting → pin on a shared map", "Badges & the Classifica Ricercatori leaderboard", "Neighbourhood takeovers", "Mobile-first, in Italian"]
@@ -222,14 +225,14 @@
   function mediaHTML(p, { autoplay = false } = {}) {
     const m = p.media;
     if (m.kind === "video") {
-      return `<video src="${m.src}" poster="${m.poster}" muted loop playsinline preload="${autoplay ? "auto" : "none"}" ${autoplay ? "autoplay" : ""}></video>`;
+      return `<video src="${asset(m.src)}" poster="${asset(m.poster)}" muted loop playsinline preload="${autoplay ? "auto" : "none"}" ${autoplay ? "autoplay" : ""}></video>`;
     }
     if (m.kind === "img") {
       const style = m.bg ? ` style="background:${m.bg}"` : "";
-      return `<img src="${m.src}" alt="${m.alt || p.title}" loading="lazy" decoding="async"${style}>`;
+      return `<img src="${asset(m.src)}" alt="${m.alt || p.title}" loading="lazy" decoding="async"${style}>`;
     }
     if (m.kind === "logo") {
-      return `<div class="logo-plate"><img src="${m.src}" alt="${m.alt}" loading="lazy"></div>`;
+      return `<div class="logo-plate"><img src="${asset(m.src)}" alt="${m.alt}" loading="lazy"></div>`;
     }
     return `<div class="plate" style="--pc:${p.accent}">
       <div class="p-top mono"><span>${m.label}</span><span>${pad2(PROJECTS.indexOf(p) + 1)}</span></div>
@@ -530,7 +533,7 @@
     soundBtn.setAttribute("aria-pressed", v);
     $(".lbl", soundBtn).textContent = v ? "Sound on" : "Sound off";
     hint.textContent = v
-      ? (finePointer ? "Move to tune · Click to play · Keys A–K play notes" : "Drag to tune · Tap to play")
+      ? (finePointer ? "Move to tune · Click to play · Keys A to K play notes" : "Drag to tune · Tap to play")
       : "Move to tune the signal · Tap “sound” to switch it on";
     if (v) { Audio.drone(heroVisible ? 1 : 0); setTimeout(() => Audio.word("sound"), 60); }
   }
@@ -766,7 +769,7 @@
     csPanel.scrollTop = 0;
     csPanel.focus({ preventScroll: true });
     if (push) history.pushState({ cs: id }, "", `#case-${id}`);
-    document.title = `${p.fullTitle || p.title} — Andrea Merella`;
+    document.title = `${p.fullTitle || p.title} · Andrea Merella`;
     Audio.page(i);
   }
   function closeCase(push = true) {
@@ -774,7 +777,7 @@
     cs.classList.remove("is-open");
     document.body.classList.remove("is-locked");
     $$("video", csBody).forEach((v) => v.pause());
-    document.title = "Andrea Merella — Sound & Systems Studio, Amsterdam";
+    document.title = "Andrea Merella · Sound & Systems Studio, Amsterdam";
     if (push) history.pushState({}, "", "#work");
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
@@ -868,17 +871,187 @@
   let toastT;
   function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("is-on"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("is-on"), 1800); }
 
-  // Load the Spotify player only when the section is near.
-  const embed = $("#embed");
-  new IntersectionObserver(([e], obs) => {
-    if (!e.isIntersecting) return;
-    obs.disconnect();
-    const f = document.createElement("iframe");
-    f.src = embed.dataset.src; f.loading = "lazy"; f.title = "Andrea Merella on Spotify";
-    f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-    f.addEventListener("load", () => $(".ph", embed)?.remove());
-    embed.appendChild(f);
-  }, { rootMargin: "400px" }).observe(embed);
+  // Spotify player: loads only when asked for, under the sleeve.
+  const listenBtn = $("#listen-btn"), embed = $("#embed"), sleeve = $("#sleeve");
+  listenBtn.addEventListener("click", () => {
+    if (!embed.firstChild) {
+      const f = document.createElement("iframe");
+      f.src = listenBtn.dataset.src; f.title = "Andrea Merella on Spotify";
+      f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+      embed.appendChild(f);
+    }
+    const open = embed.hidden;
+    embed.hidden = !open;
+    sleeve.classList.toggle("is-playing", open);
+    listenBtn.textContent = open ? "■ Hide player" : "▶ Play on Spotify";
+    Audio.pluck(open ? 7 : 3, 0.6);
+  });
+
+  /* ------------------------------------------------------------------------
+     CHAT — a short conversation that ends in an email to Andrea.
+     If FORM_ENDPOINT is set (e.g. a Formspree URL) the message is posted
+     there; otherwise the visitor's mail app opens with everything filled in.
+     ------------------------------------------------------------------------ */
+  const FORM_ENDPOINT = "";
+  const talk = $("#talk"), chat = $("#chat"), log = $("#chat-log"), choicesEl = $("#chat-choices");
+  const form = $("#chat-form"), input = $("#chat-in"), sendBtn = $("#chat-send");
+  const TOPICS = {
+    "A project": "Tell me about it: what you’re making, roughly when, and any links.",
+    "Hiring": "What’s the role, and where’s the team?",
+    "Sound or voice work": "What do you need? Sound design, music, voiceover…",
+    "Just saying hi": "Go ahead, I’m listening."
+  };
+  const state = { step: "topic", topic: "", name: "", email: "", message: "", started: false, busy: false };
+  const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const wait = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
+
+  function bubble(cls, html) {
+    const el = document.createElement("div");
+    el.className = `msg ${cls}`;
+    el.innerHTML = html;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  }
+  async function say(text, { html = false } = {}) {
+    state.busy = true;
+    const t = bubble("a typing", "<i></i><i></i><i></i><i></i><i></i>");
+    t.setAttribute("aria-label", "Andrea is typing");
+    await wait(450 + Math.min(900, text.length * 12));
+    t.remove();
+    bubble("a", html ? text : esc(text));
+    Audio.tick(9, 0.5);
+    state.busy = false;
+  }
+  function ask({ choices = null, placeholder = "Type your reply…", type = "text" } = {}) {
+    choicesEl.innerHTML = "";
+    if (choices) {
+      choices.forEach((c) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.textContent = c;
+        b.addEventListener("click", () => answer(c));
+        choicesEl.appendChild(b);
+      });
+    }
+    input.placeholder = placeholder || "";
+    input.dataset.type = type;
+    input.disabled = false;
+    sendBtn.disabled = false;
+    if (finePointer) input.focus({ preventScroll: true });
+  }
+  function lock() { input.disabled = true; sendBtn.disabled = true; choicesEl.innerHTML = ""; }
+
+  async function start(topic = "") {
+    if (state.started) { if (topic && state.step === "topic") answer(topic); return; }
+    state.started = true;
+    lock();
+    await say("Hi, Andrea here.");
+    await say("What brings you here?");
+    ask({ choices: Object.keys(TOPICS), placeholder: "Or type your own…" });
+    if (topic) answer(topic);
+  }
+  async function answer(raw) {
+    const text = raw.trim();
+    if (!text || state.busy) return;
+    lock();
+    input.value = ""; fit();
+    bubble("u", esc(text));
+    Audio.tick(4, 0.5);
+    switch (state.step) {
+      case "topic":
+        state.topic = text;
+        state.step = "name";
+        await say(TOPICS[text] ? "Nice. First, what’s your name?" : "Got it. What’s your name?");
+        ask({ placeholder: "Your name" });
+        break;
+      case "name":
+        state.name = text.slice(0, 80);
+        state.step = "email";
+        await say(`Good to meet you, ${state.name.split(" ")[0]}. What’s the best email to reach you?`);
+        ask({ placeholder: "you@example.com", type: "email" });
+        break;
+      case "email":
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(text)) {
+          await say("That email doesn’t look quite right. Try again?");
+          ask({ placeholder: "you@example.com", type: "email" });
+          break;
+        }
+        state.email = text;
+        state.step = "message";
+        await say(TOPICS[state.topic] || "Tell me a bit more.");
+        ask({ placeholder: "Your message" });
+        break;
+      case "message":
+        state.message = text.slice(0, 4000);
+        state.step = "confirm";
+        await say("Here’s what I’ll get:");
+        bubble("a summary", `<b>From</b>${esc(state.name)} · ${esc(state.email)}<b>About</b>${esc(state.topic)}<b>Message</b>${esc(state.message)}`);
+        ask({ choices: ["Send it", "Start over"], placeholder: "" });
+        input.disabled = true;
+        break;
+      case "confirm":
+        if (/^start over/i.test(text)) {
+          Object.assign(state, { step: "topic", topic: "", name: "", email: "", message: "" });
+          await say("No problem. What brings you here?");
+          ask({ choices: Object.keys(TOPICS), placeholder: "Or type your own…" });
+          break;
+        }
+        state.step = "done";
+        await send();
+        break;
+      default:
+        await say(`I’ve got your message. You can also write to ${CONTACT_EMAIL} any time.`);
+    }
+  }
+  async function send() {
+    const subject = `${state.topic} · ${state.name}`;
+    const body = `${state.message}\n\n${state.name}\n${state.email}`;
+    if (FORM_ENDPOINT) {
+      try {
+        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ name: state.name, email: state.email, topic: state.topic, message: state.message, _subject: subject }) });
+        if (!r.ok) throw new Error(r.status);
+        Audio.word("systems");
+        await say(`Sent. I’ll reply to ${state.email} soon. Thanks, ${state.name.split(" ")[0]}!`);
+        return;
+      } catch (_) { /* fall through to email */ }
+    }
+    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    Audio.word("systems");
+    await say("Your email app should open with everything filled in. Just press send there.");
+    await say(`If nothing opened, you can copy the message below and send it to ${CONTACT_EMAIL}.`);
+    choicesEl.innerHTML = "";
+    const c = document.createElement("button");
+    c.type = "button"; c.textContent = "Copy message";
+    c.addEventListener("click", () => {
+      navigator.clipboard?.writeText(`To: ${CONTACT_EMAIL}\nSubject: ${subject}\n\n${body}`).then(() => toast("Message copied"), () => toast(`Write to ${CONTACT_EMAIL}`));
+    });
+    choicesEl.appendChild(c);
+  }
+
+  function fit() { input.style.height = "auto"; input.style.height = `${Math.min(140, input.scrollHeight)}px`; }
+  input.addEventListener("input", fit);
+  input.addEventListener("keydown", (e) => {
+    e.stopPropagation(); // typing must not trigger the A–K note keys
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); answer(input.value); }
+  });
+  form.addEventListener("submit", (e) => { e.preventDefault(); answer(input.value); });
+
+  function openChat(topic = "") {
+    chat.hidden = false;
+    talk.setAttribute("aria-expanded", "true");
+    Audio.word("sound");
+    start(topic);
+  }
+  function closeChat() {
+    chat.hidden = true;
+    talk.setAttribute("aria-expanded", "false");
+    talk.focus({ preventScroll: true });
+  }
+  talk.addEventListener("click", () => openChat());
+  $("#chat-x").addEventListener("click", closeChat);
+  addEventListener("keydown", (e) => { if (e.key === "Escape" && !chat.hidden && !cs.classList.contains("is-open")) closeChat(); });
+  $$("[data-chat]").forEach((b) => b.addEventListener("click", () => openChat(b.dataset.chat)));
 
   // Pause off-screen featured videos.
   const vio = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }));

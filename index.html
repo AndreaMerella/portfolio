@@ -1,1478 +1,337 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-edition="day">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Andrea Merella — Audio Specialist & Creative Developer, Amsterdam</title>
-    <meta name="description" content="Andrea Merella is an audio specialist and creative developer in Amsterdam. Sound design, spatial audio, interactive web experiences, and full-stack engineering.">
-    <link rel="canonical" href="https://andreamerella.com/">
-
-    <!-- The AM. mark as the site icon: Google's search results, the browser tab, a phone's home screen.
-         (Relative paths: the site is served at andreamerella.com and at andreamerella.github.io/portfolio/;
-         Google also asks for /favicon.ico itself.) -->
-    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-    <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-
-    <!-- Social / OG preview — shows the AM. landing page, not a project image -->
-    <meta property="og:title" content="ANDREA MERELLA // PORTFOLIO">
-    <meta property="og:description" content="Audio Specialist and Creative Developer based in Amsterdam. Sound, systems, and high-voltage digital experiences.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://andreamerella.com/">
-    <meta property="og:site_name" content="Andrea Merella">
-    <meta property="og:image" content="https://andreamerella.com/assets/images/og-preview.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:locale" content="en_US">
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Andrea Merella — Audio Specialist & Creative Developer">
-    <meta name="twitter:description" content="Sound design, spatial audio, interactive web experiences, and full-stack engineering. Based in Amsterdam.">
-    <meta name="twitter:image" content="https://andreamerella.com/assets/images/og-preview.png">
-
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Mono:ital,wght@0,400;0,700;1,700&family=Inter:wght@200;400;600;900&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --bg-color: #f4f4f0; --text-color: #050505;
-            --accent-pink: #ff00ff; --accent-acid: #ccff00;
-            --accent-blue: #0044ff;
-            --font-main: 'Bungee', cursive; --font-sub: 'Space Mono', monospace;
-        }
-
-        *, *::before, *::after { box-sizing: border-box; }
-
-        html {
-            overscroll-behavior: none;
-            overflow-x: hidden;
-            height: 100%;
-        }
-
-        body {
-            background-color: var(--bg-color); color: var(--text-color);
-            transition: background-color 0.8s ease, color 0.8s ease;
-            overflow-x: clip; margin: 0; padding: 0; position: relative; cursor: none;
-            -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
-            overscroll-behavior: none;
-        }
-
-        img, video { pointer-events: none; -webkit-user-drag: none; display: block; }
-
-        /* HARD KILL CUSTOM CURSOR ON MOBILE/TOUCH DEvices */
-        @media (pointer: coarse), (hover: none) {
-            body, a, button, .project-block, .loud-highlight, .tech-highlight { cursor: auto !important; }
-            #custom-cursor, .cursor-trail { display: none !important; opacity: 0 !important; visibility: hidden !important; }
-        }
-
-        /* === IGNITION SEQUENCE === */
-        body.standby { background-color: #050505 !important; color: #f4f4f0 !important; overflow: hidden; height: 100dvh; }
-        #boot-trigger {
-            position: fixed; z-index: 99999; top: 3rem; left: 3rem; transform: scale(1);
-            transition: top 1.5s cubic-bezier(0.85, 0, 0.15, 1), left 1.5s cubic-bezier(0.85, 0, 0.15, 1), background-color 0.8s ease;
-            cursor: crosshair; display: inline-block;
-            background-color: var(--bg-color); padding: 0.25rem 0.5rem; margin: -0.25rem -0.5rem;
-        }
-        body.standby #boot-trigger { top: 50%; left: 50%; transform: translate(-50%, -50%) scale(2.2); background-color: transparent; padding: 0; margin: 0; }
-        body.standby #boot-trigger .loud-dot { color: #f4f4f0; }
-        body.standby #boot-trigger .copyright-text { opacity: 0; }
-        #boot-trigger.logo-in-flow { position: relative; top: auto; left: auto; transform: none; z-index: auto; margin-top: 3rem; margin-left: 3rem; }
-
-        @keyframes pixar-drop { 0% { transform: translateY(-300px) scaleY(1.5) scaleX(0.8); opacity: 0; } 60% { transform: translateY(20px) scaleY(0.7) scaleX(1.3); opacity: 1; } 80% { transform: translateY(-15px) scaleY(1.1) scaleX(0.9); } 100% { transform: translateY(0) scaleY(1) scaleX(1); } }
-        @keyframes mtv-smash { 0% { transform: scale(1) rotate(0deg); } 20% { transform: scale(1.4) rotate(-15deg); } 40% { transform: scale(0.8) rotate(20deg); } 60% { transform: scale(1.2) rotate(-5deg); } 100% { transform: scale(1) rotate(0deg); } }
-        @keyframes tech-shake { 0%, 100% { transform: translate(0, 0) skewX(0); } 20%, 60% { transform: translate(-4px, 3px) skewX(8deg); } 40%, 80% { transform: translate(4px, -3px) skewX(-8deg); } }
-        @keyframes sleek-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
-
-        .logo-text { display: inline-block; transform-origin: center; transition: color 0.3s; }
-        body.standby .logo-text { animation: pixar-drop 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important; }
-
-        body.standby section, body.standby main, body.standby footer, body.standby #audio-hub, body.standby .ui-panel, body.standby #build-sticker { opacity: 0; pointer-events: none; transform: translateY(40px); }
-        body.standby #interactive-grid { opacity: 0; pointer-events: none; }
-        body:not(.standby) section { transition: opacity 1.2s 0.2s, transform 1.2s 0.2s cubic-bezier(0.19, 1, 0.22, 1); }
-        body:not(.standby) main { transition: opacity 1.2s 0.4s, transform 1.2s 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
-        body:not(.standby) #audio-hub { transition: opacity 1.2s 0.6s, transform 1.2s 0.6s cubic-bezier(0.19, 1, 0.22, 1); }
-        body:not(.standby) #build-sticker { transition: opacity 1.2s 0.7s, transform 1.2s 0.7s cubic-bezier(0.19, 1, 0.22, 1); }
-        body:not(.standby) .ui-panel { transition: opacity 1.2s 0.8s, transform 1.2s 0.8s cubic-bezier(0.19, 1, 0.22, 1); }
-        body:not(.standby) footer { opacity: 1 !important; transform: none !important; }
-        body:not(.standby) #interactive-grid { transition: opacity 2s 1s; }
-
-        /* === GRID & CURSOR === */
-        #interactive-grid { position: fixed; inset: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); grid-template-rows: repeat(auto-fill, minmax(50px, 1fr)); pointer-events: none; z-index: 0; transition: opacity 0.5s ease; }
-        .grid-cell { border: 0.5px solid rgba(0,0,0,0.04); transition: background-color 0.8s ease; pointer-events: auto; }
-        .grid-cell.active { transition: 0s; }
-
-        #custom-cursor { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 300000; width: 25px; height: 25px; mix-blend-mode: exclusion; background: #fff; border-radius: 50%; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; transform-origin: center; transition: background 0.3s, border-radius 0.3s; }
-        .cursor-trail { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 299998; border-radius: 50%; mix-blend-mode: difference; background: #fff; will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; transition: opacity 0.3s; }
-
-        /* === BESPOKE MODE SWITCHERS UI === */
-        .ui-panel { position: fixed; top: 2rem; right: 2rem; z-index: 100; display: flex; gap: 0.5rem; transition: 0.4s; }
-        .mode-btn { font-family: var(--font-sub); font-size: 10px; font-weight: 700; padding: 0.5rem 1rem; text-transform: uppercase; transition: 0.3s; }
-        .fx-btn { padding-left: 0.75rem; font-family: var(--font-sub); font-size: 9px; font-weight: bold; transition: 0.3s; display: flex; align-items: center; }
-        .fx-btn.muted { opacity: 0.4; text-decoration: line-through; }
-
-        .mode-loud .ui-panel { background: #000; padding: 0.5rem; border: 3px solid #000; box-shadow: 4px 4px 0 #000; border-radius: 0; }
-        .mode-loud .mode-btn { color: #fff; border: 1px solid transparent; }
-        .mode-loud .mode-btn:hover { background: #222; }
-        .mode-loud .mode-btn.active { background: var(--accent-acid); color: #000; border-color: #000; }
-        .mode-loud .fx-btn { border-left: 1px solid rgba(255,255,255,0.2); color: #fff; }
-
-        .mode-tech .ui-panel { background: rgba(0,0,0,0.8); border: 1px solid #00ff41; padding: 0.25rem; box-shadow: 0 0 10px rgba(0,255,65,0.2); border-radius: 0; }
-        .mode-tech .mode-btn { color: #00ff41; opacity: 0.5; }
-        .mode-tech .mode-btn:hover { opacity: 1; text-shadow: 0 0 5px #00ff41; }
-        .mode-tech .mode-btn.active { opacity: 1; background: rgba(0,255,65,0.15); box-shadow: inset 0 0 5px rgba(0,255,65,0.5); }
-        .mode-tech .fx-btn { border-left: 1px dashed #00ff41; color: #00ff41; }
-
-        .mode-sleek .ui-panel { background: rgba(255,255,255,0.6); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,1); padding: 0.35rem; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius: 50px; }
-        .mode-sleek .mode-btn { color: #888; border-radius: 50px; }
-        .mode-sleek .mode-btn:hover { color: #000; }
-        .mode-sleek .mode-btn.active { background: #fff; color: #000; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-        .mode-sleek .fx-btn { border-left: 1px solid rgba(0,0,0,0.1); color: #000; }
-
-        /* === MODE 01: LOUD === */
-        body.mode-loud { --bg-color: #f6f6f6; }
-        .mode-loud .grid-cell.active { background-color: var(--accent-acid); }
-        .mode-loud .loud-dot { color: var(--accent-blue); transition: color 1s; }
-        .mode-loud .loud-amp { color: var(--accent-pink); }
-
-        .loud-highlight, .tech-highlight { display: inline-block; transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1); border: 4px solid transparent; padding: 0; position: relative; z-index: 10; cursor: none; }
-
-        .mode-loud .loud-highlight { background: var(--accent-acid); border-color: #000; box-shadow: 6px 6px 0 #000; padding: 0 1rem; transform: rotate(-2deg) translateY(-4px); margin: 0 0.5rem; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .mode-loud .loud-highlight:hover { transform: rotate(-3deg) translateY(-8px) scale(1.08); box-shadow: 12px 12px 0 #000; z-index: 20; }
-
-        .mode-loud .tech-highlight { background: transparent; border: 4px solid transparent; box-shadow: none; padding: 0 1rem; transform: none; margin: 0 0.5rem; color: inherit; transition: 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .mode-loud .tech-highlight:hover { background: var(--accent-blue); border-color: #000; box-shadow: 8px 8px 0 #000; transform: translateY(-6px); color: #000; z-index: 20; }
-
-        .mode-loud #custom-cursor { border-radius: 0; background: linear-gradient(135deg, var(--accent-pink), var(--accent-acid)); mix-blend-mode: difference; }
-        .mode-loud #custom-cursor.hovering { transform: scale(1.8) !important; }
-        .mode-loud .cursor-trail { background: var(--accent-blue); border-radius: 0; }
-
-        .mode-loud .project-block { border: 4px solid #000; background: #fff; overflow: visible; transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s; }
-        .mode-loud .project-block:hover { transform: translate(-4px, -4px); box-shadow: 16px 16px 0 #000; z-index: 20; }
-        .mode-loud .project-content { border-top: 4px solid #000; }
-        .mode-loud .project-sticker { position: absolute; top: -15px; left: -15px; z-index: 30; transform: rotate(-3deg); border: 3px solid #000; box-shadow: 4px 4px 0 #000; color: #000; padding: 4px 12px; font-family: var(--font-sub); font-weight: 900; text-transform: uppercase; font-size: 11px; }
-        .mode-loud .exec-btn { background: #000; color: #fff; font-family: var(--font-sub); font-size: 10px; font-weight: bold; text-transform: uppercase; padding: 6px 12px; display: inline-block; transition: 0.2s; }
-        .mode-loud .exec-btn:hover { background: var(--accent-acid); color: #000; }
-        .mode-loud .img-fit { filter: saturate(1) brightness(0.95); transition: 0.3s; }
-        .mode-loud .project-block:hover .img-fit { filter: saturate(2) brightness(1.15) contrast(1.1); transform: scale(1.05); }
-
-        /* === MODE 02: TECH === */
-        body.mode-tech { --bg-color: #030805; --text-color: #00ff41; background-color: #000; background-image: radial-gradient(rgba(0,255,65,0.15) 1px, transparent 1px); background-size: 20px 20px; }
-        .mode-tech #interactive-grid { display: none; }
-
-        @keyframes tech-zap {
-            0%, 100% { text-shadow: 0 0 2px #fff, 0 0 8px #00ff41; transform: skewX(0deg); color: #fff; }
-            20% { text-shadow: 3px 0 5px #fff, -3px 0 15px #00ff41; transform: skewX(-8deg); color: #00ff41; }
-            40% { text-shadow: -3px 0 5px #fff, 3px 0 15px #00ff41; transform: skewX(8deg); color: #fff; }
-            60% { text-shadow: 0 0 10px #fff, 0 0 25px #00ff41; transform: skewX(0deg); color: #00ff41; }
-            80% { text-shadow: 2px 2px 2px #fff, -2px -2px 10px #00ff41; transform: skewX(-4deg); color: #fff; }
-        }
-
-        @keyframes tech-pulse {
-            0%, 100% { text-shadow: 0 0 5px #fff, 0 0 15px #00ff41; color: #fff; transform: skewX(0deg); }
-            50% { text-shadow: 0 0 10px #fff, 0 0 30px #00ff41; color: #00ff41; transform: skewX(0deg); }
-        }
-
-        .mode-tech .loud-highlight:hover, .mode-tech .tech-highlight:hover {
-            animation: tech-zap 0.1s 4 forwards, tech-pulse 3s 0.4s infinite alternate ease-in-out;
-            background: transparent; border: none; padding: 0 1rem;
-        }
-
-        .mode-tech #custom-cursor {
-            background: #00ff41; border: none; mix-blend-mode: normal;
-            box-shadow: 0 0 15px #00ff41, 0 0 30px #00ff41, 0 0 45px rgba(0,255,65,0.6);
-        }
-        .mode-tech #custom-cursor.hovering {
-            transform: scale(1.6) !important; background: #fff;
-            box-shadow: 0 0 20px #fff, 0 0 40px #00ff41, 0 0 60px #00ff41;
-        }
-        .mode-tech .cursor-trail {
-            background: rgba(0,255,65,0.9); border: none; mix-blend-mode: normal;
-            box-shadow: 0 0 10px #00ff41, 0 0 20px rgba(0,255,65,0.5);
-        }
-
-        .mode-tech .project-block { border: 1px solid #00ff41; background: #000; box-shadow: 0 0 15px rgba(0,255,65,0.05); overflow: hidden; }
-        .mode-tech .project-block:hover { transform: translate(0); box-shadow: 0 0 25px rgba(0,255,65,0.4); z-index: 20; }
-        .mode-tech .project-content { border-top: 1px solid #00ff41; background: #000; color: #00ff41; }
-        .mode-tech .project-title { color: #fff; }
-        .mode-tech .project-sticker { position: absolute; top: 0; left: 0; background: #00ff41; color: #000; padding: 4px 10px; font-family: var(--font-sub); font-size: 10px; font-weight: bold; text-transform: uppercase; z-index: 30; }
-        .mode-tech .exec-btn { background: transparent; border: 1px solid #00ff41; color: #00ff41; font-family: var(--font-sub); font-size: 10px; padding: 6px 12px; display: inline-block; transition: 0.2s; }
-        .mode-tech .exec-btn:hover { background: #00ff41; color: #000; }
-        .mode-tech .img-wrap > * { filter: sepia(1) hue-rotate(80deg) saturate(3) brightness(0.4); transition: filter 0.4s; }
-        .mode-tech .project-block:hover .img-wrap > * { filter: none; }
-
-        /* === MODE 03: SLEEK === */
-        body.mode-sleek { --bg-color: #ffffff; --text-color: #0a0a0a; }
-        .mode-sleek #interactive-grid { opacity: 0; display: none; }
-        .mode-sleek #custom-cursor { mix-blend-mode: difference; background: #fff; border: none; transform: scale(0.8); }
-        .mode-sleek #custom-cursor.hovering { transform: scale(1.8) !important; }
-        .mode-sleek .cursor-trail { mix-blend-mode: difference; background: #fff; }
-
-        .mode-sleek .loud-highlight, .mode-sleek .tech-highlight {
-            padding: 0 0.5rem; transition: color 0.4s; border: none; margin: 0 0.2rem; color: inherit; display: inline-block;
-        }
-
-        /* === VNGRD — FLOAT + IN-PLACE TICKER === */
-        @keyframes vngrd-float {
-            0%,100% { transform:translateY(0px) }
-            50%     { transform:translateY(-7px) }
-        }
-
-        /* Title keeps a simple float, no color override */
-        #proj-vanguard .project-title {
-            display:inline-block;
-            animation: vngrd-float 3.5s ease-in-out infinite;
-        }
-
-        .vngrd-ticker-wrap {
-            position: absolute; bottom: 0; left: 0; right: 0;
-            overflow: hidden; height: 22px;
-            background: rgba(0,0,0,0.55); backdrop-filter: blur(4px);
-            display: flex; align-items: center;
-        }
-        @keyframes vngrd-scroll {
-            0%   { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        .vngrd-ticker-inner {
-            display: flex; white-space: nowrap;
-            animation: vngrd-scroll 12s linear infinite;
-            font-family: var(--font-sub); font-size: 9px; font-weight: bold;
-            text-transform: uppercase; letter-spacing: 0.15em; color: rgba(255,255,255,0.7);
-        }
-        .vngrd-ticker-inner span { padding: 0 2rem; }
-
-        /* Mask the Veo watermark (bottom-right of source video) instead of cropping,
-           so the full VNGRD wordmark stays in frame. Soft-edged so it reads as a vignette. */
-        #proj-vanguard .img-wrap::after {
-            content: '';
-            position: absolute;
-            right: 0;
-            bottom: 0;
-            width: 76px;
-            height: 42px;
-            z-index: 2;
-            pointer-events: none;
-            background: rgba(8, 8, 12, 0.55);
-            -webkit-backdrop-filter: blur(9px) saturate(1.2);
-            backdrop-filter: blur(9px) saturate(1.2);
-            -webkit-mask-image: radial-gradient(ellipse 120% 120% at 100% 100%, #000 40%, transparent 78%);
-            mask-image: radial-gradient(ellipse 120% 120% at 100% 100%, #000 40%, transparent 78%);
-        }
-
-        @keyframes sleek-hover-float {
-            0%, 100% { transform: translateY(-5px); text-shadow: 0px 4px 15px rgba(0,0,0,0.1), 0px 0px 25px rgba(100,150,255,0.4); }
-            50% { transform: translateY(-8px); text-shadow: 0px 8px 20px rgba(0,0,0,0.15), 0px 0px 35px rgba(100,150,255,0.6); }
-        }
-
-        .mode-sleek .loud-highlight:hover, .mode-sleek .tech-highlight:hover {
-            animation: sleek-hover-float 3s ease-in-out infinite;
-            z-index: 20; color: inherit;
-        }
-
-        .mode-sleek .project-block { border: none; border-radius: 20px; overflow: hidden; background: #fff; border: 1px solid rgba(0,0,0,0.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,1), 0 10px 30px rgba(0,0,0,0.03); transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.4s cubic-bezier(0.19, 1, 0.22, 1); }
-        .mode-sleek .project-block:hover { transform: translateY(-8px); box-shadow: inset 0 0 0 1px rgba(255,255,255,1), 0 25px 50px rgba(0,0,0,0.08); z-index: 20; }
-        .mode-sleek .project-content { background: #fff; color: #0a0a0a; border-top: none; }
-        .mode-sleek .project-title { color: #000; }
-        .mode-sleek .project-sticker { position: absolute; top: 1rem; left: 1rem; background: #f4f4f4; color: #000; border-radius: 50px; font-family: var(--font-sub); font-size: 10px; padding: 5px 15px; font-weight: bold; z-index: 30; }
-        .mode-sleek .exec-btn { background: #f4f4f4; color: #000; border-radius: 50px; font-family: var(--font-sub); font-size: 10px; padding: 6px 15px; font-weight: bold; transition: 0.2s; }
-        .mode-sleek .exec-btn:hover { background: #000; color: #fff; }
-        .mode-sleek .img-fit { filter: brightness(0.9) saturate(0.8); transition: 0.4s; }
-        .mode-sleek .project-block:hover .img-fit { filter: brightness(1) saturate(1); transform: scale(1.02); }
-
-        /* === GRID ARCHITECTURE === */
-        .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 3.5rem 2.5rem; padding: 0 4rem 8rem 4rem; max-width: 1800px; margin: 0 auto; position: relative; z-index: 10; }
-        .project-block { display: flex; flex-direction: column; position: relative; }
-        .img-wrap { height: 260px; position: relative; width: 100%; overflow: hidden; }
-        .media-target { width: 100%; height: 100%; }
-        .img-fit { width: 100%; height: 100%; object-fit: cover; }
-
-        /* === AUDIO PLAYER DOCK === */
-        #audio-hub { position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 8500; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        .audio-card { width: auto; max-width: 90vw; padding: 0.75rem 1rem; border-radius: 4px; transition: 0.4s cubic-bezier(0.19, 1, 0.22, 1); display: flex; flex-direction: row; align-items: center; }
-
-        .mode-loud .audio-card { background: var(--accent-acid); color: #000; border: 3px solid #000; box-shadow: 8px 8px 0 #000; }
-        .mode-loud .audio-card .border-r, .mode-loud .audio-card .border-l { border-color: rgba(0,0,0,0.2) !important; }
-
-        @keyframes tech-glow-pulse { 0% { box-shadow: 0 0 10px rgba(0,255,65,0.2); } 50% { box-shadow: 0 0 25px rgba(0,255,65,0.6); } 100% { box-shadow: 0 0 10px rgba(0,255,65,0.2); } }
-        .mode-tech .audio-card { background: #000; color: #00ff41; border: 1px solid #00ff41; animation: tech-glow-pulse 3s infinite ease-in-out; }
-
-        .mode-sleek .audio-card { background: rgba(255,255,255,0.5); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.8); color: #000; box-shadow: 0 20px 40px rgba(0,0,0,0.1); border-radius: 16px; }
-
-        .audio-accordion { max-width: 0; opacity: 0; transition: max-width 0.5s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.3s; overflow: hidden; display: flex; align-items: center; }
-        .audio-accordion.open { max-width: 900px; opacity: 1; padding-left: 1.5rem; }
-
-        /* Skip buttons */
-        .skip-btn { background: transparent; color: inherit; border: 1px solid currentColor; border-radius: 50%; width: 26px; height: 26px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: 0.2s; opacity: 0.65; }
-        .skip-btn:hover { background: currentColor; opacity: 1; }
-        .skip-btn:hover svg { fill: var(--bg-color); }
-        .mode-loud .skip-btn { border-radius: 0; }
-        .mode-sleek .skip-btn { border-radius: 50%; }
-
-        .sensor-btn { background: transparent; color: inherit; border: none; font-size: 12px; display: flex; align-items: center; gap: 6px; padding: 0 6px; font-family: var(--font-sub); font-weight: bold; opacity: 0.6; transition: 0.2s; }
-        .sensor-btn:hover { opacity: 1; }
-        .sensor-btn svg { width: 14px; height: 14px; }
-        .sensor-btn.listening { opacity: 1; color: var(--accent-pink); animation: pulse-mic 1.5s infinite alternate; }
-        @keyframes pulse-mic { from { transform: scale(1); } to { transform: scale(1.15); } }
-        .mode-tech .sensor-btn.listening { color: #fff; text-shadow: 0 0 8px #fff; }
-
-        .eq-container { display: flex; gap: 2px; align-items: flex-end; height: 10px; width: 12px; margin-left: 6px; opacity: 0; transition: opacity 0.3s; }
-        .playing .eq-container { opacity: 1; }
-        .eq-bar { width: 2px; height: 10px; background: currentColor; transform-origin: bottom; transform: scaleY(0.2); animation: eq-bounce 0.5s infinite ease-in-out alternate; will-change: transform; }
-        .eq-bar:nth-child(1) { animation-delay: 0.1s; }
-        .eq-bar:nth-child(2) { animation-delay: 0.3s; }
-        .eq-bar:nth-child(3) { animation-delay: 0s; }
-        @keyframes eq-bounce { 0% { transform: scaleY(0.2); } 100% { transform: scaleY(1); } }
-
-        .help-trigger { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border: 1px solid currentColor; border-radius: 50%; font-size: 10px; font-weight: bold; opacity: 0.6; cursor: help; margin-left: 4px; }
-        .help-trigger:hover { opacity: 1; background: currentColor; color: var(--bg-color); }
-        .help-modal { position: absolute; bottom: calc(100% + 15px); left: 0; width: 240px; background: #000; color: #fff; border: 1px solid currentColor; padding: 1.25rem; font-family: var(--font-sub); font-size: 9px; line-height: 1.6; pointer-events: none; opacity: 0; transform: translateY(10px); transition: 0.3s; z-index: 9000; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .mode-sleek .help-modal { background: #fff; color: #000; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border-radius: 8px; }
-        .help-trigger:hover .help-modal { opacity: 1; transform: translateY(0); pointer-events: auto; }
-
-        #build-sticker { position: fixed; bottom: 3.5rem; right: 2rem; z-index: 8500; background: var(--accent-acid); color: #000; padding: 1.25rem; font-family: var(--font-main); font-size: 14px; text-transform: uppercase; border: 3px solid #000; box-shadow: 6px 6px 0 #000; transform: rotate(-4deg); transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-        #build-sticker:hover { transform: rotate(0deg) scale(1.05); background: var(--text-color); color: var(--bg-color); border-color: var(--bg-color); }
-        .mode-tech #build-sticker { background: #000; color: #00ff41; border-color: #00ff41; box-shadow: 0 0 15px rgba(0,255,65,0.2); transform: none; font-family: var(--font-sub); font-size: 12px; }
-        .mode-tech #build-sticker:hover { box-shadow: 0 0 25px rgba(0,255,65,0.5); background: rgba(0,255,65,0.1); }
-        .mode-sleek #build-sticker { background: #000; color: #fff; border-color: #000; border-radius: 50px; padding: 1rem 2rem; transform: none; font-family: var(--font-sub); font-size: 12px; }
-        .mode-sleek #build-sticker:hover { background: var(--accent-blue); border-color: var(--accent-blue); transform: translateY(-3px); }
-
-        #contact-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(5px); z-index: 200000; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.4s; }
-        #contact-modal.active { opacity: 1; pointer-events: auto; }
-        .modal-bg-click { position: absolute; inset: 0; cursor: pointer; }
-        .modal-content { background: var(--bg-color); color: var(--text-color); width: 100%; max-width: 500px; padding: 3.5rem 3rem 3rem 3rem; position: relative; border: 2px solid var(--text-color); transform: translateY(20px); transition: 0.4s cubic-bezier(0.19, 1, 0.22, 1); z-index: 200001; }
-        #contact-modal.active .modal-content { transform: translateY(0); }
-        .close-btn { position: absolute; top: 1rem; right: 1.5rem; font-family: var(--font-sub); font-weight: bold; font-size: 1.5rem; background: transparent; border: none; color: inherit; z-index: 30002; transition: opacity 0.2s; cursor: pointer; }
-        .close-btn:hover { opacity: 0.5; transform: scale(1.2); }
-
-        a, button, .audio-header, #build-sticker, .project-block, .play-btn, .loud-highlight, .tech-highlight, .icon-link { cursor: none; }
-        input, textarea { cursor: text; }
-
-        /* === MOBILE RESPONSIVE === */
-        @media (max-width: 768px) {
-            .ui-panel { top: 1rem; right: 0.75rem; left: 0.75rem; justify-content: center; transform: scale(0.9); transform-origin: top center; z-index: 9000; }
-
-            #boot-trigger { top: 5rem; left: 1.25rem; }
-
-            /* Audio player: stack vertically */
-            #audio-hub { bottom: 0; left: 0; right: 0; border-radius: 0; }
-            .audio-card {
-                flex-direction: column;
-                max-width: 100%;
-                padding: 0.6rem 1rem;
-                border-radius: 0 !important;
-                border-left: none !important;
-                border-right: none !important;
-                border-bottom: none !important;
-            }
-            /* Convert horizontal accordion to vertical drop */
-            .audio-accordion {
-                max-width: none !important;
-                width: 100%;
-                max-height: 0;
-                height: auto;
-                overflow: hidden;
-                padding-left: 0 !important;
-                opacity: 0;
-                transition: max-height 0.45s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.3s;
-            }
-            .audio-accordion.open {
-                max-height: 200px;
-                opacity: 1;
-                padding-top: 0.6rem;
-            }
-            /* The right border between title panel and accordion becomes a top border */
-            .audio-card > div:first-child {
-                border-right: none !important;
-                padding-right: 0 !important;
-                border-bottom: 1px solid rgba(128,128,128,0.25) !important;
-                padding-bottom: 0.5rem !important;
-            }
-            /* Full-width inner controls, no forced min-width */
-            #panel-main .flex.items-center.gap-4 {
-                min-width: 0 !important;
-                width: 100% !important;
-                gap: 0.5rem !important;
-                flex-wrap: nowrap;
-            }
-            #custom-progress-container { min-width: 60px !important; }
-            .icon-link { display: flex !important; }
-
-            /* Move "Let's Build" sticker to top-right so it never overlaps the bottom audio player */
-            #build-sticker {
-                top: 4.5rem;
-                right: 0.75rem;
-                bottom: auto;
-                font-size: 10px;
-                padding: 0.5rem 0.75rem;
-                transform: rotate(-2deg);
-            }
-
-            /* No blank tail — tighten section bottom padding and grid bottom padding */
-            .project-grid { padding: 0 1.25rem 4rem 1.25rem; gap: 2rem; grid-template-columns: 1fr; }
-            footer { padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
-
-            section { padding-top: 13rem !important; padding-bottom: 1rem !important; padding-left: 1.25rem !important; padding-right: 1.25rem !important; }
-            #boot-trigger.logo-in-flow { margin-top: 5rem; margin-left: 1.25rem; }
-            #boot-trigger.logo-in-flow ~ section { padding-top: 2rem !important; }
-            h1 { font-size: 2.75rem !important; line-height: 1 !important; }
-
-            /* Copyright text: tracking-widest is too wide on small screens */
-            .copyright-text { letter-spacing: 0.06em !important; font-size: 9px !important; }
-
-            /* Project titles — raise line-height so Bungee ascenders/descenders aren't clipped */
-            .project-title { font-size: 1.5rem !important; line-height: 1.35 !important; word-break: break-word; overflow: visible; }
-            /* Let project content grow to fit multi-line titles instead of fixed 210px */
-            .project-content { height: auto !important; min-height: 200px; }
-
-            .modal-content { padding: 2.5rem 1.5rem 2rem 1.5rem; margin: 0 1rem; }
-        }
-
-        @media (max-width: 480px) {
-            h1 { font-size: 2.25rem !important; }
-            /* Hide contact/social icon-links at this breakpoint */
-            .icon-link { display: none !important; }
-            /* But keep Spotify / SoundCloud / Bandcamp visible in the music player */
-            #music-platform-links .icon-link { display: flex !important; }
-            .audio-accordion.open { max-height: 260px; }
-            /* Allow accordion inner row to wrap so icons get their own line */
-            #panel-main .flex.items-center.gap-4 { flex-wrap: wrap !important; }
-            #music-platform-links {
-                width: 100%;
-                border-left: none !important;
-                padding-left: 0 !important;
-                border-top: 1px solid rgba(128,128,128,0.25);
-                padding-top: 0.5rem;
-                justify-content: center;
-                gap: 1.5rem !important;
-            }
-        }
-    </style>
-
-    <style id="waxtrace-card-anim">
-        /* ── WAXtrace card animated vinyl ─────────────────────────────── */
-        #proj-waxtrace .img-wrap {
-            background: #050505 !important;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .wt-card-scene {
-            width: 100%; height: 100%;
-            display: flex; flex-direction: column;
-            align-items: center; justify-content: center;
-            gap: 14px;
-        }
-        .wt-vinyl-wrap {
-            animation: wt-beat .484s cubic-bezier(.2,.8,.3,1) infinite;
-            filter: drop-shadow(0 0 24px rgba(255,215,0,.35));
-        }
-        .wt-vinyl-wrap svg { width: 180px; height: 180px; overflow: visible; }
-        .wt-vinyl-sheen { transform-origin: 256px 256px; animation: wt-spin 3s linear infinite; }
-        @keyframes wt-beat {
-            0%,100% { transform: scale(1); }
-            50%      { transform: scale(1.072); }
-        }
-        @keyframes wt-spin { to { transform: rotate(360deg); } }
-        .wt-wordmark {
-            display: flex;
-            font-family: 'Helvetica Neue', Arial, sans-serif;
-            font-size: 1.5rem;
-            letter-spacing: 4px;
-            animation: wt-word-beat .968s ease-out infinite;
-        }
-        .wt-wordmark b {
-            font-weight: 900;
-            background: linear-gradient(90deg, #FFD700 0%, #fff8b0 50%, #FFD700 100%);
-            background-size: 200%;
-            -webkit-background-clip: text; background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: wt-shimmer 5s ease-in-out infinite;
-        }
-        .wt-wordmark i {
-            font-style: normal; font-weight: 300;
-            background: linear-gradient(90deg, #d8d8d8 0%, #ffffff 50%, #d8d8d8 100%);
-            background-size: 200%;
-            -webkit-background-clip: text; background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: wt-shimmer 5s ease-in-out infinite .25s;
-        }
-        @keyframes wt-shimmer {
-            0%, 55% { background-position: 100% 0; }
-            100%     { background-position: -50% 0; }
-        }
-        @keyframes wt-word-beat {
-            0%       { filter: drop-shadow(0 0 10px rgba(255,215,0,.55)); }
-            40%, 100% { filter: drop-shadow(0 0 2px rgba(255,215,0,.12)); }
-        }
-    </style>
-
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "WebSite",
-          "@id": "https://andreamerella.com/#website",
-          "url": "https://andreamerella.com/",
-          "name": "Andrea Merella",
-          "description": "Portfolio of Andrea Merella — Audio Specialist and Creative Developer based in Amsterdam.",
-          "publisher": { "@id": "https://andreamerella.com/#person" }
-        },
-        {
-          "@type": "WebPage",
-          "@id": "https://andreamerella.com/#webpage",
-          "url": "https://andreamerella.com/",
-          "name": "Andrea Merella — Audio Specialist & Creative Developer, Amsterdam",
-          "description": "Andrea Merella is an audio specialist and creative developer in Amsterdam. Sound design, spatial audio, interactive web experiences, and full-stack engineering.",
-          "isPartOf": { "@id": "https://andreamerella.com/#website" },
-          "about": { "@id": "https://andreamerella.com/#person" }
-        },
-        {
-          "@type": "Person",
-          "@id": "https://andreamerella.com/#person",
-          "name": "Andrea Merella",
-          "givenName": "Andrea",
-          "familyName": "Merella",
-          "jobTitle": "Audio Specialist & Creative Developer",
-          "url": "https://andreamerella.com",
-          "image": "https://andreamerella.com/assets/images/og-preview.png",
-          "description": "Audio specialist and creative developer based in Amsterdam, working with sound design, spatial audio, interactive web experiences, and full-stack engineering.",
-          "address": {
-            "@type": "PostalAddress",
-            "addressLocality": "Amsterdam",
-            "addressCountry": "NL"
-          },
-          "sameAs": [
-            "https://vngrd.live",
-            "https://dufattur.nl",
-            "https://casaninacarignano.com",
-            "https://open.spotify.com/artist/0XPPJdH7cRPxVBSjXfi9iE",
-            "https://soundcloud.com/andrea_merella",
-            "https://andreamerella.bandcamp.com/",
-            "https://www.instagram.com/andrea_dris/",
-            "https://x.com/andrea_dris",
-            "https://www.youtube.com/@andreadris",
-            "https://github.com/AndreaMerella"
-          ],
-          "knowsAbout": ["Sound Design", "Spatial Audio", "Web Audio API", "WebGL", "Creative Coding", "Full-Stack Development", "Music Production"]
-        },
-        {
-          "@type": "SoftwareApplication",
-          "@id": "https://vngrd.live/#application",
-          "name": "VNGRD//",
-          "url": "https://vngrd.live",
-          "applicationCategory": "MultimediaApplication",
-          "operatingSystem": "Web Browser",
-          "description": "Experimental browser-native media system for real-time audiovisual production.",
-          "creator": { "@id": "https://andreamerella.com/#person" }
-        },
-        {
-          "@type": "SoftwareApplication",
-          "@id": "https://dufattur.nl/#application",
-          "name": "Du Fattur",
-          "url": "https://dufattur.nl",
-          "applicationCategory": "BusinessApplication",
-          "operatingSystem": "Web Browser",
-          "description": "Full-stack freelance OS — proforma invoicing, revenue analytics, PDF export, and bilingual IT/EN interface.",
-          "creator": { "@id": "https://andreamerella.com/#person" }
-        },
-        {
-          "@type": "WebApplication",
-          "@id": "https://casaninacarignano.com/#application",
-          "name": "Casa Nina Carignano",
-          "url": "https://casaninacarignano.com",
-          "applicationCategory": "TravelApplication",
-          "description": "Direct-booking site for a vacation apartment in Genova with smart check-in and multilingual support.",
-          "creator": { "@id": "https://andreamerella.com/#person" }
-        }
-      ]
-    }
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Andrea Merella · Sound & Systems Studio, Amsterdam</title>
+  <meta name="claude:search" content="A dark, editorial portfolio site for an audio specialist and creative developer. Visitors browse featured projects, filter a project index with hover previews and open full case studies. The hero is a field of signal lines that bends under the cursor and becomes a playable synth when sound is turned on. Studio-style personal website.">
+  <meta name="description" content="Andrea Merella is an audio specialist and creative developer in Amsterdam. Sound design, interactive web experiences and full-stack products.">
+  <link rel="canonical" href="https://andreamerella.com/">
+  <meta name="theme-color" content="#e9e5dc">
+  <meta name="color-scheme" content="light dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://andreamerella.com/">
+  <meta property="og:title" content="Andrea Merella · Sound & Systems Studio">
+  <meta property="og:description" content="Audio specialist and creative developer in Amsterdam. Sound design, interactive web and full-stack products.">
+  <meta property="og:image" content="https://andreamerella.com/assets/images/og-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@andrea_dris">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="96x96" href="favicon-96.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preload" href="studio/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try { var e = localStorage.getItem("am-edition"); if (e === "day" || e === "night" || e === "loud") document.documentElement.dataset.edition = e; } catch (_) {}</script>
+  <link rel="stylesheet" href="studio/studio.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "https://andreamerella.com/#person",
+    "name": "Andrea Merella",
+    "jobTitle": "Audio Specialist & Creative Developer",
+    "url": "https://andreamerella.com/",
+    "address": { "@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL" },
+    "knowsAbout": ["Sound design", "Web Audio API", "Creative coding", "WebGL", "Next.js", "React", "TypeScript", "Supabase", "Music production"],
+    "sameAs": [
+      "https://open.spotify.com/artist/0XPPJdH7cRPxVBSjXfi9iE",
+      "https://soundcloud.com/andrea_merella",
+      "https://andreamerella.bandcamp.com/",
+      "https://www.instagram.com/andrea_dris/",
+      "https://x.com/andrea_dris",
+      "https://www.youtube.com/@andreadris",
+      "https://github.com/AndreaMerella"
+    ]
+  }
+  </script>
 </head>
-<body class="mode-loud standby" id="portfolio-body">
+<body>
+  <div class="grain" aria-hidden="true"></div>
 
-    <!-- Noscript: reveal content for non-JS crawlers and users -->
-    <noscript>
-        <style>
-            body.standby section, body.standby main, body.standby footer,
-            body.standby #audio-hub, body.standby .ui-panel, body.standby #build-sticker {
-                opacity: 1 !important; pointer-events: auto !important; transform: none !important;
-            }
-            body.standby { background-color: #f6f6f6 !important; color: #050505 !important; overflow: auto !important; height: auto !important; }
-            body.standby #boot-trigger { position: relative !important; top: auto !important; left: auto !important; transform: none !important; margin-top: 3rem; margin-left: 3rem; }
-        </style>
-    </noscript>
-
-    <div id="interactive-grid"></div>
-
-    <div id="custom-cursor"></div>
-    <div class="cursor-trail w-4 h-4" id="trail-1"></div>
-    <div class="cursor-trail w-2 h-2" id="trail-2"></div>
-
-    <nav class="ui-panel" aria-label="Visual mode switcher">
-        <button class="mode-btn active" onclick="setMode('mode-loud', this)">01_LOUD</button>
-        <button class="mode-btn" onclick="setMode('mode-tech', this)">02_TECH</button>
-        <button class="mode-btn" onclick="setMode('mode-sleek', this)">03_SLEEK</button>
-        <button id="fx-toggle" class="fx-btn" onclick="toggleFX()">FX: ON</button>
+  <!-- ============ NAV ============ -->
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Andrea Merella, back to top">
+      <span class="mark" aria-hidden="true"><i></i></span><span class="name">Andrea Merella</span>
+    </a>
+    <nav class="nav-links mono" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#listen">Listen</a>
+      <a href="#contact">Contact</a>
     </nav>
+    <div class="nav-right">
+      <div class="editions mono" id="editions" role="group" aria-label="Edition">
+        <button data-ed="day" aria-pressed="true"><span>Day</span></button>
+        <button data-ed="night" aria-pressed="false"><span>Night</span></button>
+        <button data-ed="loud" aria-pressed="false"><span>Loud</span></button>
+      </div>
+      <button class="sound-toggle mono" id="sound" aria-pressed="false" aria-label="Toggle sound">
+        <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="lbl">Sound off</span>
+      </button>
+    </div>
+  </header>
 
-    <header id="boot-trigger" class="flex flex-col">
-        <div class="logo-text font-['Bungee'] text-6xl tracking-tighter mb-2">AM<span class="loud-dot">.</span></div>
-        <div class="copyright-text font-['Space_Mono'] text-[10px] font-bold uppercase opacity-60 tracking-widest transition-opacity duration-1000">
-            © 2026 ANDREA MERELLA
-        </div>
-    </header>
+  <main id="top">
 
-    <section class="pt-12 pb-20 px-16 max-w-7xl relative z-10">
-        <h1 class="font-['Bungee'] text-[5rem] uppercase leading-[0.85] mb-6">
-            Engineering <span class="loud-highlight">Sound</span> <br> <span class="loud-amp">&</span> <span class="tech-highlight">Systems</span>.
-        </h1>
-        <p class="font-['Space_Mono'] text-base max-w-2xl opacity-80 leading-relaxed">Audio Specialist and Creative Developer based in Amsterdam. I work with sound and visuals, architect robust web frameworks, and build high-voltage, all-around digital experiences.</p>
+    <!-- ============ HERO ============ -->
+    <section class="hero band wrap" aria-label="Introduction">
+      <canvas id="field" aria-hidden="true"></canvas>
+
+      <div class="hero-meta mono fade-in">
+        <p><span class="dot"></span>&nbsp; Open to projects &amp; roles</p>
+        <p class="mute">Audio specialist<br>Creative developer</p>
+        <p class="mute">Amsterdam, NL<br><span id="clock">--:-- CET</span></p>
+      </div>
+
+      <h1>
+        <span class="ln"><span>I design how things</span></span>
+        <span class="ln"><span><button class="word w1" data-word="sound" data-tip="Play me">sound</button>, and build the</span></span>
+        <span class="ln"><span><button class="word w2" data-word="systems" data-tip="Switch edition">systems</button> they run on.</span></span>
+      </h1>
+
+      <div class="hero-foot fade-in">
+        <p class="intro"><strong>Andrea Merella</strong> works where sound design, creative coding and product engineering meet: from browser-native audio tools to full-stack apps people use every day.</p>
+        <p class="hint mono mute" id="hint">Move to tune the signal · Tap “sound” to switch it on</p>
+        <p class="scroll mono mute"><a href="#work">Selected work ↓</a></p>
+      </div>
     </section>
 
-    <main class="project-grid">
+    <!-- ============ WORK ============ -->
+    <section class="section band wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head reveal">
+        <span class="idx mono mute">01 / Work</span>
+        <h2 id="work-title">Selected work</h2>
+        <span class="aside mono mute">Sound · Interactive · Product</span>
+      </div>
 
-        <!-- VNGRD -->
-        <div class="project-block group" id="proj-vanguard">
-            <span class="project-sticker bg-white">HYBRID WORKSTATION</span>
-            <div class="img-wrap">
-                <div class="media-target w-full h-full">
-                    <video src="assets/images/vngrd.mp4" class="img-fit" autoplay loop muted playsinline></video>
-                </div>
-            </div>
-            <div class="project-content p-6 flex flex-col justify-between h-[210px] relative z-10">
-                <div>
-                    <h2 class="project-title font-['Bungee'] text-3xl uppercase mb-3 leading-none tracking-tight">VNGRD//</h2>
-                    <p class="font-['Space_Mono'] text-[11px] leading-snug opacity-90">Experimental browser-native media system for real-time audiovisual production.</p>
-                </div>
-                <div><a href="https://vngrd.live" target="_blank" class="exec-btn" id="link-vanguard">EXECUTE HUB &rarr;</a></div>
-            </div>
+      <div class="featured" id="featured"></div>
+
+      <div class="filters mono" id="filters" role="toolbar" aria-label="Filter projects"></div>
+      <ol class="index" id="index"></ol>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="section band wrap" id="services" aria-labelledby="svc-title">
+      <div class="section-head reveal">
+        <span class="idx mono mute">02 / Services</span>
+        <h2 id="svc-title">Four channels, <em>one signal chain</em>.</h2>
+        <span class="aside mono mute">Hands-on, concept to release</span>
+      </div>
+
+      <div class="services">
+        <article class="svc reveal">
+          <div class="head mono"><span>CH 01</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <h3>Sound</h3>
+          <p>Audio that carries meaning, for products, interfaces, brands and records.</p>
+          <ul>
+            <li>Sound design for products &amp; UI <span class="mono">SFX</span></li>
+            <li>Sonic identity &amp; audio branding <span class="mono">ID</span></li>
+            <li>Interactive &amp; spatial web audio <span class="mono">3D</span></li>
+            <li>Music production, mix &amp; master <span class="mono">LP</span></li>
+          </ul>
+        </article>
+        <article class="svc reveal">
+          <div class="head mono"><span>CH 02</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <h3>Interactive</h3>
+          <p>Real-time, audio-reactive experiences that run in any browser, no installs.</p>
+          <ul>
+            <li>Creative development <span class="mono">GL</span></li>
+            <li>Audio-visual tools &amp; instruments <span class="mono">AV</span></li>
+            <li>Installations &amp; live visuals <span class="mono">RT</span></li>
+            <li>Rapid concept prototyping <span class="mono">R&amp;D</span></li>
+          </ul>
+        </article>
+        <article class="svc reveal">
+          <div class="head mono"><span>CH 03</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <h3>Product</h3>
+          <p>Production-grade web apps, from first sketch to deployed and maintained.</p>
+          <ul>
+            <li>Full-stack web applications <span class="mono">APP</span></li>
+            <li>Offline-first PWAs <span class="mono">PWA</span></li>
+            <li>Booking &amp; business sites <span class="mono">WEB</span></li>
+            <li>UX, UI &amp; interface systems <span class="mono">UI</span></li>
+          </ul>
+        </article>
+        <article class="svc reveal">
+          <div class="head mono"><span>CH 04</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <h3>Performance</h3>
+          <p>The artistic side: voice, music and live audiovisual work.</p>
+          <ul>
+            <li>Voiceover &amp; voice acting <span class="mono">VO</span></li>
+            <li>Character &amp; narration <span class="mono">VA</span></li>
+            <li>Releases, edits &amp; remixes <span class="mono">EP</span></li>
+            <li>Live audiovisual sets <span class="mono">AV</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="stack mono reveal">
+        <span><b>Audio</b>Web Audio API · Spatial audio · DSP · Synthesis</span>
+        <span><b>Visual</b>WebGL · WebGPU · Three.js · GLSL · Canvas</span>
+        <span><b>Product</b>Next.js · React · TypeScript · Node · Supabase · Vercel</span>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section band wrap" id="about" aria-labelledby="about-title">
+      <div class="section-head reveal">
+        <span class="idx mono mute">03 / About</span>
+        <h2 id="about-title">The studio</h2>
+        <span class="aside mono mute">Independent · Amsterdam</span>
+      </div>
+
+      <div class="about">
+        <p class="statement reveal">An ear for detail and an engineer’s discipline. I treat every interface like a mix: <em>balance, clarity, and nothing</em> that doesn’t need to be there.</p>
+        <div class="body reveal">
+          <p>I’m Andrea Merella, an audio specialist and creative developer based in Amsterdam. My work sits between sound design, interactive media and web engineering.</p>
+          <p>I like to work on the whole thing: the idea, the sound, the interface and the code. Most of the projects below I took from a first sketch to something people use.</p>
+          <p>The artistic side never left: I release music under my own name and work as a voice actor and voiceover artist.</p>
         </div>
 
-        <!-- GRAPPOLO -->
-        <div class="project-block group" id="proj-grappolo-top">
-            <span class="project-sticker bg-sky-400 text-black">HEALTH TECH</span>
-            <div class="img-wrap" style="background:#0B0E11;">
-                <div class="media-target w-full h-full">
-                    <img src="assets/images/grappolo-cover.png" class="img-fit" alt="Grappolo — Voice-first Cluster Headache Diary" style="object-position: center center;">
-                </div>
+        <div class="facts">
+          <div class="fact reveal"><span class="mono mute">Based in</span><div class="v">Amsterdam, NL</div></div>
+          <div class="fact reveal"><span class="mono mute">Disciplines</span><div class="v">Sound · Code · Voice</div></div>
+          <div class="fact reveal"><span class="mono mute">Shipped</span><div class="v"><span id="count">11</span> projects</div></div>
+          <div class="fact reveal"><span class="mono mute">Find me</span><div class="v"><a href="https://www.instagram.com/andrea_dris/" target="_blank" rel="noopener">@andrea_dris ↗</a></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LISTEN ============ -->
+    <section class="section band wrap" id="listen" aria-labelledby="listen-title">
+      <div class="section-head reveal">
+        <span class="idx mono mute">04 / Listen</span>
+        <h2 id="listen-title">Music &amp; <em>voice</em></h2>
+        <span class="aside mono mute">The artistic side</span>
+      </div>
+
+      <div class="voice">
+        <div class="artist reveal">
+          <div class="sleeve" id="sleeve">
+            <div class="disc" aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="99" fill="#0b0b0b"/>
+                <g fill="none" stroke="#fff" stroke-opacity=".07">
+                  <circle cx="100" cy="100" r="92"/><circle cx="100" cy="100" r="86"/><circle cx="100" cy="100" r="80"/>
+                  <circle cx="100" cy="100" r="74"/><circle cx="100" cy="100" r="68"/><circle cx="100" cy="100" r="62"/>
+                  <circle cx="100" cy="100" r="56"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="44"/>
+                </g>
+                <path d="M100 100 L40 30 A92 92 0 0 1 80 10 Z" fill="#fff" fill-opacity=".06"/>
+                <circle cx="100" cy="100" r="34" class="label"/>
+                <text x="100" y="104" text-anchor="middle" class="label-t">DRIS</text>
+                <circle cx="100" cy="100" r="3" fill="#0b0b0b"/>
+              </svg>
             </div>
-            <div class="project-content p-6 flex flex-col justify-between h-[210px] relative z-10">
-                <div>
-                    <h2 class="project-title font-['Bungee'] text-3xl uppercase mb-3 leading-none tracking-tight">GRAPPOLO</h2>
-                    <p class="font-['Space_Mono'] text-[11px] leading-snug opacity-90">Photophobia-safe voice-first attack diary for cluster headache & migraine patients. Dark UI for pain episodes, speech recognition in 3 languages, circadian pattern charts, 1-page neurology PDF. PWA, offline-first, built for the 15-minute consultation.</p>
-                </div>
-                <div><a href="https://www.clusterheadache.nl" target="_blank" rel="noopener noreferrer" class="exec-btn" id="link-grappolo-top">VISIT SITE &rarr;</a></div>
+            <div class="cover">
+              <span class="mono">Andrea Merella</span>
+              <div class="dris">DRIS</div>
+              <svg class="cover-wave" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q 25 4 50 30 T 100 30 T 150 30 T 200 30 T 250 30 T 300 30 T 350 30 T 400 30" /></svg>
+              <span class="mono">Records · Edits · Voice</span>
             </div>
+          </div>
+          <button class="btn solid mono listen-btn" id="listen-btn" data-src="https://open.spotify.com/embed/artist/0XPPJdH7cRPxVBSjXfi9iE?utm_source=generator&amp;theme=0">▶ Play on Spotify</button>
+          <div class="embed" id="embed" hidden></div>
         </div>
 
-        <!-- I DO NOT HAVE DREAMS, I HAVE NIGHTMARES -->
-        <div class="project-block group" id="proj-nightlog">
-            <span class="project-sticker bg-purple-600 text-white">NIGHTMARE JOURNAL</span>
-            <div class="img-wrap" style="background:#03010c;">
-                <div class="media-target w-full h-full">
-                    <img src="assets/images/nightlog-cover.png" class="img-fit" alt="I Do Not Have Dreams, I Have Nightmares" style="object-position: center center;">
-                </div>
+        <div class="music reveal">
+          <div class="mrow">
+            <span class="mono faint">Records</span>
+            <h3>Releases &amp; edits</h3>
+            <p>Music, edits and sound design released under my own name.</p>
+            <div class="mlinks mono">
+              <a href="https://open.spotify.com/artist/0XPPJdH7cRPxVBSjXfi9iE" target="_blank" rel="noopener">Spotify ↗</a>
+              <a href="https://soundcloud.com/andrea_merella" target="_blank" rel="noopener">SoundCloud ↗</a>
+              <a href="https://andreamerella.bandcamp.com/" target="_blank" rel="noopener">Bandcamp ↗</a>
             </div>
-            <div class="project-content p-6 flex flex-col justify-between h-[210px] relative z-10">
-                <div>
-                    <h2 class="project-title font-['Bungee'] text-xl uppercase mb-3 leading-tight tracking-tight">I DO NOT HAVE DREAMS, I HAVE NIGHTMARES</h2>
-                    <p class="font-['Space_Mono'] text-[11px] leading-snug opacity-90">Log your nightmares. Visualize them with AI. Google Sheets-backed so every entry is tracked — patterns emerge whether you want them to or not. PWA, works on any device.</p>
-                </div>
-                <div><a href="https://i-do-not-have-dreams-ihave-nightmar.vercel.app/" target="_blank" class="exec-btn" id="link-nightlog">EXECUTE HUB &rarr;</a></div>
-            </div>
+          </div>
+          <div class="mrow">
+            <span class="mono faint">Voice</span>
+            <h3>Voiceover &amp; acting</h3>
+            <p>Narration, characters and voiceover.</p>
+            <div class="mlinks mono"><button data-chat="Sound or voice work">Ask about voice work →</button></div>
+          </div>
+          <div class="mrow">
+            <span class="mono faint">Video</span>
+            <h3>Sessions &amp; visuals</h3>
+            <p>Audiovisual experiments and live material.</p>
+            <div class="mlinks mono"><a href="https://www.youtube.com/@andreadris" target="_blank" rel="noopener">YouTube ↗</a></div>
+          </div>
         </div>
+      </div>
+    </section>
 
-        <!-- CASA NINA -->
-        <div class="project-block group" id="proj-casanina">
-            <span class="project-sticker bg-[#b5703a] text-white">HOSPITALITY</span>
-            <div class="img-wrap" style="background:#faf8f4;">
-                <object type="image/svg+xml" data="assets/bocca-anim.svg" tabindex="-1" style="width:100%;height:100%;display:block;outline:none;border:none;pointer-events:none;" aria-label="Casa Nina Carignano"></object>
-            </div>
-            <div class="project-content p-6 flex flex-col justify-between h-[210px] relative z-10">
-                <div>
-                    <h2 class="project-title font-['Bungee'] text-3xl uppercase mb-3 leading-none tracking-tight">CASA NINA</h2>
-                    <p class="font-['Space_Mono'] text-[11px] leading-snug opacity-90">Direct-booking site for a vacation apartment in Genova. Next.js 15, animated SVG scenes, multilingual, Vikey smart check-in, promo code system. 5.0 ★ on Airbnb.</p>
-                </div>
-                <div><a href="https://casaninacarignano.com/" target="_blank" class="exec-btn" id="link-casanina">VISIT SITE &rarr;</a></div>
-            </div>
+    <!-- ============ CONTACT ============ -->
+    <section class="contact band wrap" id="contact" aria-labelledby="contact-title">
+      <span class="mono mute reveal" style="display:block;margin-bottom:28px">05 / Contact</span>
+      <h2 class="big reveal" id="contact-title">Let’s make something<br>that <em>sounds right</em>.</h2>
+
+      <div class="contact-row">
+        <!-- EDIT: set your public email in studio.js (CONTACT_EMAIL) -->
+        <a class="mail reveal" id="mail" href="#">
+          <span id="mail-addr">hello@andreamerella.com</span>
+          <span class="copy mono">Copy ⧉</span>
+        </a>
+        <button class="chat-cta mono reveal" data-chat="">Or start a chat →</button>
+        <div class="socials mono reveal">
+          <a href="https://www.instagram.com/andrea_dris/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://x.com/andrea_dris" target="_blank" rel="noopener">X</a>
+          <a href="https://github.com/AndreaMerella" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.youtube.com/@andreadris" target="_blank" rel="noopener">YouTube</a>
         </div>
+      </div>
 
-        <!-- EXPLORER -->
-        <div class="project-block group" id="proj-explorer">
-            <span class="project-sticker bg-blue-500 text-white">GEODATA</span>
-            <div class="img-wrap">
-                <div class="media-target w-full h-full">
-                    <img src="assets/images/amsterdam-explorer-cover.png" class="img-fit" alt="Amsterdam Explorer">
-                </div>
-            </div>
-            <div class="project-content p-6 flex flex-col justify-between h-[210px] relative z-10">
-                <div>
-                    <h2 class="project-title font-['Bungee'] text-3xl uppercase mb-3 leading-none tracking-tight">AMSTERDAM ADVENTURE</h2>
-                    <p class="font-['Space_Mono'] text-[11px] leading-snug opacity-90">An interactive, educational Progressive Web App (PWA) designed to help kids navigate and map the urban soundscape of Amsterdam.</p>
-                </div>
-                <div><a href="https://andreamerella.github.io/AmsterdamExplorer/index.html" target="_blank" class="exec-btn" id="link-explorer">EXECUTE HUB &rarr;</a></div>
-            </div>
+      <footer class="footer mono">
+        <span>© 2026 Andrea Merella</span>
+        <span>Sound · Interactive · Product</span>
+        <span><a href="classic/">Previous portfolio ↗</a></span>
+      </footer>
+    </section>
+  </main>
+
+  <div class="timecode mono" id="tc" aria-hidden="true"><b>●</b> TC 00:00:00:00</div>
+  <div class="preview" id="preview" aria-hidden="true"></div>
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ============ CHAT ============ -->
+  <button class="talk mono" id="talk" aria-controls="chat" aria-expanded="false"><span class="dot"></span> Let’s talk</button>
+  <section class="chat" id="chat" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
+    <header class="chat-head">
+      <span class="chat-avatar" aria-hidden="true">AM</span>
+      <div>
+        <b id="chat-title">Andrea Merella</b>
+        <span class="mono mute">Amsterdam · replies by email</span>
+      </div>
+      <button class="chat-x" id="chat-x" aria-label="Close chat">✕</button>
+    </header>
+    <div class="chat-log" id="chat-log" aria-live="polite"></div>
+    <div class="chat-choices" id="chat-choices"></div>
+    <form class="chat-form" id="chat-form" autocomplete="on">
+      <label class="sr" for="chat-in">Your reply</label>
+      <textarea id="chat-in" rows="1" placeholder="Type your reply…" disabled></textarea>
+      <button class="chat-send" id="chat-send" aria-label="Send" disabled>↑</button>
+    </form>
+  </section>
+
+  <!-- ============ CASE STUDY ============ -->
+  <div class="cs" id="cs" role="dialog" aria-modal="true" aria-labelledby="cs-title">
+    <div class="cs-scrim" data-close></div>
+    <article class="cs-panel" id="cs-panel" tabindex="-1">
+      <div class="cs-bar">
+        <span class="mono mute" id="cs-count">01 / 11</span>
+        <div class="ctl">
+          <a class="btn solid mono" id="cs-live" href="#" target="_blank" rel="noopener">Visit live ↗</a>
+          <button class="btn mono" data-close aria-label="Close case study">Close ✕</button>
         </div>
-
-        <!-- DU FATTUR -->
-        <div class="project-block group" id="proj-dufattur">
-            <span class="project-sticker bg-[#3b82f6] text-white">FREELANCE OS</span>
-            <div class="img-wrap" style="background: #0a0a0a;">
-                <div class="media-target w-full h-full flex items-center justify-center" style="background: radial-gradient(ellipse at 60% 40%, rgba(59,130,246,0.12) 0%, #0a0a0a 70%);">
-                    <div style="font-family:'Courier New',monospace; text-align:left; padding:1.5rem; width:90%;">
-                        <div style="color:#3b82f6; font-size:1.5rem; font-weight:900; letter-spacing:-0.03em; line-height:1;">DU<span style="color:#fff;">FATTUR</span></div>
-                        <div style="color:#444; font-size:9px; font-weight:700; letter-spacing:0.25em; text-transform:uppercase; margin-top:4px;">The Freelance OS</div>
-                        <div style="margin-top:1rem; display:flex; flex-direction:column; gap:6px;">
-                            <div style="background:#111; border:1px solid #1c1c1c; border-radius:6px; padding:6px 10px; color:#666; font-size:9px;">⚡ Dashboard</div>
-                            <div style="background:#111; border:1px solid rgba(59,130,246,0.3); border-radius:6px; padding:6px 10px; color:#3b82f6; font-size:9px;">📋 Proforma Invoice</div>
-                            <div style="background:#111; border:1px solid #1c1c1c; border-radius:6px; padding:6px 10px; color:#666; font-size:9px;">📊 Analytics</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="project-content p-6 flex flex-col justify-between h-[210px] relative z-10">
-                <div>
-                    <h2 class="project-title font-['Bungee'] text-3xl uppercase mb-3 leading-none tracking-tight">DU FATTUR</h2>
-                    <p class="font-['Space_Mono'] text-[11px] leading-snug opacity-90">Full-stack freelance OS — proforma invoicing, revenue analytics, PDF export, Supabase backend, and bilingual IT/EN interface.</p>
-                </div>
-                <div><a href="https://dufattur.nl" target="_blank" class="exec-btn" id="link-dufattur">EXECUTE HUB &rarr;</a></div>
-            </div>
-        </div>
-
-        <!-- GRIFONE SPOTTER -->
-        <div class="project-block group" id="proj-grifone">
-            <span class="project-sticker bg-red-600 text-white">SPORTS TECH</span>
-            <div class="img-wrap" style="background: linear-gradient(135deg, #011E41 0%, #0b0c2a 45%, #2a0608 75%, #E5002A 100%);">
-                <div class="media-target w-full h-full flex items-center justify-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" style="width:60%;height:60%;opacity:0.85;">
-                        <text x="100" y="118" text-anchor="middle" font-family="Impact,sans-serif" font-size="80" fill="#fff" letter-spacing="2">G</text>
-                        <text x="100" y="148" text-anchor="middle" font-family="Impact,sans-serif" font-size="13" fill="#D4AF37" letter-spacing="4">RICERCATORI</text>
-                        <rect x="0" y="0" width="200" height="5" fill="#E5002A" opacity="0.9"/>
-                    </svg>
-                </div>
-            </div>
-            <div class="project-content p-6 flex flex-col justify-between h-[210px] relative z-10">
-                <div>
-                    <h2 class="project-title font-['Bungee'] text-3xl uppercase mb-3 leading-none tracking-tight">GRIFONE_SPOTTER</h2>
-                    <p class="font-['Space_Mono'] text-[11px] leading-snug opacity-90">Real-time geolocated fan tracker for Genoa CFC — spot, map, and connect with the rossoblù faithful across Liguria and beyond.</p>
-                </div>
-                <div><a href="https://andreamerella.github.io/grifone-spotter/" target="_blank" class="exec-btn" id="link-grifone">EXECUTE HUB &rarr;</a></div>
-            </div>
-        </div>
-
-        <!-- DRIS_LAB -->
-        <div class="project-block group" id="proj-dris-lab">
-            <span class="project-sticker bg-cyan-400">AUDIO/VISUAL</span>
-            <div class="img-wrap">
-                <div class="media-target w-full h-full">
-                    <img src="assets/images/drislab.png" class="img-fit" alt="DRIS_LAB">
-                </div>
-            </div>
-            <div class="project-content p-6 flex flex-col justify-between h-[210px] relative z-10">
-                <div>
-                    <h2 class="project-title font-['Bungee'] text-3xl uppercase mb-3 leading-none tracking-tight">DRIS_LAB</h2>
-                    <p class="font-['Space_Mono'] text-[11px] leading-snug opacity-90">Interactive audio-visual platform for advanced sound synthesis and real-time visual rendering.</p>
-                </div>
-                <div><a href="https://andreamerella.github.io/DrisLab/" target="_blank" class="exec-btn" id="link-dris-lab">EXECUTE HUB &rarr;</a></div>
-            </div>
-        </div>
-
-        <!-- WAXTRACE -->
-        <div class="project-block group" id="proj-waxtrace">
-            <span class="project-sticker" style="background:#e8a020;color:#0c0a08;">VINYL DIGGER</span>
-            <div class="img-wrap">
-                <div class="wt-card-scene">
-                    <div class="wt-vinyl-wrap">
-                        <svg viewBox="48 48 416 416" aria-hidden="true">
-                            <defs>
-                                <clipPath id="wtDiscH"><circle cx="256" cy="256" r="193"/></clipPath>
-                                <radialGradient id="wtShineH" cx="256" cy="256" r="193" gradientUnits="userSpaceOnUse">
-                                    <stop offset=".3" stop-color="#fff" stop-opacity="0"/>
-                                    <stop offset=".65" stop-color="#fff" stop-opacity=".2"/>
-                                    <stop offset="1" stop-color="#fff" stop-opacity=".06"/>
-                                </radialGradient>
-                                <filter id="wtSoftH" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="7"/></filter>
-                            </defs>
-                            <circle cx="256" cy="256" r="200" fill="#050505" stroke="#FFD700" stroke-width="12"/>
-                            <g clip-path="url(#wtDiscH)">
-                                <circle cx="256" cy="256" r="191" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="185" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="179" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="173" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="167" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="161" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="155" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="149" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="143" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="137" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="131" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="125" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="119" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="113" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="107" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="101" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="95" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="89" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="83" fill="none" stroke="#fff" stroke-opacity="0.075" stroke-width="1.2"/>
-                                <circle cx="256" cy="256" r="162" fill="none" stroke="#000" stroke-opacity=".85" stroke-width="3.5"/>
-                                <circle cx="256" cy="256" r="131" fill="none" stroke="#000" stroke-opacity=".85" stroke-width="3.5"/>
-                                <circle cx="256" cy="256" r="101" fill="none" stroke="#000" stroke-opacity=".85" stroke-width="3.5"/>
-                                <g class="wt-vinyl-sheen" filter="url(#wtSoftH)">
-                                    <path d="M256 256L113.3 127.5A192 192 0 0 1 184.1 78.0Z" fill="url(#wtShineH)"/>
-                                    <path d="M256 256L398.7 384.5A192 192 0 0 1 327.9 434.0Z" fill="url(#wtShineH)"/>
-                                </g>
-                                <circle cx="256" cy="256" r="62" fill="#050505"/>
-                            </g>
-                            <g transform="translate(257 257) scale(.86) translate(-257 -257)">
-                                <path d="M118 184L156 330L195 234L234 330L272 184M298 184H396M347 184V330" fill="none" stroke="#050505" stroke-width="50" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3"/>
-                                <path d="M118 184L156 330L195 234L234 330L272 184M298 184H396M347 184V330" fill="none" stroke="#FFD700" stroke-width="36" stroke-linecap="square" stroke-linejoin="miter" stroke-miterlimit="3"/>
-                            </g>
-                        </svg>
-                    </div>
-                    <div class="wt-wordmark"><b>WAX</b><i>TRACE</i></div>
-                </div>
-            </div>
-            <div class="project-content p-6 flex flex-col justify-between h-[210px] relative z-10">
-                <div>
-                    <h2 class="project-title font-['Bungee'] text-3xl uppercase mb-3 leading-none tracking-tight">WAXtrace</h2>
-                    <p class="font-['Space_Mono'] text-[11px] leading-snug opacity-90">PWA vinyl digger — Shazam any record, detect BPM + key (Camelot wheel), and save white labels &amp; unreleased tracks to your crate when nothing matches.</p>
-                </div>
-                <div><a href="https://waxtrace.nl" target="_blank" class="exec-btn" id="link-sdrocer">EXECUTE HUB &rarr;</a></div>
-            </div>
-        </div>
-
-        <!-- MATTIE / WEB3 -->
-        <div class="project-block group" id="proj-mattie">
-            <span class="project-sticker bg-pink-500 text-white">WEB3 PLATFORM</span>
-            <div class="img-wrap">
-                <div class="media-target w-full h-full">
-                    <img src="assets/images/mattie-web3.jpg" class="img-fit" alt="MATTIE / WEB3">
-                </div>
-            </div>
-            <div class="project-content p-6 flex flex-col justify-between h-[210px] relative z-10">
-                <div>
-                    <h2 class="project-title font-['Bungee'] text-3xl uppercase mb-3 leading-none tracking-tight">MATTIE / WEB3</h2>
-                    <p class="font-['Space_Mono'] text-[11px] leading-snug opacity-90">A Web3 project focused on digital wearables and metaverse architecture. Originating in the Voxels metaverse, MATTIE was an active digital space used to display and sell custom NFT wearables and voxel collectibles across Ethereum, Tezos, and the broader decentralized web.</p>
-                </div>
-                <div><a href="https://andreamerellaaudio.wixsite.com/driscreativelab/mattie-web3" target="_blank" class="exec-btn" id="link-mattie">EXECUTE HUB &rarr;</a></div>
-            </div>
-        </div>
-
-    </main>
-
-    <footer class="relative z-10 pt-8 pb-24 px-16 max-w-7xl mx-auto" style="opacity:0; transform:translateY(40px); transition: opacity 1.2s 0.9s, transform 1.2s 0.9s cubic-bezier(0.19, 1, 0.22, 1);">
-        <p class="font-['Space_Mono'] text-[10px] opacity-50 uppercase tracking-wider">
-            © 2026 Andrea Merella · Audio Specialist & Creative Developer · Amsterdam, NL
-        </p>
-    </footer>
-
-    <!-- MUSIC PLAYER DOCK -->
-    <div id="audio-hub">
-        <div class="audio-card" id="music-player-card">
-
-            <div class="flex items-center pr-5 border-r border-[rgba(128,128,128,0.25)]">
-                <div class="flex flex-col cursor-pointer hover:opacity-70 transition-opacity mr-4" onclick="toggleAudio('main')">
-                    <span class="font-['Bungee'] text-[13px] leading-none mb-0.5 tracking-wide">♫ MUSIC PLAYER</span>
-                    <span class="font-['Space_Mono'] text-[9px] font-bold opacity-70 tracking-widest">// SYSTEM AUDIO</span>
-                </div>
-
-                <button class="sensor-btn bg-black/10 rounded px-2 py-1" id="mic-trigger" onclick="event.stopPropagation(); toggleVoiceAndClap();">
-                    <span class="text-[9px]">CMD: OFF</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
-                </button>
-
-                <div class="help-trigger">?
-                    <div class="help-modal text-left">
-                        <strong class="text-[12px] block border-b border-current pb-2 mb-3">VOICE & AUDIO CMD</strong>
-                        <ul class="list-none p-0 m-0 space-y-2">
-                            <li><span class="opacity-60">Say</span> "Music" — <span class="opacity-60">Play / Pause</span></li>
-                            <li><span class="opacity-60">Say</span> "Next / Previous" — <span class="opacity-60">Change Track</span></li>
-                            <li><span class="opacity-60">Say</span> "Vanguard" <span class="opacity-60">(or any project) to launch.</span></li>
-                            <li class="pt-2 mt-2 border-t border-[rgba(255,255,255,0.2)]"><span class="opacity-60">Action:</span> Clap Hands — <span class="opacity-60">Play / Pause</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <div id="panel-main" class="audio-accordion">
-                <audio id="native-audio"></audio>
-
-                <div class="flex items-center gap-4 w-full min-w-[380px]">
-
-                    <!-- Prev / Play / Next controls -->
-                    <div class="flex items-center gap-2 flex-shrink-0">
-                        <button class="skip-btn" id="custom-prev-btn" onclick="skipTrack(-1)" title="Previous">
-                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
-                        </button>
-
-                        <button id="custom-play-btn" class="play-btn w-8 h-8 flex-shrink-0 flex items-center justify-center border-2 border-current rounded-full hover:bg-current hover:text-[var(--bg-color)] transition-colors mode-loud:rounded-none">
-                            <svg id="icon-play" class="w-3.5 h-3.5 ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-14 9V3z"/></svg>
-                            <svg id="icon-pause" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
-                        </button>
-
-                        <button class="skip-btn" id="custom-next-btn" onclick="skipTrack(1)" title="Next">
-                            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
-                        </button>
-                    </div>
-
-                    <div class="flex flex-col min-w-0">
-                        <div class="flex items-center">
-                            <span id="track-title" class="font-['Space_Mono'] text-[11px] uppercase font-bold truncate max-w-[140px]">01_VNGRD.WAV</span>
-                            <div class="eq-container">
-                                <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
-                            </div>
-                        </div>
-                        <span id="track-time" class="font-['Space_Mono'] text-[9px] font-bold opacity-60">00:00 / 00:00</span>
-                    </div>
-
-                    <div id="custom-progress-container" class="flex-1 h-2 border border-current relative cursor-pointer bg-black/10 mode-tech:bg-[#00ff41]/20 hover:h-3 transition-all min-w-[100px] mode-sleek:rounded-full mode-sleek:overflow-hidden">
-                        <div id="custom-progress-bar" class="absolute top-0 left-0 h-full bg-current w-0 pointer-events-none transition-none"></div>
-                    </div>
-
-                    <div id="music-platform-links" class="flex items-center gap-4 border-l border-[rgba(128,128,128,0.25)] pl-4">
-                        <a href="https://open.spotify.com/artist/0XPPJdH7cRPxVBSjXfi9iE" target="_blank" class="icon-link hover:text-[var(--accent-blue)] transition-colors" title="Spotify">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.24 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.02.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.781-.18-.6.18-1.2.78-1.38 4.2-1.26 11.28-1.02 15.721 1.62.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-                        </a>
-                        <a href="https://soundcloud.com/andrea_merella" target="_blank" class="icon-link hover:text-[var(--accent-acid)] transition-colors" title="SoundCloud">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M1.175 12.225c-.018 0-.045.006-.063.006A7.476 7.476 0 0 1 1 11.4C1 7.32 4.32 4 8.4 4c2.4 0 4.524 1.14 5.88 2.916A4.876 4.876 0 0 1 15.9 6.6c2.7 0 4.9 2.2 4.9 4.9 0 .3-.03.594-.075.876a3.3 3.3 0 0 1 .276 0A2.925 2.925 0 0 1 24 15.3a2.925 2.925 0 0 1-2.925 2.925H1.175A2.925 2.925 0 0 1 0 15.375c0-1.2.726-2.22 1.775-2.657l-.6-4.493z"/></svg>
-                        </a>
-                        <a href="https://andreamerella.bandcamp.com/" target="_blank" class="icon-link hover:text-[var(--accent-pink)] transition-colors" title="Bandcamp">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"/></svg>
-                        </a>
-                        <a href="https://www.youtube.com/@andreadris" target="_blank" class="icon-link hover:text-[#ff0000] transition-colors" title="YouTube">
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <button id="build-sticker" onclick="toggleForm()" onmouseenter="playStickerSound()">Let's Build <br> Together</button>
-
-    <div id="contact-modal">
-        <div class="modal-bg-click" onclick="toggleForm()"></div>
-        <div class="modal-content">
-            <button class="close-btn" onclick="toggleForm()">×</button>
-            <h2 class="font-['Bungee'] text-3xl mb-2">CONTACT</h2>
-            <p class="font-['Space_Mono'] text-xs opacity-70 mb-8 uppercase">Got a project in mind or just want to connect? Let's have a chat!</p>
-
-            <form>
-                <input type="text" placeholder="NAME // COMPANY" class="w-full bg-transparent border-b-2 border-current py-2 mb-6 font-['Space_Mono'] text-sm outline-none placeholder-current opacity-80">
-                <input type="email" placeholder="EMAIL ADDRESS" class="w-full bg-transparent border-b-2 border-current py-2 mb-6 font-['Space_Mono'] text-sm outline-none placeholder-current opacity-80">
-                <textarea placeholder="PROJECT DETAILS // MESSAGE" class="w-full bg-transparent border-b-2 border-current py-2 mb-8 font-['Space_Mono'] text-sm outline-none placeholder-current opacity-80 resize-none" rows="3"></textarea>
-                <button type="button" class="w-full bg-current text-[var(--bg-color)] py-4 font-['Bungee'] text-xl hover:opacity-80 transition-opacity block text-center mb-8">TRANSMIT</button>
-            </form>
-
-            <div class="flex justify-center gap-6 pt-6 border-t-2 border-current border-opacity-20">
-                <a href="https://www.instagram.com/andrea_dris/" target="_blank" class="hover:text-[var(--accent-acid)] hover:scale-110 transition-all icon-link opacity-60 hover:opacity-100">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                </a>
-                <a href="https://x.com/andrea_dris" target="_blank" class="hover:text-[var(--accent-blue)] hover:scale-110 transition-all icon-link opacity-60 hover:opacity-100">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
-                </a>
-                <a href="https://www.youtube.com/@andreadris" target="_blank" class="hover:text-[var(--accent-pink)] hover:scale-110 transition-all icon-link opacity-60 hover:opacity-100">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                </a>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        let fxMuted = false;
-
-        const isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (window.matchMedia("(pointer: coarse)").matches);
-
-        function toggleFX() {
-            fxMuted = !fxMuted;
-            const btn = document.getElementById('fx-toggle');
-            btn.classList.toggle('muted', fxMuted);
-            btn.innerText = fxMuted ? "FX: OFF" : "FX: ON";
-        }
-
-        function playSoothingBootSound() {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            const masterGain = audioCtx.createGain();
-            masterGain.gain.value = 0.4;
-            masterGain.connect(audioCtx.destination);
-            const t = audioCtx.currentTime;
-            [130.81, 196.00, 293.66, 329.63].forEach((f, index) => {
-                const osc = audioCtx.createOscillator();
-                const gain = audioCtx.createGain();
-                const filter = audioCtx.createBiquadFilter();
-                osc.type = 'sine'; osc.frequency.value = f;
-                filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(400, t);
-                filter.frequency.exponentialRampToValueAtTime(1200, t + 2);
-                gain.gain.setValueAtTime(0, t);
-                gain.gain.linearRampToValueAtTime(0.06, t + 1.5 + (index * 0.2));
-                gain.gain.exponentialRampToValueAtTime(0.0001, t + 6.5);
-                gain.gain.linearRampToValueAtTime(0, t + 6.8);
-                osc.connect(filter); filter.connect(gain); gain.connect(masterGain);
-                osc.start(t); osc.stop(t + 7);
-            });
-        }
-
-        function playTechLogoWobble() {
-            const t = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator(); const filter = audioCtx.createBiquadFilter(); const gain = audioCtx.createGain();
-            osc.type = 'sawtooth'; osc.frequency.value = 60;
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(200, t); filter.frequency.linearRampToValueAtTime(1200, t + 0.05); filter.frequency.linearRampToValueAtTime(200, t + 0.1); filter.frequency.linearRampToValueAtTime(1200, t + 0.15); filter.frequency.linearRampToValueAtTime(200, t + 0.2); filter.frequency.linearRampToValueAtTime(1200, t + 0.25); filter.frequency.linearRampToValueAtTime(200, t + 0.3);
-            gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.15, t + 0.02); gain.gain.linearRampToValueAtTime(0.001, t + 0.35);
-            osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); osc.start(t); osc.stop(t + 0.4);
-        }
-
-        function playLogoSound(mode) {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            if (fxMuted) return;
-            const t = audioCtx.currentTime;
-            if (mode.includes('mode-tech')) {
-                playTechLogoWobble();
-            } else if (mode.includes('mode-loud')) {
-                const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
-                osc.type = 'sine'; osc.frequency.setValueAtTime(440, t); osc.frequency.exponentialRampToValueAtTime(880, t + 0.1);
-                gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.3, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
-                osc.connect(gain); gain.connect(audioCtx.destination); osc.start(t); osc.stop(t + 0.35);
-            } else if (mode.includes('mode-sleek')) {
-                [1046.50, 1318.51, 1567.98, 2093.00].forEach((f) => {
-                    const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
-                    osc.type = 'sine'; osc.frequency.value = f;
-                    gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.05, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.001, t + 1.5);
-                    osc.connect(gain); gain.connect(audioCtx.destination); osc.start(t); osc.stop(t + 1.6);
-                });
-            }
-        }
-
-        const bootTrigger = document.getElementById('boot-trigger');
-        bootTrigger.addEventListener('click', function() {
-            if (document.body.classList.contains('standby')) {
-                playSoothingBootSound();
-                document.body.classList.remove('standby');
-                this.querySelector('.copyright-text').style.opacity = '0.6';
-                setTimeout(() => { document.body.style.overflow = ''; bootTrigger.classList.add('logo-in-flow'); }, 1500);
-            } else {
-                const logoText = this.querySelector('.logo-text');
-                logoText.style.animation = 'none'; void logoText.offsetWidth;
-                if (document.body.classList.contains('mode-loud')) {
-                    logoText.style.animation = 'mtv-smash 0.5s ease-in-out';
-                    logoText.style.color = ['var(--accent-pink)', 'var(--accent-acid)', 'var(--accent-blue)', 'inherit'][Math.floor(Math.random() * 4)];
-                } else if (document.body.classList.contains('mode-tech')) {
-                    logoText.style.color = 'inherit'; logoText.style.animation = 'tech-shake 0.3s linear';
-                } else if (document.body.classList.contains('mode-sleek')) {
-                    logoText.style.color = 'inherit'; logoText.style.animation = 'sleek-bounce 0.6s cubic-bezier(0.19, 1, 0.22, 1)';
-                }
-                playLogoSound(document.body.className);
-            }
-        });
-
-        const grid = document.getElementById('interactive-grid');
-        for (let i = 0; i < 400; i++) { const cell = document.createElement('div'); cell.className = 'grid-cell'; grid.appendChild(cell); }
-        if (!isTouch) {
-            grid.addEventListener('mouseover', (e) => {
-                if (e.target.classList.contains('grid-cell')) {
-                    e.target.classList.add('active'); setTimeout(() => e.target.classList.remove('active'), 500);
-                }
-            });
-        }
-
-        const cursor = document.getElementById('custom-cursor');
-        const trails = [document.getElementById('trail-1'), document.getElementById('trail-2')];
-        let mX = -100, mY = -100, tX = [-100, -100], tY = [-100, -100];
-
-        if (!isTouch) {
-            document.addEventListener('mousemove', (e) => { mX = e.clientX; mY = e.clientY; });
-            function animateCursor() {
-                cursor.style.transform = `translate3d(${mX}px, ${mY}px, 0) translate(-50%, -50%) ${cursor.classList.contains('hovering') ? (document.body.classList.contains('mode-loud') ? 'scale(1.8)' : document.body.classList.contains('mode-tech') ? 'scale(1.6)' : 'scale(1.8)') : (document.body.classList.contains('mode-sleek') ? 'scale(0.8)' : 'scale(1)')}`;
-                tX[0] += (mX - tX[0]) * 0.2; tY[0] += (mY - tY[0]) * 0.2; tX[1] += (tX[0] - tX[1]) * 0.2; tY[1] += (tY[0] - tY[1]) * 0.2;
-                trails.forEach((t, i) => { t.style.transform = `translate3d(${tX[i]}px, ${tY[i]}px, 0) translate(-50%, -50%)`; });
-                requestAnimationFrame(animateCursor);
-            }
-            animateCursor();
-
-            const interactables = document.querySelectorAll('a:not(.exec-btn), button:not(#boot-trigger):not(#fx-toggle):not(#custom-play-btn), .audio-header, .project-block');
-            interactables.forEach(el => {
-                el.addEventListener('mouseenter', () => cursor.classList.add('hovering'));
-                el.addEventListener('mouseleave', () => cursor.classList.remove('hovering'));
-            });
-        }
-
-        function toggleAudio(id) { document.getElementById('panel-' + id).classList.toggle('open'); }
-        function toggleForm() { document.getElementById('contact-modal').classList.toggle('active'); }
-
-        const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25];
-        let nIdx = 0, dir = 1;
-
-        function playSound() {
-            if (document.body.classList.contains('standby') || fxMuted) return;
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            nIdx += dir; if (nIdx >= scale.length - 1 || nIdx <= 0) dir *= -1;
-            const f = scale[nIdx];
-            const gain = audioCtx.createGain();
-            const mode = document.body.className;
-            const t = audioCtx.currentTime;
-
-            const snapOsc = audioCtx.createOscillator(); const snapGain = audioCtx.createGain();
-            snapOsc.type = 'sine'; snapOsc.frequency.setValueAtTime(f * 2, t); snapOsc.frequency.exponentialRampToValueAtTime(f, t + 0.03);
-            snapGain.gain.setValueAtTime(0, t); snapGain.gain.linearRampToValueAtTime(0.1, t + 0.01); snapGain.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
-            snapOsc.connect(snapGain); snapGain.connect(audioCtx.destination); snapOsc.start(t); snapOsc.stop(t + 0.15);
-
-            if (mode.includes('mode-loud')) {
-                const osc = audioCtx.createOscillator(); osc.type = 'triangle'; osc.frequency.setValueAtTime(f, t);
-                const sub = audioCtx.createOscillator(); sub.type = 'sine'; sub.frequency.setValueAtTime(f / 2, t);
-                gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.06, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
-                osc.connect(gain); sub.connect(gain); gain.connect(audioCtx.destination);
-                osc.start(t); sub.start(t); osc.stop(t + 0.65); sub.stop(t + 0.65);
-            } else if (mode.includes('mode-tech')) {
-                const osc = audioCtx.createOscillator(); osc.type = 'square'; osc.frequency.setValueAtTime(f, t);
-                const filter = audioCtx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.setValueAtTime(f * 1.5, t);
-                gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.02, t + 0.02); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
-                osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
-                osc.start(t); osc.stop(t + 0.45);
-            } else {
-                gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.03, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.001, t + 1.2);
-                [1, 1.5, 2].forEach(m => { const osc = audioCtx.createOscillator(); osc.type = 'sine'; osc.frequency.value = f * m; osc.connect(gain); osc.start(t); osc.stop(t + 1.2); });
-                gain.connect(audioCtx.destination);
-            }
-        }
-
-        function playLoudBoing() {
-            const t = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
-            osc.type = 'sine'; osc.frequency.setValueAtTime(150, t); osc.frequency.exponentialRampToValueAtTime(600, t + 0.15);
-            gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.4, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
-            osc.connect(gain); gain.connect(audioCtx.destination); osc.start(t); osc.stop(t + 0.45);
-        }
-
-        function playLoudPing() {
-            const t = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
-            osc.type = 'sine'; osc.frequency.setValueAtTime(1200, t); osc.frequency.exponentialRampToValueAtTime(600, t + 0.1);
-            gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.3, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
-            osc.connect(gain); gain.connect(audioCtx.destination); osc.start(t); osc.stop(t + 0.35);
-        }
-
-        function playTechSoundWobble() {
-            const t = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator(); const filter = audioCtx.createBiquadFilter(); const gain = audioCtx.createGain();
-            osc.type = 'sawtooth'; osc.frequency.value = 40;
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(100, t); filter.frequency.linearRampToValueAtTime(800, t + 0.2); filter.frequency.linearRampToValueAtTime(100, t + 0.5); filter.frequency.linearRampToValueAtTime(800, t + 0.8); filter.frequency.linearRampToValueAtTime(100, t + 1.0);
-            gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.2, t + 0.05); gain.gain.linearRampToValueAtTime(0.001, t + 1.1);
-            osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
-            osc.start(t); osc.stop(t + 1.15);
-        }
-
-        function playTechSystemWobble() {
-            const t = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator(); const filter = audioCtx.createBiquadFilter(); const gain = audioCtx.createGain();
-            osc.type = 'sawtooth'; osc.frequency.value = 65;
-            filter.type = 'lowpass'; filter.frequency.setValueAtTime(150, t); filter.frequency.linearRampToValueAtTime(1000, t + 0.1); filter.frequency.linearRampToValueAtTime(150, t + 0.2); filter.frequency.linearRampToValueAtTime(1000, t + 0.3); filter.frequency.linearRampToValueAtTime(150, t + 0.4);
-            gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.15, t + 0.02); gain.gain.linearRampToValueAtTime(0.001, t + 0.45);
-            osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination); osc.start(t); osc.stop(t + 0.5);
-        }
-
-        function playSleekCrystal() {
-            const t = audioCtx.currentTime;
-            [523.25, 659.25, 783.99, 1046.50].forEach((f) => {
-                const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
-                osc.type = 'sine'; osc.frequency.value = f;
-                gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.04, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.001, t + 2.0);
-                osc.connect(gain); gain.connect(audioCtx.destination); osc.start(t); osc.stop(t + 2.1);
-            });
-        }
-
-        function playSleekPluck() {
-            const t = audioCtx.currentTime;
-            [880, 1318.51].forEach((f) => {
-                const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
-                osc.type = 'sine'; osc.frequency.value = f;
-                gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.08, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
-                osc.connect(gain); gain.connect(audioCtx.destination); osc.start(t); osc.stop(t + 0.45);
-            });
-        }
-
-        function playPlayerHoverSound() {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            if (fxMuted || document.body.classList.contains('standby')) return;
-            const t = audioCtx.currentTime;
-            const gain = audioCtx.createGain();
-            gain.gain.setValueAtTime(0, t);
-            gain.gain.linearRampToValueAtTime(0.1, t + 0.15);
-            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.7);
-            [261.63, 392.00].forEach(f => {
-                const osc = audioCtx.createOscillator();
-                osc.type = 'sine'; osc.frequency.value = f;
-                osc.connect(gain); osc.start(t); osc.stop(t + 0.75);
-            });
-            gain.connect(audioCtx.destination);
-        }
-
-        const audioDock = document.querySelector('.audio-card');
-        audioDock.addEventListener('mouseenter', playPlayerHoverSound);
-        audioDock.addEventListener('touchstart', playPlayerHoverSound, {passive: true});
-
-        function triggerHighlightLogic(targetStr) {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            if (targetStr === 'sound') {
-                const dock = document.getElementById('music-player-card');
-                dock.style.transform = 'translateY(-8px)';
-                setTimeout(() => dock.style.transform = 'translateY(0)', 150);
-            }
-            if (fxMuted) return;
-            const mode = document.body.className;
-            if (mode.includes('mode-tech')) {
-                if (targetStr === 'sound') playTechSoundWobble();
-                else playTechSystemWobble();
-            } else if (mode.includes('mode-sleek')) {
-                if (targetStr === 'sound') playSleekCrystal();
-                else playSleekPluck();
-            } else {
-                if (targetStr === 'sound') playLoudBoing();
-                else playLoudPing();
-            }
-        }
-
-        const soundWord = document.querySelector('.loud-highlight');
-        const systemWord = document.querySelector('.tech-highlight');
-        soundWord.addEventListener('mouseenter', () => triggerHighlightLogic('sound'));
-        soundWord.addEventListener('touchstart', () => triggerHighlightLogic('sound'), {passive: true});
-        systemWord.addEventListener('mouseenter', () => triggerHighlightLogic('systems'));
-        systemWord.addEventListener('touchstart', () => triggerHighlightLogic('systems'), {passive: true});
-
-        function playStickerSound() {
-            if (document.body.classList.contains('standby') || fxMuted) return;
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            const mode = document.body.className;
-            const t = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
-            if (mode.includes('mode-loud')) {
-                osc.type = 'sine'; osc.frequency.setValueAtTime(300, t); osc.frequency.exponentialRampToValueAtTime(800, t + 0.1);
-                gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.3, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
-                osc.connect(gain); gain.connect(audioCtx.destination); osc.start(t); osc.stop(t + 0.25);
-            } else if (mode.includes('mode-tech')) {
-                osc.type = 'square'; osc.frequency.setValueAtTime(800, t); osc.frequency.setValueAtTime(1200, t + 0.05);
-                gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.05, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
-                osc.connect(gain); gain.connect(audioCtx.destination); osc.start(t); osc.stop(t + 0.15);
-            } else {
-                [1046.50 * 2, 1318.51 * 2].forEach((f) => {
-                    const osc2 = audioCtx.createOscillator(); const gain2 = audioCtx.createGain();
-                    osc2.type = 'sine'; osc2.frequency.value = f;
-                    gain2.gain.setValueAtTime(0, t); gain2.gain.linearRampToValueAtTime(0.05, t + 0.01); gain2.gain.exponentialRampToValueAtTime(0.001, t + 1.0);
-                    osc2.connect(gain2); gain2.connect(audioCtx.destination); osc2.start(t); osc2.stop(t + 1.1);
-                });
-            }
-        }
-
-        const stickerNode = document.getElementById('build-sticker');
-        stickerNode.addEventListener('mouseenter', playStickerSound);
-        stickerNode.addEventListener('touchstart', playStickerSound, {passive: true});
-
-        function playModeSwitchSound(modeClass) {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            if (fxMuted) return;
-            const t = audioCtx.currentTime;
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            gain.connect(audioCtx.destination);
-            if (modeClass === 'mode-loud') {
-                osc.type = 'triangle'; osc.frequency.setValueAtTime(120, t); osc.frequency.exponentialRampToValueAtTime(50, t + 0.3);
-                gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.2, t + 0.01); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
-                osc.connect(gain); osc.start(t); osc.stop(t + 0.4);
-            } else if (modeClass === 'mode-tech') {
-                osc.type = 'square'; const filter = audioCtx.createBiquadFilter(); filter.type = 'lowpass';
-                filter.frequency.setValueAtTime(200, t); filter.frequency.linearRampToValueAtTime(1000, t + 0.1); filter.frequency.linearRampToValueAtTime(200, t + 0.2);
-                osc.frequency.setValueAtTime(55, t);
-                gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.1, t + 0.05); gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
-                osc.connect(filter); filter.connect(gain); osc.start(t); osc.stop(t + 0.35);
-            } else if (modeClass === 'mode-sleek') {
-                osc.type = 'sine'; osc.frequency.setValueAtTime(880, t); osc.frequency.linearRampToValueAtTime(1760, t + 0.4);
-                gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.1, t + 0.01); gain.gain.linearRampToValueAtTime(0.001, t + 0.6);
-                osc.connect(gain); osc.start(t); osc.stop(t + 0.65);
-            }
-        }
-
-        document.querySelectorAll('a:not(.exec-btn), button:not(#boot-trigger):not(#fx-toggle):not(#custom-play-btn):not(#custom-prev-btn):not(#custom-next-btn):not(.mode-btn):not(#build-sticker), .audio-header, .project-block').forEach(n => {
-            n.addEventListener('mouseenter', playSound);
-            n.addEventListener('touchstart', playSound, {passive: true});
-        });
-
-        function setMode(cls, btn) {
-            if(document.body.className.includes(cls)) return;
-            document.body.className = cls;
-            document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active');
-            document.getElementById('interactive-grid').style.display = (cls === 'mode-loud') ? 'grid' : 'none';
-            document.getElementById('build-sticker').innerHTML = (cls === 'mode-sleek') ? "Contact Me" : (cls === 'mode-tech') ? "INIT_COMMS //" : "Let's Build <br> Together";
-            if(cls !== 'mode-loud') document.querySelector('.logo-text').style.color = 'inherit';
-            playModeSwitchSound(cls);
-        }
-
-        // === MUSIC PLAYER ===
-        const nativeAudio = document.getElementById('native-audio');
-        const playBtn = document.getElementById('custom-play-btn');
-        const progContainer = document.getElementById('custom-progress-container');
-        const progBar = document.getElementById('custom-progress-bar');
-        const timeDisp = document.getElementById('track-time');
-        const titleDisp = document.getElementById('track-title');
-        const playerCard = document.getElementById('music-player-card');
-
-        // Add your own MP3 files to assets/audio/ and update these paths.
-        // Fallback src is used if the local file is not found.
-        const playlist = [
-            {
-                title: "01_VNGRD.WAV",
-                src: "assets/audio/track-01.mp3",
-                fallback: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
-            },
-            {
-                title: "02_SDROCER.WAV",
-                src: "assets/audio/track-02.mp3",
-                fallback: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
-            },
-            {
-                title: "03_DRISLAB.WAV",
-                src: "assets/audio/track-03.mp3",
-                fallback: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
-            }
-        ];
-        let currentTrack = 0;
-        let trackLoaded = false;
-
-        function formatTime(s) {
-            if (isNaN(s)) return '00:00';
-            const m = Math.floor(s / 60), sec = Math.floor(s % 60);
-            return (m < 10 ? '0' + m : m) + ':' + (sec < 10 ? '0' + sec : sec);
-        }
-
-        function loadTrack(index) {
-            const track = playlist[index];
-            titleDisp.innerText = track.title;
-            trackLoaded = false;
-            nativeAudio.src = track.src;
-            nativeAudio.onerror = () => {
-                if (nativeAudio.src !== track.fallback) {
-                    nativeAudio.src = track.fallback;
-                    nativeAudio.load();
-                }
-            };
-            nativeAudio.load();
-        }
-        loadTrack(currentTrack);
-
-        function setPlayerPlaying(playing) {
-            document.getElementById('icon-play').classList.toggle('hidden', playing);
-            document.getElementById('icon-pause').classList.toggle('hidden', !playing);
-            playerCard.classList.toggle('playing', playing);
-        }
-
-        function toggleCustomPlayer() {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            if (nativeAudio.paused) {
-                nativeAudio.play().catch(() => {});
-                setPlayerPlaying(true);
-            } else {
-                nativeAudio.pause();
-                setPlayerPlaying(false);
-            }
-        }
-
-        function skipTrack(direction) {
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            currentTrack = (currentTrack + direction + playlist.length) % playlist.length;
-            loadTrack(currentTrack);
-            nativeAudio.addEventListener('canplay', function onCanPlay() {
-                nativeAudio.removeEventListener('canplay', onCanPlay);
-                nativeAudio.play().catch(() => {});
-                setPlayerPlaying(true);
-            }, { once: true });
-        }
-
-        playBtn.addEventListener('click', toggleCustomPlayer);
-        nativeAudio.addEventListener('ended', () => skipTrack(1));
-
-        nativeAudio.addEventListener('timeupdate', () => {
-            if (isNaN(nativeAudio.duration)) return;
-            progBar.style.width = `${(nativeAudio.currentTime / nativeAudio.duration) * 100}%`;
-            timeDisp.innerText = formatTime(nativeAudio.currentTime) + ' / ' + formatTime(nativeAudio.duration);
-        });
-
-        progContainer.addEventListener('click', (e) => {
-            if (isNaN(nativeAudio.duration)) return;
-            const rect = progContainer.getBoundingClientRect();
-            nativeAudio.currentTime = ((e.clientX - rect.left) / rect.width) * nativeAudio.duration;
-        });
-
-        // Touch seek support
-        progContainer.addEventListener('touchstart', (e) => {
-            if (isNaN(nativeAudio.duration)) return;
-            const rect = progContainer.getBoundingClientRect();
-            nativeAudio.currentTime = ((e.touches[0].clientX - rect.left) / rect.width) * nativeAudio.duration;
-        }, {passive: true});
-
-        // === VOICE & CLAP CONTROL ===
-        let isListening = false; let micStream = null; let clapThreshold = 0.35; let speechRecog = null;
-
-        async function toggleVoiceAndClap() {
-            const btn = document.getElementById('mic-trigger');
-            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { alert("Microphone API not supported in this browser."); return; }
-            if (isListening) {
-                if (micStream) micStream.getTracks().forEach(track => track.stop());
-                if (speechRecog) speechRecog.stop();
-                btn.classList.remove('listening'); btn.querySelector('span').innerText = "CMD: OFF"; isListening = false; return;
-            }
-            try {
-                nativeAudio.play().then(() => { nativeAudio.pause(); }).catch(e => {});
-                micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                if (audioCtx.state === 'suspended') audioCtx.resume();
-                btn.classList.add('listening'); btn.querySelector('span').innerText = "CMD: ON"; isListening = true;
-                if (!document.getElementById('panel-main').classList.contains('open')) document.getElementById('panel-main').classList.add('open');
-
-                const analyser = audioCtx.createAnalyser(); const microphone = audioCtx.createMediaStreamSource(micStream);
-                microphone.connect(analyser); analyser.fftSize = 256; const dataArray = new Uint8Array(analyser.frequencyBinCount);
-
-                let lastClap = 0;
-                function detectClap() {
-                    if (!isListening) return;
-                    analyser.getByteTimeDomainData(dataArray); let maxVolume = 0;
-                    for (let i = 0; i < analyser.frequencyBinCount; i++) {
-                        let absVal = Math.abs((dataArray[i] / 128.0) - 1.0); if (absVal > maxVolume) maxVolume = absVal;
-                    }
-                    const now = Date.now();
-                    if (maxVolume > clapThreshold && (now - lastClap > 1000)) { lastClap = now; toggleCustomPlayer(); }
-                    requestAnimationFrame(detectClap);
-                }
-                detectClap();
-
-                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-                if (SpeechRecognition) {
-                    speechRecog = new SpeechRecognition(); speechRecog.continuous = true; speechRecog.interimResults = false;
-                    speechRecog.onresult = (event) => {
-                        const command = event.results[event.results.length - 1][0].transcript.toLowerCase().trim();
-                        if (command.includes('music') || command.includes('play') || command.includes('stop') || command.includes('pause')) { toggleCustomPlayer(); }
-                        else if (command.includes('next')) { skipTrack(1); } else if (command.includes('previous') || command.includes('back')) { skipTrack(-1); }
-                        else if (command.includes('vanguard')) { document.getElementById('link-vanguard').click(); } else if (command.includes('waxtrace') || command.includes('wax') || command.includes('vinyl')) { document.getElementById('link-sdrocer').click(); }
-                        else if (command.includes('mattie') || command.includes('web 3')) { document.getElementById('link-mattie').click(); } else if (command.includes('explorer') || command.includes('amsterdam')) { document.getElementById('link-explorer').click(); }
-                        else if (command.includes('heavy marine') || command.includes('circular')) { document.getElementById('link-heavy-marine').click(); } else if (command.includes('dris') || command.includes('lab')) { document.getElementById('link-dris-lab').click(); }
-                    };
-                    speechRecog.onend = () => { if (isListening) speechRecog.start(); }; speechRecog.start();
-                }
-            } catch (err) { console.error("Microphone access denied:", err); alert("Microphone access is required for Voice/Clap commands."); }
-        }
-
-        // Auto-boot for search engine crawlers and AI bots — reveals content without user click
-        (function() {
-            var ua = navigator.userAgent || '';
-            if (/bot|crawl|spider|search|slurp|lighthouse|pagespeed|oai-searchbot|perplexitybot|claudebot|applebot|google-extended|bingpreview|facebookexternalhit|twitterbot/i.test(ua)) {
-                document.body.classList.remove('standby');
-                document.body.style.overflow = '';
-                var trigger = document.getElementById('boot-trigger');
-                if (trigger) trigger.classList.add('logo-in-flow');
-            }
-        })();
-    </script>
+      </div>
+      <div class="cs-body" id="cs-body"></div>
+    </article>
+  </div>
+
+  <script src="studio/studio.js" defer></script>
 </body>
 </html>
