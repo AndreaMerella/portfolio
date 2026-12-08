@@ -286,7 +286,7 @@
   const EDITIONS = ["day", "night", "loud"];
   const root = document.documentElement;
   const edition = () => root.dataset.edition || "day";
-  const THEME_COLOR = { day: "#f4f2ed", night: "#0e0e0d", loud: "#0044ff" };
+  const THEME_COLOR = { day: "#e9e5dc", night: "#0e0e0d", loud: "#0044ff" };
 
   /* ------------------------------------------------------------------------
      AUDIO ENGINE (opt-in). Every voice is shaped by the current edition:
@@ -295,14 +295,14 @@
        loud  — punchy square/saw, pitch-swept "boings", wobble bass
      ------------------------------------------------------------------------ */
   const Audio = (() => {
-    let ctx = null, master, droneBus, filter, analyser, verb, verbGain, timeData, oscs = [], lfoGain, scrub, scrubFilter;
+    let trem, tremDepth, bounceDepth, ctx = null, master, droneBus, filter, analyser, verb, verbGain, timeData, oscs = [], lfoGain, scrub, scrubFilter;
     let on = false;
     const SCALE = [0, 3, 5, 7, 10]; // minor pentatonic: friendly in any order
     const noteHz = (step, base = 220) => base * Math.pow(2, (SCALE[((step % 5) + 5) % 5] + 12 * Math.floor(step / 5)) / 12);
     const DRONE = {
-      day:   { types: ["sine", "sine", "triangle", "sine"], f: [110, 110.6, 164.8, 220], cutoff: 1400, lfo: 300, verb: 0.45 },
-      night: { types: ["sawtooth", "sawtooth", "sawtooth", "sine"], f: [55, 55.33, 82.41, 110], cutoff: 420, lfo: 180, verb: 0.35 },
-      loud:  { types: ["square", "sawtooth", "square", "sine"], f: [55, 55.5, 110, 55], cutoff: 600, lfo: 520, verb: 0.15 }
+      day:   { types: ["sine", "sine", "triangle", "sine"], f: [110, 110.6, 164.8, 220], cutoff: 1400, lfo: 300, verb: 0.45, trem: 0 },
+      night: { types: ["sawtooth", "sawtooth", "triangle", "sine"], f: [55, 55.25, 82.41, 110], cutoff: 380, lfo: 140, verb: 0.4, trem: 0 },
+      loud:  { types: ["triangle", "triangle", "sine", "sine"], f: [55, 110.4, 82.41, 55], cutoff: 1100, lfo: 0, verb: 0.12, trem: 1 }
     };
 
     function impulse(seconds = 2.8, decay = 3) {
@@ -327,10 +327,19 @@
 
       droneBus = ctx.createGain(); droneBus.gain.value = 0;
       filter = ctx.createBiquadFilter(); filter.type = "lowpass"; filter.Q.value = 6;
-      droneBus.connect(filter); filter.connect(master); filter.connect(verb);
+      // Tremolo stage: idle in Day/Night, a bouncing pulse in Loud.
+      trem = ctx.createGain(); trem.gain.value = 1;
+      const tremLfo = ctx.createOscillator(); tremLfo.type = "sine"; tremLfo.frequency.value = 2.6;
+      tremDepth = ctx.createGain(); tremDepth.gain.value = 0;
+      tremLfo.connect(tremDepth).connect(trem.gain); tremLfo.start();
+      // In Loud the bass also bounces in pitch, like a spring.
+      const bounce = ctx.createOscillator(); bounce.frequency.value = 2.6;
+      bounceDepth = ctx.createGain(); bounceDepth.gain.value = 0;
+      bounce.connect(bounceDepth); bounce.start();
+      droneBus.connect(filter); filter.connect(trem); trem.connect(master); trem.connect(verb);
       [0.16, 0.16, 0.07, 0.22].forEach((g) => {
         const o = ctx.createOscillator(), og = ctx.createGain(); og.gain.value = g;
-        o.connect(og).connect(droneBus); o.start(); oscs.push(o);
+        o.connect(og).connect(droneBus); bounceDepth.connect(o.detune); o.start(); oscs.push(o);
       });
       const lfo = ctx.createOscillator(); lfoGain = ctx.createGain(); lfo.frequency.value = 0.07;
       lfo.connect(lfoGain).connect(filter.frequency); lfo.start();
@@ -353,6 +362,10 @@
       filter.frequency.setTargetAtTime(d.cutoff, t, 0.3);
       lfoGain.gain.setTargetAtTime(d.lfo, t, 0.3);
       verbGain.gain.setTargetAtTime(d.verb, t, 0.3);
+      tremDepth.gain.setTargetAtTime(d.trem ? 0.5 : 0, t, 0.2);
+      trem.gain.setTargetAtTime(d.trem ? 0.5 : 1, t, 0.2);
+      bounceDepth.gain.setTargetAtTime(d.trem ? 120 : 0, t, 0.2);
+      filter.Q.setTargetAtTime(d.trem ? 9 : 6, t, 0.2);
     }
     function setOn(v) {
       on = v;
@@ -376,7 +389,17 @@
       o.connect(g); dest.forEach((d) => g.connect(d)); o.start(t); o.stop(t + dur + 0.05);
       return o;
     }
-    function drone(level) { if (ready()) droneBus.gain.setTargetAtTime(level * (edition() === "loud" ? 0.12 : 0.2), ctx.currentTime, 0.6); }
+    // Spring "boing": pitch wobbles around a target and settles.
+    function boing(f, t, dur = 0.5, peak = 0.16, wob = 0.35, rate = 18, type = "sine") {
+      const o = osc(type, f, t, dur, peak, [master], 0.004);
+      const n = Math.ceil(dur * 120);
+      const curve = new Float32Array(n);
+      for (let i = 0; i < n; i++) { const tt = i / 120; curve[i] = f * (1 + wob * Math.exp(-tt * 7) * Math.sin(tt * rate * 2 * Math.PI)); }
+      o.frequency.cancelScheduledValues(t);
+      o.frequency.setValueCurveAtTime(curve, t, dur);
+      return o;
+    }
+    function drone(level) { if (ready()) droneBus.gain.setTargetAtTime(level * (edition() === "loud" ? 0.17 : 0.2), ctx.currentTime, 0.6); }
     function tune(nx, ny) {
       if (!ready()) return;
       const t = ctx.currentTime, base = DRONE[edition()].cutoff;
@@ -390,9 +413,10 @@
       if (ed === "day") {
         [1, 2, 3.01].forEach((m, i) => osc("sine", f * m, t, 1.8 - i * 0.4, 0.12 * vel / (i + 1)));
       } else if (ed === "loud") {
-        const o = osc("square", f / 2, t, 0.5, 0.09 * vel, [master]);
-        o.frequency.exponentialRampToValueAtTime(f, t + 0.08);
-        osc("sine", f / 4, t, 0.4, 0.2 * vel, [master]);
+        // Rubber-band pluck: a springy sine plus a short thwack an octave down.
+        boing(f, t, 0.55, 0.2 * vel, 0.3, 14);
+        const k = osc("triangle", f, t, 0.14, 0.14 * vel, [master], 0.002);
+        k.frequency.exponentialRampToValueAtTime(f / 2, t + 0.1);
       } else {
         const lp = ctx.createBiquadFilter(), g = ctx.createGain();
         lp.type = "lowpass"; lp.frequency.setValueAtTime(5200, t); lp.frequency.exponentialRampToValueAtTime(600, t + 1.4);
@@ -411,8 +435,19 @@
       if (step === null) { walk += dir; if (walk > 11 || walk < 2) dir *= -1; step = walk; }
       const t = ctx.currentTime, ed = edition(), f = noteHz(step, 440);
       if (ed === "day") { osc("sine", f, t, 0.6, 0.09 * vel); osc("sine", f * 2, t, 0.25, 0.03 * vel); }
-      else if (ed === "loud") { const o = osc("triangle", f * 2, t, 0.18, 0.12 * vel, [master]); o.frequency.exponentialRampToValueAtTime(f, t + 0.04); }
-      else osc("sine", f, t, 0.5, 0.12 * vel);
+      else if (ed === "loud") {
+        // Bloop: a quick upward bubble.
+        const o = osc("sine", f * 0.5, t, 0.16, 0.16 * vel, [master], 0.003);
+        o.frequency.exponentialRampToValueAtTime(f * 1.5, t + 0.07);
+      } else {
+        // Night bell: soft FM tine, in the same key as the drone.
+        const car = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain();
+        car.frequency.value = f; mod.frequency.value = f * 3.5;
+        mg.gain.setValueAtTime(f * 1.2, t); mg.gain.exponentialRampToValueAtTime(1, t + 0.6);
+        mod.connect(mg).connect(car.frequency); env(g, t, 0.09 * vel, 0.9, 0.004);
+        car.connect(g); g.connect(master); g.connect(verb);
+        car.start(t); mod.start(t); car.stop(t + 1); mod.stop(t + 1);
+      }
     }
     // Signature sounds for the two hero words.
     function word(which) {
@@ -422,15 +457,26 @@
         const chord = which === "sound" ? [523.25, 659.25, 783.99, 1046.5] : [880, 1318.51];
         chord.forEach((f, i) => osc("sine", f, t + i * 0.035, 1.8, 0.05));
       } else if (ed === "loud") {
-        const o = osc("sine", which === "sound" ? 150 : 1200, t, 0.4, 0.35, [master]);
-        o.frequency.exponentialRampToValueAtTime(which === "sound" ? 600 : 600, t + (which === "sound" ? 0.15 : 0.1));
+        if (which === "sound") {
+          // Cartoon spring: a big boing that settles, over a soft thump.
+          boing(196, t, 0.8, 0.26, 0.45, 11);
+          osc("sine", 98, t, 0.25, 0.18, [master], 0.003);
+        } else {
+          // TV jingle: a bright three-note "ta-da".
+          [523.25, 659.25, 1046.5].forEach((f, i) => { boing(f, t + i * 0.085, 0.35, 0.11, 0.04, 9, "triangle"); });
+        }
       } else {
-        const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain();
-        o.type = "sawtooth"; o.frequency.value = which === "sound" ? 40 : 65; lp.type = "lowpass";
-        const r = which === "sound" ? 0.25 : 0.1;
-        [100, 900, 100, 900, 100].forEach((v, i) => lp.frequency.linearRampToValueAtTime(v, t + i * r));
-        env(g, t, 0.22, r * 4.4, 0.03);
-        o.connect(lp).connect(g); g.connect(master); g.connect(verb); o.start(t); o.stop(t + r * 4.5);
+        // Night: a soft tuned tom under an FM bell, so the drum and the bell share a key.
+        const tom = osc("sine", which === "sound" ? 165 : 110, t, 0.5, 0.32, [master, verb], 0.003);
+        tom.frequency.exponentialRampToValueAtTime(which === "sound" ? 82.41 : 55, t + 0.35);
+        (which === "sound" ? [440, 659.25] : [329.63, 523.25, 783.99]).forEach((f, i) => {
+          const car = ctx.createOscillator(), mod = ctx.createOscillator(), mg = ctx.createGain(), g = ctx.createGain(), tt = t + 0.04 + i * 0.07;
+          car.frequency.value = f; mod.frequency.value = f * 3.5;
+          mg.gain.setValueAtTime(f * 1.5, tt); mg.gain.exponentialRampToValueAtTime(1, tt + 1.2);
+          mod.connect(mg).connect(car.frequency); env(g, tt, 0.07, 2.2, 0.004);
+          car.connect(g); g.connect(master); g.connect(verb);
+          car.start(tt); mod.start(tt); car.stop(tt + 2.3); mod.stop(tt + 2.3);
+        });
       }
     }
     // Edition change: a short transition gesture in the new voice.
@@ -440,7 +486,7 @@
       const t = ctx.currentTime;
       if (ed === "day") { const o = osc("sine", 880, t, 0.6, 0.1); o.frequency.linearRampToValueAtTime(1760, t + 0.4); }
       else if (ed === "night") { const o = osc("triangle", 220, t, 0.9, 0.16); o.frequency.exponentialRampToValueAtTime(110, t + 0.5); }
-      else { const o = osc("square", 120, t, 0.35, 0.12, [master]); o.frequency.exponentialRampToValueAtTime(50, t + 0.3); osc("sine", 1200, t + 0.05, 0.25, 0.08, [master]); }
+      else { const o = osc("sine", 300, t, 0.5, 0.18, [master]); o.frequency.exponentialRampToValueAtTime(1400, t + 0.35); boing(110, t + 0.3, 0.6, 0.2, 0.4, 10); }
     }
     function scrubTo(speed, pos) {
       if (!ready()) return;
@@ -480,15 +526,17 @@
      THE TWO WORDS — "sound" switches the sound on and sings,
      "systems" cycles the edition. Both stretch their letters when touched.
      ------------------------------------------------------------------------ */
+  // Jelly: a damped spring on scaleX/scaleY (volume-preserving squash & stretch).
   function stretch(el) {
     if (reduceMotion || el._busy) return;
     el._busy = true;
     const start = performance.now();
     (function step(now) {
-      const k = (now - start) / 900;
-      if (k >= 1) { el.style.removeProperty("--w"); setTimeout(() => { el._busy = false; }, 400); return; }
-      const w = 118 + Math.sin(k * Math.PI * 5) * 40 * Math.pow(1 - k, 2);
-      el.style.setProperty("--w", `${Math.max(62, Math.min(125, w)).toFixed(1)}%`);
+      const t = (now - start) / 1000;
+      if (t >= 0.85) { el.style.removeProperty("--sx"); el.style.removeProperty("--sy"); setTimeout(() => { el._busy = false; }, 250); return; }
+      const a = 0.22 * Math.exp(-t * 6) * Math.sin(t * 2 * Math.PI * 4.2);
+      el.style.setProperty("--sx", (1 + a).toFixed(4));
+      el.style.setProperty("--sy", (1 - a * 0.8).toFixed(4));
       requestAnimationFrame(step);
     })(start);
   }

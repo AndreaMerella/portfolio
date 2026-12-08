@@ -10,15 +10,15 @@
 
 /* ---------- Editions ---------- */
 :root, [data-edition="day"] {
-  --bg: #f4f2ed; --ink: #111110; --accent: #2433ff; --hot: #2433ff;
+  --bg: #e9e5dc; --ink: #121211; --accent: #2433ff; --accent-2: #f0441a; --hot: #2433ff;
   --panel-mix: 4%; --grain: 0.06; --grain-blend: multiply;
 }
 [data-edition="night"] {
-  --bg: #0e0e0d; --ink: #eeebe4; --accent: #ff4a1c; --hot: #ff4a1c;
+  --bg: #0e0e0d; --ink: #eeebe4; --accent: #ff4a1c; --accent-2: #b9e94a; --hot: #ff4a1c;
   --panel-mix: 5%; --grain: 0.05; --grain-blend: normal;
 }
 [data-edition="loud"] {
-  --bg: #f6f4ee; --ink: #0b0b0b; --accent: #0044ff; --hot: #0044ff;
+  --bg: #f1eee6; --ink: #0b0b0b; --accent: #0044ff; --accent-2: #ff3df5; --hot: #0044ff;
   --acid: #ccff00; --pink: #ff3df5; --blue: #0044ff; --orange: #ff5a1f;
   --panel-mix: 0%; --grain: 0.05; --grain-blend: multiply;
 }
@@ -156,19 +156,28 @@ em { font-style: normal; color: var(--accent); }
 .hero h1 .ln:nth-child(2) > span { transition-delay: 0.08s; }
 .hero h1 .ln:nth-child(3) > span { transition-delay: 0.16s; }
 
-/* The two words you can play */
+/* The two words you can play. They squash and stretch with transforms only,
+   so the rest of the line never moves. */
 .word {
   display: inline-block; position: relative; cursor: pointer;
-  color: var(--accent); font-stretch: var(--w, 118%);
-  transition: transform 0.35s var(--spring), background 0.3s, box-shadow 0.3s, color 0.3s;
+  color: var(--accent); font-stretch: 118%;
+  --rot: 0deg; --ty: 0em; --sx: 1; --sy: 1;
+  transform: translateY(var(--ty)) rotate(var(--rot)) scale(var(--sx), var(--sy));
+  transform-origin: 50% 85%;
+  transition: --rot 0.35s var(--spring), --ty 0.35s var(--spring), background 0.3s, box-shadow 0.3s, color 0.3s;
   border-radius: 0.08em;
 }
-.word::after { content: attr(data-tip); position: absolute; left: 0; top: -1.6em; font: 400 11px/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--mute); opacity: 0; transform: translateY(4px); transition: 0.3s; white-space: nowrap; }
-.word:hover::after { opacity: 1; transform: none; }
-.word:hover { transform: translateY(-0.04em) rotate(-1.5deg); }
-[data-edition="loud"] .word { color: #0b0b0b; background: var(--acid); padding: 0 0.12em; box-shadow: 0.08em 0.08em 0 #0b0b0b; transform: rotate(-2deg); }
-[data-edition="loud"] .word.w2 { background: var(--pink); transform: rotate(1.5deg); }
-[data-edition="loud"] .word:hover { transform: rotate(-3deg) translateY(-0.06em) scale(1.05); box-shadow: 0.14em 0.14em 0 #0b0b0b; }
+.word.w2 { color: var(--accent-2); }
+@property --rot { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --ty { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.word::after { content: attr(data-tip); position: absolute; left: 0; top: -1.6em; font: 400 11px/1 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--mute); opacity: 0; transition: opacity 0.3s; white-space: nowrap; pointer-events: none; }
+.word:hover::after { opacity: 1; }
+.word:hover { --ty: -0.04em; --rot: -1.5deg; }
+.word.w2:hover { --rot: 1.5deg; }
+[data-edition="loud"] .word { color: #0b0b0b; background: var(--acid); padding: 0 0.12em; box-shadow: 0.08em 0.08em 0 #0b0b0b; --rot: -2deg; }
+[data-edition="loud"] .word.w2 { background: var(--pink); --rot: 1.5deg; }
+[data-edition="loud"] .word:hover { --rot: -3.5deg; --ty: -0.06em; box-shadow: 0.14em 0.14em 0 #0b0b0b; }
+[data-edition="loud"] .word.w2:hover { --rot: 3deg; }
 
 .hero-foot { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: end; padding: 22px 0 28px; border-top: 1px solid var(--line); }
 .hero-foot p { margin: 0; }
