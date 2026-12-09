@@ -1007,70 +1007,218 @@
     sleeve.classList.toggle("is-playing", on);
     $("#np-play").setAttribute("aria-label", on ? "Pause" : "Play");
     if (on) Audio.drone(0);
-    beeGo(on ? "needle" : "rest");
+    beeGo(on ? "needle" : "wander");
   }
 
-  // The bee: a little flight model. It always flies towards a target; the target
-  // wanders while it buzzes about, then becomes the needle point on the record.
-  const B = { x: 0, y: 0, vx: 0, vy: 0, mode: "rest", t0: 0, raf: 0, face: 1 };
-  function anchor(which) {
-    const a = artist.getBoundingClientRect();
-    if (which === "needle") {
-      const d = $(".disc", sleeve).getBoundingClientRect();
-      const r = d.width / 2, cx = d.left + r, cy = d.top + r;
-      // a groove near the outer edge, on the side of the record that sticks out
-      return { x: cx + r * 0.66 - a.left - 5, y: cy - r * 0.42 - a.top - 5 };
-    }
-    // rest: the full stop after DRIS
-    const rg = document.createRange(); rg.selectNodeContents($(".dris", sleeve));
-    const t = rg.getBoundingClientRect(), s = t.height * 0.14;
-    bee.style.width = bee.style.height = `${Math.round(s)}px`;
-    return { x: t.right - a.left + s * 0.25, y: t.bottom - a.top - s * 2.1 };
+  // The bee: a small flight model. It always flies towards a target. While the
+  // record waits the target drifts round the sleeve, so the bee never sits still;
+  // on play the target becomes a groove on the record and it lands there.
+  const B = { x: 40, y: 40, vx: 0, vy: 0, mode: "wander", t0: 0, raf: 0, face: 1, landed: false, seed: Math.random() * 100 };
+  function needlePoint() {
+    const a = artist.getBoundingClientRect(), d = $(".disc", sleeve).getBoundingClientRect();
+    const r = d.width / 2, cx = d.left + r, cy = d.top + r, w = bee.offsetWidth;
+    // the outer grooves, on the side of the record that sticks out; the sting touches the groove
+    return { x: cx + r * 0.7 - a.left - w * 0.06, y: cy - r * 0.38 - a.top - w * 0.62 };
   }
-  function placeBee() {
-    bee.style.transform = `translate3d(${B.x.toFixed(1)}px, ${B.y.toFixed(1)}px, 0) rotate(${(B.vx * 6).toFixed(1)}deg)`;
+  function wanderPoint(t) {
+    const a = artist.getBoundingClientRect(), s = sleeve.getBoundingClientRect(), k = t / 1000 + B.seed;
+    const w = s.width, ox = s.left - a.left, oy = s.top - a.top;
+    // a lazy figure of eight over and around the sleeve, with the odd dart
+    return {
+      x: ox + w * (0.5 + 0.52 * Math.sin(k * 0.55) + 0.06 * Math.sin(k * 3.7)),
+      y: oy + w * (0.36 + 0.3 * Math.sin(k * 1.1 + 1.3) + 0.05 * Math.sin(k * 5.1)) - 20
+    };
+  }
+  function placeBee(tilt) {
+    bee.style.transform = `translate3d(${B.x.toFixed(1)}px, ${B.y.toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg)`;
+    bee.style.setProperty("--face", B.face);
+  }
+  let beeSeen = true;
+  function tick(now) {
+    B.raf = 0;
+    if (!beeSeen) return;
+    const t = now - B.t0;
+    if (B.mode === "needle" && t > 700) {
+      const tg = needlePoint();
+      if (B.landed) { B.x = tg.x; B.y = tg.y; placeBee(0); B.raf = requestAnimationFrame(tick); return; }
+      B.vx = (B.vx + (tg.x - B.x) * 0.03) * 0.8; B.vy = (B.vy + (tg.y - B.y) * 0.03) * 0.8;
+      B.x += B.vx; B.y += B.vy;
+      if (Math.abs(B.vx) > 0.5) B.face = B.vx > 0 ? 1 : -1;
+      if (Math.hypot(tg.x - B.x, tg.y - B.y) < 1 && Math.hypot(B.vx, B.vy) < 0.3) {
+        B.landed = true; B.face = 1; bee.classList.add("is-needle");
+      }
+      placeBee(Math.max(-20, Math.min(20, B.vx * 3)));
+    } else {
+      // buzz: springy pull towards a drifting point, plus a little random jitter
+      const tg = B.mode === "needle" ? { x: B.x + Math.cos(t / 90) * 30, y: B.y - 12 } : wanderPoint(now);
+      B.vx = (B.vx + (tg.x - B.x) * 0.012) * 0.92 + (Math.random() - 0.5) * 0.9;
+      B.vy = (B.vy + (tg.y - B.y) * 0.012) * 0.92 + (Math.random() - 0.5) * 0.9;
+      B.x += B.vx; B.y += B.vy;
+      if (Math.abs(B.vx) > 0.7) B.face = B.vx > 0 ? 1 : -1;
+      placeBee(Math.max(-20, Math.min(20, B.vx * 3)));
+    }
+    B.raf = requestAnimationFrame(tick);
   }
   function beeGo(mode) {
     if (!bee) return;
-    B.mode = mode; B.t0 = performance.now();
-    bee.classList.remove("is-resting", "is-needle"); bee.classList.add("is-flying");
-    bee.style.width = bee.style.height = "";
-    if (reduceMotion) { Object.assign(B, anchor(mode)); placeBee(); bee.classList.add(mode === "needle" ? "is-needle" : "is-resting"); return; }
-    if (Audio.on) Audio.buzz?.(mode === "needle" ? 1.6 : 1);
-    cancelAnimationFrame(B.raf);
-    const roam = mode === "needle" ? 1700 : 1100;
-    const step = (now) => {
-      const t = now - B.t0, a = artist.getBoundingClientRect();
-      let tg;
-      if (t < roam) {
-        // buzz about over the sleeve on a looping path
-        const k = t / 1000;
-        tg = { x: a.width * (0.42 + 0.34 * Math.sin(k * 3.1 + 0.6)), y: a.width * (0.3 + 0.24 * Math.sin(k * 4.3)) };
-      } else tg = anchor(mode);
-      const stiff = t < roam ? 0.012 : 0.03, damp = t < roam ? 0.9 : 0.82;
-      B.vx = (B.vx + (tg.x - B.x) * stiff) * damp + (t < roam ? (Math.random() - 0.5) * 1.4 : 0);
-      B.vy = (B.vy + (tg.y - B.y) * stiff) * damp + (t < roam ? (Math.random() - 0.5) * 1.4 : 0);
-      B.x += B.vx; B.y += B.vy;
-      if (Math.abs(B.vx) > 0.6) B.face = B.vx > 0 ? 1 : -1;
-      const landed = t > roam && Math.hypot(tg.x - B.x, tg.y - B.y) < 1.2 && Math.hypot(B.vx, B.vy) < 0.25;
-      if (landed) {
-        B.x = tg.x; B.y = tg.y; B.vx = B.vy = 0; B.raf = 0;
-        if (mode === "needle") B.face = -1;
-        placeBee(); bee.classList.remove("is-flying"); bee.classList.add(mode === "needle" ? "is-needle" : "is-resting");
-        return;
-      }
-      placeBee();
-      B.raf = requestAnimationFrame(step);
-    };
-    B.raf = requestAnimationFrame(step);
+    B.mode = mode === "needle" ? "needle" : "wander"; B.t0 = performance.now(); B.landed = false;
+    bee.classList.remove("is-needle");
+    if (reduceMotion) {
+      if (B.mode === "needle") { Object.assign(B, needlePoint()); bee.classList.add("is-needle"); } else Object.assign(B, wanderPoint(0));
+      placeBee(0); return;
+    }
+    if (Audio.on) Audio.buzz?.(B.mode === "needle" ? 1.2 : 0.7);
+    if (!B.raf) B.raf = requestAnimationFrame(tick);
   }
   if (bee) {
-    const setRest = () => { if (B.mode === "rest" && !B.raf) { Object.assign(B, anchor("rest")); placeBee(); bee.classList.add("is-resting"); } };
-    requestAnimationFrame(setRest);
-    addEventListener("resize", () => { if (bee.classList.contains("is-resting") || bee.classList.contains("is-needle")) { Object.assign(B, anchor(B.mode)); placeBee(); } });
-    // A visit now and then while the record waits: it buzzes round and settles again.
-    sleeve.addEventListener("pointerenter", () => { if (!playing && bee.classList.contains("is-resting")) beeGo("rest"); });
+    // only fly while the section is on screen
+    new IntersectionObserver((es) => {
+      beeSeen = es.some((e) => e.isIntersecting);
+      if (beeSeen && !B.raf && !reduceMotion) B.raf = requestAnimationFrame(tick);
+    }, { rootMargin: "100px 0px" }).observe(artist);
+    Object.assign(B, wanderPoint(performance.now()));
+    beeGo("wander");
   }
+
+
+  /* ------------------------------------------------------------------------
+     DRIS COVER SHADERS, from VNGRD//'s VJ deck. One per edition:
+       day   INK           colour poured into water; your pointer pours it
+       night LIQUID CHROME molten metal with a thin-film sheen; your pointer pushes it
+       loud  PLASMA        the loud classic; your pointer bends it
+     The music (when playing) swells them. Paused when off screen; skipped
+     without WebGL2 or with reduced motion.
+     ------------------------------------------------------------------------ */
+  (function coverShader() {
+    const cv = $("#cover-gl"), coverEl = cv && cv.parentElement;
+    if (!cv || reduceMotion) return;
+    const gl = cv.getContext("webgl2", { antialias: false, premultipliedAlpha: false, preserveDrawingBuffer: false });
+    if (!gl) return;
+    const PALS = {
+      day: "vec3 pal(float t){float s=.5+.5*sin(6.2831*t);return mix(vec3(.10,.14,1.),mix(vec3(.55,.18,1.),vec3(.15,.75,1.),s),.45+.3*s)*.32;}",
+      night: "vec3 pal(float t){return .5+.5*cos(6.2831*(t+vec3(0.,.33,.67)));}",
+      loud: "vec3 pal(float t){return .5+.5*cos(6.2831*(t*.8+vec3(.15,.55,.85)));}"
+    };
+    const head = (ed) => "#version 300 es\nprecision highp float;\nuniform vec2 R;uniform float T,B,M,K;uniform vec4 HAND;uniform sampler2D PREV;out vec4 o;\n" +
+      "float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\n" +
+      "float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}\n" +
+      "float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n2(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}\n" +
+      PALS[ed] + "\nmat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}\n" +
+      "vec3 prev(vec2 uv){return texture(PREV,uv).rgb;}\n" +
+      "vec2 hand1(){return HAND.x>=0.?(vec2(1.-HAND.x,1.-HAND.y)-.5)*vec2(R.x/R.y,1.):vec2(sin(T*.37)*.5,cos(T*.29)*.3);}\n";
+    const LOOKS = {
+      day: // INK
+        "void main(){vec2 uv=gl_FragCoord.xy/R;vec2 p=(gl_FragCoord.xy-.5*R)/R.y;" +
+        "float a1=fbm(p*1.8+T*.07),a2=fbm(p*1.8+vec2(4.1,7.3)-T*.06);vec2 curl=vec2(a2-.5,.5-a1)*(.004+B*.006);" +
+        "vec3 c=prev(uv-curl-(uv-.5)*.0012)*.987;vec2 h=hand1();" +
+        "c+=pal(T*.04+fbm(p*3.)*.6)*smoothstep(.1+K*.18,0.,length(p-h))*(.25+K*.9);" +
+        "vec2 h2=vec2(cos(T*.23)*.62,sin(T*.31)*.34);c+=pal(T*.04+.5)*smoothstep(.07+M*.12,0.,length(p-h2))*.18;" +
+        "o=vec4(min(c,vec3(1.3)),1.);}",
+      night: // LIQUID CHROME
+        "void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec2 p=uv*1.5+hand1()*.25;float t=T*.11;" +
+        "vec2 q=vec2(fbm(p+t),fbm(p+vec2(5.2,1.3)-t));vec2 r=vec2(fbm(p+3.*q+vec2(1.7,9.2)+t*1.3+B*.5),fbm(p+3.*q+vec2(8.3,2.8)-t));" +
+        "float f=fbm(p+3.*r);float e=.01;float fx=fbm(p+3.*r+vec2(e,0.))-f,fy=fbm(p+3.*r+vec2(0.,e))-f;" +
+        "vec3 n=normalize(vec3(-fx/e*.25,-fy/e*.25,1.));vec3 l=normalize(vec3(.5,.7,.6));" +
+        "float spec=pow(max(dot(reflect(-l,n),vec3(0,0,1)),0.),28.);float fres=pow(1.-n.z,2.);" +
+        "vec3 film=.5+.5*cos(6.2831*(f*1.8+fres*1.5+vec3(0.,.33,.67)+T*.02));" +
+        "vec3 neon=.5+.5*cos(6.2831*(f*2.6+vec3(.55,.75,.95)+T*.03));vec3 col=mix(vec3(.01,.01,.03),mix(film,neon,.5)*1.35,smoothstep(.15,.85,f))+spec*(1.6+K*2.5)+fres*film*.9;" +
+        "col*=.85+B*.8;o=vec4(col,1.);}",
+      loud: // PLASMA
+        "void main(){vec2 p=(gl_FragCoord.xy-.5*R)/R.y*3.+hand1()*.5;float t=T*.4;float v=sin(p.x+t)+sin((p.y+t)*.8)+sin((p.x+p.y+t)*.6)+sin(length(p+vec2(sin(t*.7),cos(t*.5))*2.)*1.5);" +
+        "vec3 c=pal(v*.18+T*.03+B*.1);c=pow(c,vec3(.8))*(.9+K*.3);o=vec4(c,1.);}"
+    };
+    // the finish: ACES tone, a vignette, a little grain (as on the VJ deck)
+    const FIN = "#version 300 es\nprecision highp float;uniform sampler2D S;uniform vec2 RS;uniform float T;out vec4 o;\n" +
+      "vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}\n" +
+      "float hh(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\n" +
+      "void main(){vec2 uv=gl_FragCoord.xy/RS;vec3 c=aces(texture(S,uv).rgb*1.1);float v=smoothstep(1.1,.35,length(uv-.5));c*=mix(.72,1.,v);" +
+      "c+=(hh(gl_FragCoord.xy+fract(T)*97.)-.5)*.045;o=vec4(c,1.);}";
+    const VS = "#version 300 es\nin vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
+    function prog(fs) {
+      const p = gl.createProgram();
+      for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, fs]]) {
+        const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(s)); return null; }
+        gl.attachShader(p, s);
+      }
+      gl.bindAttribLocation(p, 0, "a"); gl.linkProgram(p);
+      if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return null;
+      const u = {}; ["R", "T", "B", "M", "K", "HAND", "PREV", "S", "RS"].forEach((n) => (u[n] = gl.getUniformLocation(p, n)));
+      return { p, u };
+    }
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    const half = gl.getExtension("EXT_color_buffer_float") ? gl.RGBA16F : gl.RGBA8;
+    let W = 0, H = 0, fb = [], progs = {}, fin = prog(FIN), cur = 0;
+    if (!fin) return;
+    function target() {
+      const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+      gl.texImage2D(gl.TEXTURE_2D, 0, half, W, H, 0, gl.RGBA, half === gl.RGBA8 ? gl.UNSIGNED_BYTE : gl.HALF_FLOAT, null);
+      [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
+      [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+      const f = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+      gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+      return { t, f };
+    }
+    function size() {
+      const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5) * 0.75;
+      const w = Math.max(64, Math.round(r.width * d)), h = Math.max(64, Math.round(r.height * d));
+      if (w === W && h === H) return;
+      W = cv.width = w; H = cv.height = h;
+      fb.forEach((x) => { gl.deleteTexture(x.t); gl.deleteFramebuffer(x.f); });
+      fb = [target(), target()];
+    }
+    // pointer: drawing on the cover
+    const ptr = { x: -1, y: -1, on: 0, k: 0 };
+    coverEl.addEventListener("pointermove", (e) => {
+      const r = coverEl.getBoundingClientRect();
+      ptr.x = (e.clientX - r.left) / r.width; ptr.y = (e.clientY - r.top) / r.height; ptr.on = performance.now();
+    });
+    coverEl.addEventListener("touchmove", (e) => {
+      const t = e.touches[0], r = coverEl.getBoundingClientRect();
+      ptr.x = (t.clientX - r.left) / r.width; ptr.y = (t.clientY - r.top) / r.height; ptr.on = performance.now();
+    }, { passive: true });
+    coverEl.addEventListener("pointerdown", () => { ptr.k = 1; });
+    let seen = false, raf = 0, t0 = performance.now(), lvl = 0;
+    function frame(now) {
+      raf = 0;
+      if (!seen) return;
+      size();
+      const ed = edition();
+      if (!(ed in progs)) progs[ed] = prog(head(ed) + LOOKS[ed]);
+      const P = progs[ed];
+      if (!P) { coverEl.classList.remove("has-gl"); return; }
+      const T = (now - t0) / 1000, live = sleeve.classList.contains("is-playing");
+      lvl += ((live ? 1 : 0.15) - lvl) * 0.03;
+      const beat = live ? Math.pow(Math.max(0, Math.sin(T * Math.PI * 2 * 2.03)), 16) : 0; // ~122 bpm pulse while the record plays
+      ptr.k *= 0.9;
+      const active = now - ptr.on < 1800;
+      // scene → fb[cur] (reads the previous frame)
+      const a = fb[cur], b = fb[1 - cur];
+      gl.bindFramebuffer(gl.FRAMEBUFFER, a.f); gl.viewport(0, 0, W, H);
+      gl.useProgram(P.p);
+      gl.uniform2f(P.u.R, W, H); gl.uniform1f(P.u.T, T);
+      gl.uniform1f(P.u.B, 0.12 + lvl * 0.35 + beat * 0.25); gl.uniform1f(P.u.M, 0.2 + lvl * 0.3); gl.uniform1f(P.u.K, Math.max(beat * 0.6, ptr.k));
+      gl.uniform4f(P.u.HAND, active ? 1 - ptr.x : -1, active ? ptr.y : -1, -1, -1);
+      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, b.t); gl.uniform1i(P.u.PREV, 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      // finish → screen
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
+      gl.useProgram(fin.p); gl.bindTexture(gl.TEXTURE_2D, a.t); gl.uniform1i(fin.u.S, 0);
+      gl.uniform2f(fin.u.RS, W, H); gl.uniform1f(fin.u.T, T);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      cur = 1 - cur;
+      if (!coverEl.classList.contains("has-gl")) coverEl.classList.add("has-gl");
+      raf = requestAnimationFrame(frame);
+    }
+    new IntersectionObserver((es) => {
+      seen = es.some((e) => e.isIntersecting);
+      if (seen && !raf) raf = requestAnimationFrame(frame);
+    }, { rootMargin: "120px 0px" }).observe(coverEl);
+    cv.addEventListener("webglcontextlost", (e) => { e.preventDefault(); seen = false; coverEl.classList.remove("has-gl"); });
+  })();
 
   /* ------------------------------------------------------------------------
      CONTACT BOX. Sent straight from the page: Web3Forms if a key is set,

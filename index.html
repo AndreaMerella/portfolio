@@ -26,7 +26,7 @@
   <script>try { var e = localStorage.getItem("am-edition"); if (e === "day" || e === "night" || e === "loud") document.documentElement.dataset.edition = e; } catch (_) {}</script>
   <link rel="preload" href="studio/fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{if(!sessionStorage.getItem("am-in")&&!/^#./.test(location.hash)&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))document.documentElement.classList.add("gate-on")}catch(e){}</script>
-  <link rel="stylesheet" href="studio/studio.css?v=dot2">
+  <link rel="stylesheet" href="studio/studio.css?v=gl2">
 
   <script type="application/ld+json">
   {
@@ -256,12 +256,23 @@
               </svg>
             </div>
             <div class="cover">
+              <canvas class="cover-gl" id="cover-gl" aria-hidden="true"></canvas>
               <div class="cover-top mono"><span>Andrea Merella</span><span>Music · Voice</span></div>
               <svg class="cover-wave" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q 25 4 50 30 T 100 30 T 150 30 T 200 30 T 250 30 T 300 30 T 350 30 T 400 30" /></svg>
               <div class="dris">DRIS</div>
             </div>
           </div>
-          <i class="bee" id="bee" aria-hidden="true"></i>
+          <div class="bee" id="bee" aria-hidden="true"><div class="bee-b"><svg viewBox="0 0 48 40">
+              <g class="wings"><path class="w1" d="M20 15 C 12 0, 30 -2, 26 14 Z"/><path class="w2" d="M24 15 C 22 2, 38 2, 29 15 Z"/></g>
+              <path class="sting" d="M5 24 L0 25.5 L5 27"/>
+              <ellipse class="body" cx="18" cy="25" rx="13" ry="9.5"/>
+              <path class="stripe" d="M13 16.3 q-2.6 8.7 0 17.4 M20 15.6 q-2.6 9.4 0 18.8"/>
+              <circle class="head" cx="34" cy="23.5" r="8"/>
+              <circle class="eye" cx="36.4" cy="22" r="2.6"/><circle class="glint" cx="37.3" cy="21" r="0.9"/>
+              <circle class="cheek" cx="35.5" cy="27.4" r="1.6"/>
+              <path class="ant" d="M36 16 q2 -6 6 -7 M32.5 16 q-0.5 -6 2 -9"/>
+              <circle class="tip" cx="42" cy="9" r="1.5"/><circle class="tip" cx="34.5" cy="7" r="1.5"/>
+            </svg></div></div>
         </div>
 
         <div class="player reveal">
@@ -384,7 +395,7 @@
     </article>
   </div>
 
-  <script src="settings.js?v=dot2"></script>
-  <script src="studio/studio.js?v=dot2" defer></script>
+  <script src="settings.js?v=gl2"></script>
+  <script src="studio/studio.js?v=gl2" defer></script>
 </body>
 </html>
