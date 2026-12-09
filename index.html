@@ -68,7 +68,7 @@
     <nav class="nav-links mono" aria-label="Primary">
       <a href="#work">Work</a>
       <a href="#services">Services</a>
-      <a href="#about">About</a>
+      <a href="#about">Studio</a>
       <a href="#listen">Listen</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -167,6 +167,8 @@
             <li>Offline-first PWAs <span class="mono">PWA</span></li>
             <li>UX, UI &amp; design systems <span class="mono">UI</span></li>
             <li>Booking &amp; e-commerce <span class="mono">SHOP</span></li>
+            <li>SEO &amp; GEO (AI search) <span class="mono">SEO</span></li>
+            <li>Localization &amp; multilingual sites <span class="mono">L10N</span></li>
           </ul>
         </article>
         <article class="svc reveal">
@@ -214,23 +216,21 @@
     <!-- ============ ABOUT ============ -->
     <section class="section band wrap" id="about" aria-labelledby="about-title">
       <div class="section-head reveal">
-        <span class="idx mono mute">03 / About</span>
-        <h2 id="about-title">About</h2>
+        <span class="idx mono mute">03 / Studio</span>
+        <h2 id="about-title">How it <em>works</em>.</h2>
         <span class="aside mono mute">Independent, Amsterdam</span>
       </div>
 
       <div class="about">
         <p class="statement reveal">Sound and code, <em>often in the same project</em>.</p>
         <div class="body reveal">
-          <p>I’m Andrea Merella, and this is my studio. My background is in audio. I work across product, sound, interactive media and web development.</p>
-          <p>I like to work on the whole thing: the idea, the sound, the interface and the code. Most of the projects below I took from a first sketch to something people use.</p>
-          <p>With teams and clients I also map how work actually gets done, find the bottlenecks and build the tools that remove them.</p>
-          <p>I also release music under my own name and work as a voice actor and voiceover artist.</p>
+          <p>Every project is run end to end: the idea, the sound, the interface, the code and the process around it. Most of the work above went from a first sketch to something people use.</p>
+          <p>For teams, that also means mapping how work actually gets done, finding the bottlenecks and building the tools that remove them.</p>
         </div>
 
         <div class="facts">
           <div class="fact reveal"><span class="mono mute">Based in</span><div class="v">Amsterdam, NL</div></div>
-          <div class="fact reveal"><span class="mono mute">Disciplines</span><div class="v">Sound · Code · Voice</div></div>
+          <div class="fact reveal"><span class="mono mute">Disciplines</span><div class="v">Sound · Web · Brand</div></div>
           <div class="fact reveal"><span class="mono mute">Shipped</span><div class="v"><span id="count">11</span> projects</div></div>
           <div class="fact reveal"><span class="mono mute">Find me</span><div class="v"><a href="https://www.instagram.com/andrea_dris/" target="_blank" rel="noopener">@andrea_dris ↗</a></div></div>
         </div>
@@ -283,7 +283,7 @@
               <span class="mono faint">Voice</span>
               <h3>Voiceover &amp; acting</h3>
               <p>Narration, characters and voiceover.</p>
-              <div class="mlinks mono"><button data-contact="Voice work: ">Ask about voice work →</button></div>
+              <div class="mlinks mono"><button data-contact data-need="Voiceover">Ask about voice work →</button></div>
             </div>
             <div class="mrow">
               <span class="mono faint">Video</span>
@@ -301,13 +301,18 @@
       <span class="mono mute reveal" style="display:block;margin-bottom:28px">05 / Contact</span>
       <h2 class="big reveal" id="contact-title">Have a project?<br><em>Get in touch</em>.</h2>
 
+      <div class="brief reveal" id="brief">
+        <div class="brief-q"><span class="mono mute">What do you need?</span><div class="chips" data-group="need"></div></div>
+        <div class="brief-q"><span class="mono mute">When?</span><div class="chips" data-group="when"></div></div>
+        <button class="brief-go" data-contact>Continue <span aria-hidden="true">→</span></button>
+      </div>
+
       <div class="contact-row">
         <!-- EDIT: set your public email in studio.js (CONTACT_EMAIL) -->
         <a class="mail reveal" id="mail" href="#">
           <span id="mail-addr">hello@andreamerella.com</span>
           <span class="copy mono">Copy ⧉</span>
         </a>
-        <button class="chat-cta mono reveal" data-contact>Write a message →</button>
         <div class="socials mono reveal">
           <a href="https://www.instagram.com/andrea_dris/" target="_blank" rel="noopener">Instagram</a>
           <a href="https://x.com/andrea_dris" target="_blank" rel="noopener">X</a>
@@ -340,6 +345,8 @@
       <h2 id="cbox-title">Let’s build <em>together</em>.</h2>
       <p class="cbox-lede">Got a project in mind or just want to connect? Let’s have a chat!</p>
       <form id="cbox-form" novalidate>
+        <div class="brief-q"><span class="mono">What do you need?</span><div class="chips" data-group="need"></div></div>
+        <div class="brief-q"><span class="mono">When?</span><div class="chips" data-group="when"></div></div>
         <label><span class="mono">Name / Company</span><input name="name" autocomplete="name" required></label>
         <label><span class="mono">Email address</span><input name="email" type="email" autocomplete="email" required></label>
         <label><span class="mono">Project details / Message</span><textarea name="message" rows="4" required></textarea></label>

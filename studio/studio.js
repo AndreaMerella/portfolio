@@ -909,6 +909,29 @@
   if (window.SITE && window.SITE.classic === false) $("#classic-link")?.remove();
   const FORM_ENDPOINT = (window.SITE && window.SITE.formEndpoint) || "";
   const cbox = $("#cbox"), cform = $("#cbox-form"), cstatus = $("#cbox-status");
+  // Brief: what the visitor needs, picked with chips; shared by the contact section and the box.
+  const BRIEF = {
+    need: ["Website", "App", "Brand & creative direction", "Sound design", "Music", "Voiceover", "Workflow automation", "SEO & GEO", "Localization", "Something else"],
+    when: ["As soon as possible", "This month", "Next few months", "Just exploring"]
+  };
+  const picked = { need: new Set(), when: new Set() };
+  function drawChips() {
+    $$(".chips").forEach((box) => {
+      const g = box.dataset.group;
+      if (!box.childElementCount) BRIEF[g].forEach((v) => {
+        const b = document.createElement("button");
+        b.type = "button"; b.textContent = v; b.dataset.v = v;
+        b.addEventListener("click", () => {
+          if (g === "when") { const on = picked.when.has(v); picked.when.clear(); if (!on) picked.when.add(v); }
+          else picked.need.has(v) ? picked.need.delete(v) : picked.need.add(v);
+          drawChips(); Audio.tick(picked[g].has(v) ? 7 : 2, 0.6);
+        });
+        box.appendChild(b);
+      });
+      $$("button", box).forEach((b) => b.setAttribute("aria-pressed", String(picked[g].has(b.dataset.v))));
+    });
+  }
+  drawChips();
   let cLast = null;
   function openContact(prefill = "") {
     cLast = document.activeElement;
@@ -926,7 +949,7 @@
     setTimeout(() => { cbox.hidden = true; }, reduceMotion ? 0 : 260);
     cLast?.focus?.({ preventScroll: true });
   }
-  $$("[data-contact]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); openContact(b.dataset.contact || ""); }));
+  $$("[data-contact]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); if (b.dataset.need) { picked.need.add(b.dataset.need); drawChips(); } openContact(b.dataset.contact || ""); }));
   $$("[data-cbox-close]").forEach((b) => b.addEventListener("click", closeContact));
   cbox.addEventListener("keydown", (e) => {
     e.stopPropagation(); // typing must not play the A–K note keys
@@ -941,15 +964,17 @@
   cform.addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = cform.name.value.trim(), email = cform.email.value.trim(), message = cform.message.value.trim();
-    const bad = !name ? cform.name : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? cform.email : !message ? cform.message : null;
+    const bad = !name ? cform.name : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? cform.email : (!message && !picked.need.size) ? cform.message : null;
     if (bad) { cstatus.textContent = bad === cform.email ? "That email doesn’t look right." : "Please fill in every field."; bad.focus(); Audio.tick(1, 0.5); return; }
-    const subject = `Hello from ${name}`;
-    const body = `${message}\n\n${name}\n${email}`;
+    const needs = [...picked.need].join(", "), when = [...picked.when].join("");
+    const subject = needs ? `Project: ${needs} · ${name}` : `Hello from ${name}`;
+    const brief = [needs && `Looking for: ${needs}`, when && `Timing: ${when}`].filter(Boolean).join("\n");
+    const body = [brief, message, `${name}\n${email}`].filter(Boolean).join("\n\n");
     if (FORM_ENDPOINT) {
       cstatus.textContent = "Sending…";
       try {
         const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ name, email, message, _subject: subject }) });
+          body: JSON.stringify({ name, email, needs, timing: when, message, _subject: subject }) });
         if (!r.ok) throw new Error(r.status);
         cstatus.textContent = `Sent. I’ll reply to ${email} soon.`;
         cform.reset(); Audio.word("systems");
