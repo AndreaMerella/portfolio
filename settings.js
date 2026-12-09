@@ -8,5 +8,10 @@ window.SITE = {
 
   // Contact form service address (e.g. https://formspree.io/f/xxxxxxx).
   // Empty = "Send" opens the visitor's email app, addressed to hello@andreamerella.com
-  formEndpoint: ""
+  formEndpoint: "",
+
+  // Web3Forms access key: messages from the contact box arrive in your inbox,
+  // straight from the site. Get a free key at web3forms.com (enter the email you
+  // want messages sent to), paste it between the quotes. Takes priority over formEndpoint.
+  web3formsKey: ""
 };

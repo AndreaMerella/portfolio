@@ -24,137 +24,138 @@
   const PROJECTS = [
     {
       id: "vngrd", title: "VNGRD//", accent: "#b6f23a",
-      lede: "A browser-native workstation for real-time audiovisual performance.",
-      short: "Browser-native media system for real-time audiovisual production.",
-      tags: ["sound", "interactive", "product"], type: "Audiovisual software",
-      role: "Concept, sound, design & engineering",
-      stack: "Web Audio API · WebGL · WebGPU",
+      lede: "A television studio that runs in a browser tab.",
+      short: "Live AV studio in the browser: music videos, live subtitles, podcasts, VJ. Plus a magazine.",
+      tags: ["sound", "interactive", "product"], type: "Audiovisual software · Editorial",
+      role: "Concept, sound, design, engineering & editorial",
+      stack: "Web Audio · Canvas · WebGL · Three.js · WebRTC · WebMIDI",
       url: "https://vngrd.live", urlLabel: "vngrd.live",
       media: { kind: "video", src: "media/vngrd.mp4", poster: "media/vngrd-poster.webp" },
       body: [
-        "VNGRD (pronounced “vanguard”) is a hybrid workstation that runs entirely in the browser. It lets you compose and perform sound and visuals together in real time, with no native software to install.",
-        "The goal was a tool that feels like an instrument: immediate, tactile and dependable on stage, built only on open Web APIs."
+        "VNGRD//LIVE takes sound and turns it into picture, live. Load a track and it shoots the music video in real time. Speak and it subtitles you in another language, burned into the recording. Plug in a controller and it becomes a VJ rig. There is also a studio for making the track and a podcast mode with a remote guest and a live transcript.",
+        "Nothing to install, nothing uploaded, no render wait: it records 1080p60 while it plays and the audio never leaves your machine. It behaves like a TV channel rather than a filter app, with a running order and graphics timed to the music. No framework, just the browser’s own media engines driven directly.",
+        "VNGRD// MAG is the project’s magazine. Issue 01, “DATA CENTER FM: The Physics of the Hum”, follows how the sound of machines, from factories to AI data centres, gets into music and into us. Read it at <a href=\"https://vngrd.live/mag/\" target=\"_blank\" rel=\"noopener\">vngrd.live/mag</a>."
       ],
-      highlights: ["Real-time audio & visual composition", "Zero-install, runs in any modern browser", "Built on Web Audio and GPU rendering"]
+      highlights: ["Six modes: Interpreter, Music video, Studio, Podcast, VJ, Full studio", "Records 1080p60 while it plays", "Live translated subtitles burned into the picture", "Audio never leaves the machine", "VNGRD// MAG, Issue 01 (EN / IT)"]
     },
     {
       id: "grappolo", title: "Grappolo", accent: "#4a9df0",
       lede: "A voice-first attack diary for people living with cluster headache.",
-      short: "Photophobia-safe, voice-first attack diary for cluster headache & migraine.",
+      short: "Photophobia-safe, voice-first attack diary. Talk, and it fills in the log.",
       tags: ["product", "sound"], type: "Health tech · PWA",
       role: "Product design & full-stack development",
-      stack: "PWA · Speech recognition · Offline-first",
+      stack: "Next.js · Whisper · GPT-4o mini · IndexedDB · Recharts",
       url: "https://www.clusterheadache.nl", urlLabel: "clusterheadache.nl",
       media: { kind: "img", src: "media/grappolo-cover.webp", alt: "Grappolo app identity" },
       body: [
-        "During an attack, light hurts and typing is impossible. Grappolo is designed for exactly that moment: a dark, photophobia-safe interface that you talk to instead of tap.",
-        "Entries become circadian pattern charts and a one-page PDF a neurologist can read in a 15-minute consultation."
+        "During an attack, light hurts and typing is impossible. Grappolo is built for exactly that moment: a dark, photophobia-safe screen you talk to instead of tap. Say what is happening and the app transcribes it and turns it into a structured entry, with an attack timer and oxygen and triptan tracking.",
+        "The diary stays on the device. Over time it draws circadian charts of when attacks hit, and produces a printable consultation report a neurologist can read in minutes. Clinics can get their own branded version, with modules for cluster headache, migraine and chronic urticaria."
       ],
-      highlights: ["Speech recognition in three languages (NL / EN / IT)", "Circadian pattern charts", "One-page neurology PDF export", "Offline-first PWA"]
+      highlights: ["Voice logging in Dutch, English and Italian", "Attack timer, oxygen & triptan tracking", "Circadian pattern charts", "Printable consultation report", "Clinic-branded versions"]
     },
     {
       id: "waxtrace", title: "WAXtrace", accent: "#e8a020",
       lede: "A crate-digging companion that listens to records with you.",
-      short: "PWA vinyl digger: identify records, detect BPM & key, save white labels.",
+      short: "Hold your phone to the speaker: identify the record, save it to your crate.",
       tags: ["sound", "product"], type: "Music tool · PWA",
       role: "Concept, audio & development",
-      stack: "PWA · Audio analysis · Recognition API",
+      stack: "Web Audio · Shazam API · Discogs · Cloudflare Workers · PWA",
       url: "https://waxtrace.nl", urlLabel: "waxtrace.nl",
       media: { kind: "img", src: "media/waxtrace.svg", alt: "WAXtrace vinyl logo", bg: "#050505" },
       body: [
-        "Built for DJs and diggers in the record shop: identify any record by listening to it, detect its BPM and musical key on the Camelot wheel, and keep everything in a personal crate.",
-        "When nothing matches (white labels, test pressings, unreleased tracks), WAXtrace saves the fingerprint to your crate anyway."
+        "Built for DJs and diggers in the record shop. WAXtrace listens for five seconds, identifies the track and pulls the release details from Discogs, then keeps everything in a personal crate that survives between visits.",
+        "When nothing matches, as with white labels and test pressings, it saves a waveform fingerprint to the crate anyway. The audio pipeline records raw PCM and builds the WAV itself, so it works on iPhone too, and the API keys stay behind a small Cloudflare Worker."
       ],
-      highlights: ["Track recognition from a live recording", "BPM + key detection (Camelot wheel)", "Crate for white labels & unreleased music"]
+      highlights: ["Track recognition from five seconds of audio", "Discogs release details", "Crate with white-label fingerprints", "Works on iOS Safari · installable PWA"]
     },
     {
       id: "dufattur", title: "Du Fattur", accent: "#3b82f6",
-      lede: "The freelance OS: correct invoices in any language, paid by QR or link.",
-      short: "Invoicing for EU freelancers in any language, paid by QR or link, VAT made clear.",
+      lede: "Invoicing for European freelancers, correct in any country and language.",
+      short: "Invoices in six languages, VAT checked, paid by QR or Tikkie, e-invoicing ready.",
       tags: ["product"], type: "SaaS · PWA",
       role: "Product design & full-stack development",
-      stack: "PWA · Supabase · PDF generation",
+      stack: "PWA · Supabase · VIES · UBL / Peppol",
       url: "https://dufattur.nl", urlLabel: "dufattur.nl",
       media: { kind: "img", src: "media/dufattur.svg", alt: "Du Fattur app icon and identity", bg: "#0a0a0a" },
       body: [
-        "Du Fattur handles the business side of freelancing in Europe: invoices that are correct for the client’s country and written in the client’s language, with payment by QR code or link.",
-        "VAT rules such as reverse charge are applied for you, and a quarterly overview shows what to file and by when. It installs as an app and runs on a Supabase backend."
+        "Du Fattur handles the business side of freelancing in Europe. Invoices come out in the client’s language (Dutch, English, Italian, German, French or Spanish), the client’s VAT number is checked against the EU VIES register, and reverse charge is applied when it should be.",
+        "Clients pay by EPC QR code or Tikkie link. Expenses, receipts and hours sit next to the invoices, a quarterly overview shows what to file, and invoices can be exported as UBL for Peppol e-invoicing."
       ],
-      highlights: ["Invoices in the client’s language", "Payment by QR code or link", "VAT / BTW quarter overview & reverse charge", "PDF export · installable PWA"]
+      highlights: ["Six invoice languages", "VAT check via EU VIES · reverse charge", "EPC QR & Tikkie payments", "Expenses, receipts & hours", "UBL / Peppol export"]
     },
     {
       id: "casanina", title: "Casa Nina", accent: "#b5703a",
       lede: "A direct-booking home for a holiday apartment in Genova.",
-      short: "Direct-booking site for a vacation apartment in Genova. 5.0★ on Airbnb.",
+      short: "Direct booking for a 5.0★ apartment in Genova: Stripe, synced calendar, smart check-in.",
       tags: ["web", "product"], type: "Hospitality · Web",
       role: "Design, illustration & development",
-      stack: "Next.js 15 · Animated SVG · i18n",
+      stack: "Next.js · Stripe · iCal · Vikey",
       url: "https://casaninacarignano.com", urlLabel: "casaninacarignano.com",
       media: { kind: "img", src: "media/casa-nina.svg", alt: "Animated illustration of the Genova coastline", contain: true, bg: "#faf8f4" },
       body: [
         "Casa Nina Carignano needed to take bookings directly, without losing the warmth that earns it a 5.0 rating on Airbnb.",
-        "The site pairs hand-built animated SVG scenes of the Ligurian coast with a practical booking flow: multilingual content, promo codes and smart check-in through Vikey."
+        "Hand-built animated SVG scenes of the Ligurian coast sit on top of a practical booking flow: availability synced with the Airbnb calendar, payment through Stripe, promo codes and smart check-in through Vikey, in Italian and English."
       ],
-      highlights: ["Animated SVG scenes", "Italian / English", "Vikey smart check-in integration", "Promo code system"]
+      highlights: ["Animated SVG scenes", "Calendar synced with Airbnb (iCal)", "Stripe checkout & promo codes", "Vikey smart check-in"]
     },
     {
       id: "nightmares", title: "I Have Nightmares", accent: "#8b5cf6",
-      lede: "A journal for the dreams you would rather not have.",
-      short: "AI-visualised nightmare journal. Patterns emerge whether you want them to or not.",
-      tags: ["interactive", "product"], type: "Experimental PWA",
+      lede: "Feed your nightmares to the monster.",
+      short: "Write a nightmare, feed the monster. AI turns it into an image; the confessions feed is public.",
+      tags: ["interactive", "product"], type: "Experimental app",
       role: "Concept, design & development",
-      stack: "PWA · AI image generation · Google Sheets",
+      stack: "Next.js · Supabase · Claude · Flux · Web Push",
       url: "https://i-do-not-have-dreams-ihave-nightmar.vercel.app/", urlLabel: "Launch app",
       media: { kind: "img", src: "media/nightlog-cover.webp", alt: "I Do Not Have Dreams, I Have Nightmares" },
       fullTitle: "I Do Not Have Dreams, I Have Nightmares",
       body: [
-        "Log a nightmare and it is turned into an image with AI. Every entry is stored, so over time the journal shows you patterns you might not want to see.",
-        "It works offline as a PWA on any device, with Google Sheets as a deliberately simple, transparent backend."
+        "You write down a nightmare and feed it to a monster that grows with every entry. Claude rewrites the text, Flux turns it into an image and a short video model can bring it to life.",
+        "Every entry is deposited, anonymously, in a shared feed of confessions. It installs as an app, with push notifications and an optional sleep check through Google Fit."
       ],
-      highlights: ["AI visualisation of each entry", "Google Sheets backend", "Installable, works offline"]
+      highlights: ["AI rewrite, image and animation of each entry", "Anonymous public feed", "Push notifications · installable"]
     },
     {
       id: "explorer", title: "Amsterdam Adventure", accent: "#7c5cf6",
-      lede: "Teaching kids to listen to their city.",
-      short: "Educational PWA helping kids explore and map Amsterdam’s urban soundscape.",
-      tags: ["sound", "interactive"], type: "Education · PWA",
-      role: "Concept, sound & development",
-      stack: "PWA · Geolocation · Audio recording",
-      url: "https://andreamerella.github.io/AmsterdamExplorer/index.html", urlLabel: "Launch app",
+      lede: "The city as a classroom, for kids aged 5 to 14.",
+      short: "Free bilingual app: 50 real-world missions across 7 Amsterdam districts. No account, works offline.",
+      tags: ["product", "interactive"], type: "Education · App",
+      role: "Concept, design, sound & development",
+      stack: "PWA · Capacitor (iOS / Android) · Offline-first",
+      url: "https://amsterdamadventure.nl", urlLabel: "amsterdamadventure.nl",
       media: { kind: "img", src: "media/amsterdam-explorer-cover.webp", alt: "Amsterdam Adventure app screens" },
       body: [
-        "An interactive, educational app that turns Amsterdam into a field-recording expedition. Children navigate the city, record what they hear and build a map of its soundscape.",
-        "Geolocation, audio capture and light game mechanics keep it playful while teaching attentive listening."
+        "A screen-to-street app that pushes kids off the device and into the city: 50 missions across 7 districts, from counting bakfietsen to estimating the height of a crane. A junior mode covers ages 5 to 8, a senior mode brings logic, history and architecture.",
+        "Kids level up across skill trees and keep a photo journal as proof of each mission. Parents get a protected dashboard to add missions and set screen-time reminders. A schools edition maps the missions to the Dutch core curriculum. No account, no tracking, everything stays on the device."
       ],
-      highlights: ["Geolocated sound recording", "Gamified exploration", "Installable PWA"]
+      highlights: ["50 missions · 7 districts · Dutch & English", "Junior and senior modes", "Photo journal & skill trees", "Parent dashboard · schools edition", "No account, no tracking, offline"]
     },
     {
       id: "drislab", title: "DRIS_LAB", accent: "#e6e3dc",
-      lede: "A laboratory for synthesis and reactive visuals.",
-      short: "Interactive audio-visual platform for sound synthesis and real-time rendering.",
+      lede: "A lab for beats, synthesis and generative visuals.",
+      short: "Browser lab: drum machine, acid bass, granular synthesis and audio-reactive visuals.",
       tags: ["sound", "interactive"], type: "Audio-visual R&D",
       role: "Sound & creative development",
-      stack: "Web Audio API · Canvas · Generative graphics",
+      stack: "Web Audio API · WebGL · Canvas",
       url: "https://andreamerella.github.io/DrisLab/", urlLabel: "Launch lab",
       media: { kind: "img", src: "media/drislab.webp", alt: "DRIS_LAB" },
       body: [
-        "DRIS_LAB is an open-ended playground for advanced sound synthesis paired with graphics that react to it in real time.",
+        "DRIS_LAB is a playground in three rooms. Audio Studio has a 16-step drum machine with 909, 808, trap and lo-fi kits plus a bassline sequencer with acid, techno and house presets. Visual Lab is a node canvas for building visuals, and Motion AI runs eight generative modes, from fractal tunnels to plasma and glitch.",
         "It is where many ideas used in other projects were first prototyped."
       ],
-      highlights: ["Generative audio engines", "Audio-reactive rendering", "Runs in the browser"]
+      highlights: ["16-step drum machine & bassline sequencer", "Granular synthesis", "Node-based visual lab", "Eight generative visual modes"]
     },
     {
       id: "grifone", title: "Grifone Spotter", accent: "#e5002a",
       lede: "A heritage hunt across Genova for Genoa CFC fans.",
       short: "Find, photograph and map every griffin in Genova. Badges, leaderboard, rossoblù.",
-      tags: ["product", "interactive"], type: "Community app · Geolocation",
+      tags: ["product", "interactive"], type: "Community app · Prototype",
       role: "Concept, design & development",
-      stack: "Geolocation · Live map · Photo capture",
+      stack: "Leaflet · OpenStreetMap · Geolocation · Photo capture",
       url: "https://andreamerella.github.io/grifone-spotter/", urlLabel: "Launch app",
       media: { kind: "img", src: "media/grifone.svg", alt: "Grifone Spotter badge and identity", bg: "#011E41" },
       body: [
         "Genoa CFC, Italy’s oldest football club, has a griffin as its symbol, and the city is full of them: statues, crests on lampposts, marble plaques, stickers, graffiti.",
-        "Grifone Spotter turns finding them into a game. Walk the city, photograph a griffin, tag what kind it is and a pin drops on the shared map. Fans earn badges, climb the Classifica Ricercatori and claim their neighbourhood."
+        "Grifone Spotter turns finding them into a game. Walk the city, photograph a griffin, tag what kind it is and a pin drops on the shared map. Fans earn badges, climb the Classifica Ricercatori and claim their neighbourhood. The current version is a high-fidelity, clickable prototype of the full app."
       ],
       highlights: ["Photo spotting → pin on a shared map", "Badges & the Classifica Ricercatori leaderboard", "Neighbourhood takeovers", "Mobile-first, in Italian"]
     },
@@ -187,7 +188,7 @@
       highlights: ["Virtual architecture", "Custom wearables & collectibles", "Multi-chain distribution"]
     }
   ];
-  const FEATURED = ["vngrd", "grappolo", "waxtrace"];
+  const FEATURED = ["vngrd", "grappolo", "explorer"];
   const FILTERS = [["all", "All"], ["sound", "Sound"], ["interactive", "Interactive"], ["product", "Product"], ["web", "Web"]];
   const byId = Object.fromEntries(PROJECTS.map((p) => [p.id, p]));
   const pad2 = (n) => String(n).padStart(2, "0");
@@ -941,6 +942,7 @@
     document.documentElement.classList.add("cbox-lock");
     if (prefill && !cform.message.value) cform.message.value = prefill;
     cstatus.textContent = "";
+    cbox.classList.remove("is-sent");
     Audio.word("sound");
     setTimeout(() => cform.name.focus({ preventScroll: true }), reduceMotion ? 0 : 120);
   }
@@ -971,16 +973,27 @@
     const subject = needs ? `Project: ${needs} · ${name}` : `Hello from ${name}`;
     const brief = [needs && `Looking for: ${needs}`, when && `Timing: ${when}`].filter(Boolean).join("\n");
     const body = [brief, message, `${name}\n${email}`].filter(Boolean).join("\n\n");
-    if (FORM_ENDPOINT) {
-      cstatus.textContent = "Sending…";
+    const W3F = (window.SITE && window.SITE.web3formsKey) || "";
+    if (W3F || FORM_ENDPOINT) {
+      const sendBtn = $(".cbox-send", cform);
+      sendBtn.disabled = true; cstatus.textContent = "Sending…";
       try {
-        const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ name, email, needs, timing: when, message, _subject: subject }) });
-        if (!r.ok) throw new Error(r.status);
-        cstatus.textContent = `Sent. I’ll reply to ${email} soon.`;
-        cform.reset(); Audio.word("systems");
+        const r = W3F
+          ? await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({ access_key: W3F, subject, from_name: name, name, email, replyto: email, message: body }) })
+          : await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({ name, email, needs, timing: when, message, _subject: subject }) });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok || data.success === false) throw new Error(r.status);
+        cform.reset(); picked.need.clear(); picked.when.clear(); drawChips();
+        cbox.classList.add("is-sent");
+        $("#cbox-done-to").textContent = email;
+        Audio.word("systems");
         return;
-      } catch (_) { /* fall back to email */ }
+      } catch (_) {
+        cstatus.textContent = `That didn’t go through. Please try again in a moment.`;
+        return;
+      } finally { sendBtn.disabled = false; }
     }
     location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     cstatus.textContent = `Your email app should open with this filled in. If not, write to ${CONTACT_EMAIL}.`;

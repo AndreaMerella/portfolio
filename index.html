@@ -222,9 +222,10 @@
         </div>
 
       <div class="stack mono reveal">
-        <span><b>Audio</b>Web Audio API · AudioWorklet · Synthesis · Spatial audio</span>
-        <span><b>Visual</b>WebGL · GLSL · WebGPU · Canvas</span>
-        <span><b>Product</b>Next.js · React · TypeScript · Supabase · Stripe · PWA · Capacitor · Cloudflare Workers</span>
+        <span><b>Audio</b>Web Audio API · Tone.js · AudioWorklet · Synthesis · Spatial (HRTF) · WebMIDI</span>
+        <span><b>Visual</b>WebGL · GLSL · Three.js · Canvas · MediaPipe</span>
+        <span><b>Product</b>Next.js · React · TypeScript · Supabase · Stripe · Vercel · PWA · Capacitor · Cloudflare Workers</span>
+        <span><b>AI</b>Claude · OpenAI (Whisper, GPT) · Flux</span>
       </div>
     </section>
 
@@ -291,7 +292,7 @@
     <!-- ============ CONTACT ============ -->
     <section class="contact band wrap" id="contact" aria-labelledby="contact-title">
       <span class="mono mute reveal" style="display:block;margin-bottom:28px">04 / Contact</span>
-      <h2 class="big reveal" id="contact-title">Have a project?<br><em>Get in touch</em>.</h2>
+      <h2 class="big reveal" id="contact-title">Have a project in mind?<br><em>Let’s make it happen</em>.</h2>
 
       <div class="brief reveal" id="brief">
         <div class="brief-q"><span class="mono mute">What do you need?</span><div class="chips" data-group="need"></div></div>
@@ -345,6 +346,12 @@
         <button class="cbox-send" type="submit">Send message <span aria-hidden="true">→</span></button>
         <p class="cbox-status mono" id="cbox-status" aria-live="polite"></p>
       </form>
+      <div class="cbox-done" aria-live="polite">
+        <span class="cbox-tick" aria-hidden="true">✓</span>
+        <h3>Message sent.</h3>
+        <p>Thanks. A reply will go to <b id="cbox-done-to"></b> soon.</p>
+        <button class="cbox-send" type="button" data-cbox-close>Close</button>
+      </div>
       <div class="cbox-foot mono">
         <a href="mailto:hello@andreamerella.com" class="cbox-mail">hello@andreamerella.com</a>
         <span class="cbox-social">

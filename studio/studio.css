@@ -637,3 +637,12 @@ em { font-style: normal; color: var(--accent); }
 @keyframes am-shake { 0%, 100% { transform: translate(0, 0) skewX(0); } 20%, 60% { transform: translate(-3px, 2px) skewX(8deg); } 40%, 80% { transform: translate(3px, -2px) skewX(-8deg); } }
 @keyframes am-smash { 0% { transform: scale(1) rotate(0); } 20% { transform: scale(1.4) rotate(-15deg); } 40% { transform: scale(0.8) rotate(20deg); } 60% { transform: scale(1.2) rotate(-5deg); } 100% { transform: scale(1) rotate(0); } }
 .nw { white-space: nowrap; }
+.cbox-done { display: none; padding: 10px 0 6px; }
+.cbox.is-sent #cbox-form, .cbox.is-sent .cbox-lede { display: none; }
+.cbox.is-sent .cbox-done { display: block; animation: msg-in 0.5s var(--spring); }
+@keyframes msg-in { from { opacity: 0; transform: translateY(10px) scale(0.97); } }
+.cbox-tick { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--accent); color: var(--bg); font-size: 30px; font-weight: 800; margin-bottom: 18px; }
+.cbox-done h3 { margin: 0 0 8px; font-size: clamp(28px, 3.4vw, 40px); font-weight: 800; letter-spacing: -0.03em; }
+.cbox-done p { margin: 0 0 22px; color: var(--mute); font-size: 17px; }
+[data-edition="loud"] .cbox-tick { border-radius: 0; background: #0b0b0b; color: var(--acid); }
+.timecode { display: none !important; }
