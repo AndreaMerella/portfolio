@@ -540,7 +540,15 @@
       const o = osc("sawtooth", 175, t, dur, 0.022, [master], 0.08);
       o.frequency.cancelScheduledValues(t); o.frequency.setValueCurveAtTime(curve, t, dur);
     }
-    return { setOn, drone, tune, pluck, tick, page, word, shift, scrubTo, wave, buzz, get on() { return on; } };
+    // Fade the whole engine out (or back in) fast but smoothly: never a hard cut.
+    function hush(out, tau = 0.025) {
+      if (!ctx) return;
+      const t = ctx.currentTime;
+      master.gain.cancelScheduledValues(t);
+      master.gain.setValueAtTime(master.gain.value, t);
+      master.gain.setTargetAtTime(out || !on ? 0 : 0.75, t, tau);
+    }
+    return { setOn, drone, tune, pluck, tick, page, word, shift, scrubTo, wave, buzz, hush, get on() { return on; } };
   })();
 
   const soundBtn = $("#sound");
@@ -964,6 +972,16 @@
     const items = list.map((t) => ({ title: t.title, src: t.file, duration: 0 }));
     // read each file's length without downloading it
     items.forEach((it) => { const m = new window.Audio(); m.preload = "metadata"; m.src = it.src; m.addEventListener("loadedmetadata", () => { it.duration = m.duration * 1000; drawTracks(); }, { once: true }); });
+    // ramps on the music's own gain: every stop, switch and seek is faded
+    function ramp(to, tau) {
+      if (!gain) return;
+      const t = actx.currentTime;
+      gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.setTargetAtTime(to, t, tau);
+    }
+    function fadeThen(fn) {
+      if (!gain || el.paused) { fn(); return; }
+      ramp(0, 0.03); setTimeout(fn, 140);
+    }
     function graph() {
       if (actx) return;
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -984,18 +1002,21 @@
       // called inside the tap: start now, silent; `land` brings the sound in
       start(i, auto) {
         graph(); actx && actx.resume();
+        // a track already playing is faded down before the new one goes in
+        if (gain && !el.paused) { ramp(0, 0.03); }
         if (i !== k) { k = i; el.src = items[i].src; }
-        if (gain) { gain.gain.cancelScheduledValues(0); gain.gain.value = 0; } else el.muted = true;
+        if (gain) { const t = actx.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setTargetAtTime(0, t, 0.02); } else el.muted = true;
         const p = el.play(); if (p && p.catch) p.catch(() => {});
         if (auto) src.land();
       },
       land() {
         try { el.currentTime = 0; } catch (_) {}
-        if (gain) { const t = actx.currentTime; gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(1, t + 0.25); } else el.muted = false;
+        if (gain) { const t = actx.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(1, t + 0.25); } else el.muted = false;
         on.play(k);
       },
-      pause() { el.pause(); },
-      seek(f) { if (el.duration) el.currentTime = f * el.duration; },
+      pause() { fadeThen(() => el.pause()); },
+      seek(f) { if (el.duration) fadeThen(() => { el.currentTime = f * el.duration; ramp(1, 0.04); }); },
+      hush(out) { if (!el.paused) ramp(out ? 0 : 1, out ? 0.025 : 0.08); },
       // how loud the low end is right now, 0..1 (for the cover and the bee)
       level() { if (!an || el.paused) return 0; an.getByteFrequencyData(buf); let s = 0; for (let i = 1; i < 10; i++) s += buf[i]; return s / (9 * 255); }
     };
@@ -1041,8 +1062,12 @@
         clearTimeout(stuckT);
         stuckT = setTimeout(() => { if (!playing) { toast("Your phone blocked the player. Use the SoundCloud button below."); } }, 3500);
       },
-      pause() { widget && widget.pause(); },
+      pause() {
+        if (!widget) return;
+        let v = 100; const st = setInterval(() => { v -= 20; widget.setVolume(Math.max(0, v)); if (v <= 0) { clearInterval(st); widget.pause(); widget.setVolume(100); } }, 30);
+      },
       seek(f) { widget && widget.getDuration((d) => widget.seekTo(f * d)); },
+      hush(out) { widget && widget.setVolume(out ? 0 : 100); },
       level() { return 0; }
     };
     return src;
@@ -1084,6 +1109,30 @@
     const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { src.load(); near.disconnect(); } }, { rootMargin: "700px 0px" });
     near.observe(deck);
   }
+  // Leaving: a hard cut at the page edge is a click. Fade everything out first.
+  const sounding = () => Audio.on || playing;
+  function hushAll(out) { Audio.hush(out); src.hush && src.hush(out); }
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("a[href]");
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (a.target === "_blank" || a.hasAttribute("download")) return;
+    const url = new URL(a.href, location.href);
+    if (url.origin === location.origin && url.pathname === location.pathname) return; // same page (#links)
+    if (!sounding() || url.protocol === "mailto:" || url.protocol === "tel:") return;
+    e.preventDefault();
+    hushAll(true);
+    setTimeout(() => { location.href = url.href; }, 160);
+  });
+  // switching tab or app, locking the phone: phones cut audio when the page goes to the background
+  // (on a computer your music keeps playing in the background; the site's own sounds fade)
+  document.addEventListener("visibilitychange", () => {
+    if (!sounding()) return;
+    Audio.hush(document.hidden);
+    if (!finePointer && src.hush) src.hush(document.hidden);
+  });
+  addEventListener("pagehide", () => hushAll(true));
+  addEventListener("pageshow", (e) => { if (e.persisted) hushAll(false); });
+
   function setPlaying(on) {
     deck.classList.toggle("is-playing", on);
     sleeve.classList.toggle("is-playing", on);
