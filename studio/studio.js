@@ -962,10 +962,12 @@
         playing = true; wantPlay = false; clearTimeout(stuckT);
         widget.getCurrentSoundIndex((k) => { cur = k; widget.getCurrentSound((s) => { if (s) { npTitle.textContent = s.title; durMs = s.duration || 0; if (sounds[k]) sounds[k] = s; } drawTracks(); }); });
         setPlaying(true);
+        if (!B.needle) beeGo("needle"); // started some other way (next track after the last one ended): the bee follows
       });
-      widget.bind(E.PAUSE, () => { playing = false; setPlaying(false); drawTracks(); });
+      widget.bind(E.PAUSE, () => { playing = false; drawTracks(); if (!switching) { setPlaying(false); beeGo("wander"); } });
       widget.bind(E.FINISH, () => { playing = false; });
       widget.bind(E.PLAY_PROGRESS, (p) => {
+        B.prog = p.relativePosition || 0;
         npFill.style.width = `${(p.relativePosition * 100).toFixed(2)}%`;
         npBar.setAttribute("aria-valuenow", String(Math.round(p.relativePosition * 100)));
         npTime.textContent = fmtMs(p.currentPosition);
@@ -974,30 +976,37 @@
     document.head.appendChild(api);
     setTimeout(scFail, 9000);
   }
-  let stuckT;
-  function request(fn) {
+  let stuckT, switching = false;
+  // Every start goes through the bee: it flies to the record, lowers the stylus,
+  // and only then does the music start. Changing track: the needle lifts, hops
+  // back to the outer groove, drops, and the next track starts.
+  function cue(prep) {
     if (!widget || !scReady) { wantPlay = true; loadSC(); return; }
-    fn();
-    // Some phones refuse to start audio inside the hidden player: offer the track on SoundCloud instead.
-    clearTimeout(stuckT);
-    stuckT = setTimeout(() => { if (!playing) toast("Tap play again, or open it on SoundCloud"); }, 3500);
+    const wasPlaying = playing;
+    switching = true;
+    if (wasPlaying) widget.pause();
+    B.prog = 0;
+    setPlaying(true);
+    beeGo("needle", () => {
+      switching = false;
+      prep(); widget.play();
+      clearTimeout(stuckT);
+      // Some phones refuse to start audio inside the hidden player: say so.
+      stuckT = setTimeout(() => { if (!playing) toast("Tap play again, or open it on SoundCloud"); }, 3500);
+    }, wasPlaying);
   }
-  function playIndex(k) {
-    Audio.tick(5, 0.4);
-    request(() => { widget.skip(k); widget.play(); });
-  }
+  function playIndex(k) { Audio.tick(5, 0.4); cue(() => widget.skip(k)); }
   $("#np-play").addEventListener("click", () => {
     if (playing) { widget.pause(); return; }
-    request(() => (cur < 0 ? (widget.skip(0), widget.play()) : widget.play()));
+    if (cur < 0) cue(() => widget.skip(0)); else cue(() => {});
   });
-  $("#np-next").addEventListener("click", () => request(() => widget.next()));
-  $("#np-prev").addEventListener("click", () => request(() => widget.prev()));
+  $("#np-next").addEventListener("click", () => cue(() => widget.next()));
+  $("#np-prev").addEventListener("click", () => cue(() => widget.prev()));
   npBar.addEventListener("click", (e) => {
     if (!widget || cur < 0) return;
     const r = npBar.getBoundingClientRect();
     widget.getDuration((d) => widget.seekTo(((e.clientX - r.left) / r.width) * d));
   });
-  sleeve.addEventListener("click", () => $("#np-play").click());
   if (deck) {
     const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { loadSC(); near.disconnect(); } }, { rootMargin: "700px 0px" });
     near.observe(deck);
@@ -1007,18 +1016,20 @@
     sleeve.classList.toggle("is-playing", on);
     $("#np-play").setAttribute("aria-label", on ? "Pause" : "Play");
     if (on) Audio.drone(0);
-    beeGo(on ? "needle" : "wander");
   }
 
   // The bee: a small flight model. It always flies towards a target. While the
-  // record waits the target drifts round the sleeve, so the bee never sits still;
-  // on play the target becomes a groove on the record and it lands there.
-  const B = { x: 40, y: 40, vx: 0, vy: 0, mode: "wander", t0: 0, raf: 0, face: 1, landed: false, seed: Math.random() * 100 };
+  // record waits the target drifts round the sleeve, so it never sits still. On
+  // play the target is the groove under the stylus: outer edge at the start of a
+  // song, moving inwards as it plays, like a real tonearm.
+  const groove = $("#groove");
+  const B = { x: 40, y: 40, vx: 0, vy: 0, mode: "wander", t0: 0, raf: 0, face: 1, landed: false, needle: false, prog: 0, onLand: null, hop: false, seed: Math.random() * 100 };
+  const grooveR = () => 0.93 - 0.42 * Math.min(1, B.prog); // fraction of the record's radius
   function needlePoint() {
     const a = artist.getBoundingClientRect(), d = $(".disc", sleeve).getBoundingClientRect();
-    const r = d.width / 2, cx = d.left + r, cy = d.top + r, w = bee.offsetWidth;
-    // the outer grooves, on the side of the record that sticks out; the sting touches the groove
-    return { x: cx + r * 0.7 - a.left - w * 0.06, y: cy - r * 0.38 - a.top - w * 0.62 };
+    const r = d.width / 2, cx = d.left + r, cy = d.top + r, w = bee.offsetWidth, f = grooveR(), ang = -0.42;
+    // the stylus tip sits at (24, 53) of the 56-unit drawing
+    return { x: cx + Math.cos(ang) * r * f - a.left - w * 24 / 56, y: cy + Math.sin(ang) * r * f - a.top - w * 53 / 56 };
   }
   function wanderPoint(t) {
     const a = artist.getBoundingClientRect(), s = sleeve.getBoundingClientRect(), k = t / 1000 + B.seed;
@@ -1033,24 +1044,36 @@
     bee.style.transform = `translate3d(${B.x.toFixed(1)}px, ${B.y.toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg)`;
     bee.style.setProperty("--face", B.face);
   }
+  function setGroove() { if (groove) groove.setAttribute("r", (99 * grooveR()).toFixed(1)); }
+  function land() {
+    B.landed = true; B.needle = true; B.face = 1; B.vx = B.vy = 0;
+    bee.classList.add("is-needle"); sleeve.classList.add("is-tracking"); setGroove();
+    if (Audio.on) Audio.tick(1, 0.35);
+    const f = B.onLand; B.onLand = null;
+    setTimeout(() => f && f(), 260); // the stylus lowers, then the sound
+  }
   let beeSeen = true;
   function tick(now) {
     B.raf = 0;
-    if (!beeSeen) return;
+    if (!beeSeen && !B.onLand) return;
     const t = now - B.t0;
-    if (B.mode === "needle" && t > 700) {
+    if (B.mode === "needle") {
       const tg = needlePoint();
-      if (B.landed) { B.x = tg.x; B.y = tg.y; placeBee(0); B.raf = requestAnimationFrame(tick); return; }
-      B.vx = (B.vx + (tg.x - B.x) * 0.03) * 0.8; B.vy = (B.vy + (tg.y - B.y) * 0.03) * 0.8;
-      B.x += B.vx; B.y += B.vy;
-      if (Math.abs(B.vx) > 0.5) B.face = B.vx > 0 ? 1 : -1;
-      if (Math.hypot(tg.x - B.x, tg.y - B.y) < 1 && Math.hypot(B.vx, B.vy) < 0.3) {
-        B.landed = true; B.face = 1; bee.classList.add("is-needle");
+      if (B.landed) { B.x = tg.x; B.y = tg.y; setGroove(); placeBee(0); }
+      else {
+        const lift = t < (B.hop ? 260 : 650);
+        // first a buzz (or, changing track, a little hop up off the record), then the approach
+        const aim = lift ? { x: B.hop ? tg.x + 6 : B.x + Math.cos(t / 90) * 26, y: B.hop ? tg.y - 34 : B.y - 10 } : tg;
+        const k = lift ? 0.02 : 0.035, d = lift ? 0.88 : 0.8;
+        B.vx = (B.vx + (aim.x - B.x) * k) * d; B.vy = (B.vy + (aim.y - B.y) * k) * d;
+        B.x += B.vx; B.y += B.vy;
+        if (Math.abs(B.vx) > 0.5) B.face = B.vx > 0 ? 1 : -1;
+        placeBee(Math.max(-20, Math.min(20, B.vx * 3)));
+        if (!lift && Math.hypot(tg.x - B.x, tg.y - B.y) < 1.2 && Math.hypot(B.vx, B.vy) < 0.35) { B.x = tg.x; B.y = tg.y; placeBee(0); land(); }
+        else if (t > 3500) { B.x = tg.x; B.y = tg.y; placeBee(0); land(); } // never keep the music waiting
       }
-      placeBee(Math.max(-20, Math.min(20, B.vx * 3)));
     } else {
-      // buzz: springy pull towards a drifting point, plus a little random jitter
-      const tg = B.mode === "needle" ? { x: B.x + Math.cos(t / 90) * 30, y: B.y - 12 } : wanderPoint(now);
+      const tg = wanderPoint(now);
       B.vx = (B.vx + (tg.x - B.x) * 0.012) * 0.92 + (Math.random() - 0.5) * 0.9;
       B.vy = (B.vy + (tg.y - B.y) * 0.012) * 0.92 + (Math.random() - 0.5) * 0.9;
       B.x += B.vx; B.y += B.vy;
@@ -1059,19 +1082,19 @@
     }
     B.raf = requestAnimationFrame(tick);
   }
-  function beeGo(mode) {
-    if (!bee) return;
-    B.mode = mode === "needle" ? "needle" : "wander"; B.t0 = performance.now(); B.landed = false;
+  function beeGo(mode, onLand = null, hop = false) {
+    if (!bee) { onLand && onLand(); return; }
+    B.mode = mode; B.t0 = performance.now(); B.landed = false; B.needle = mode === "needle"; B.onLand = onLand; B.hop = hop;
     bee.classList.remove("is-needle");
+    if (mode !== "needle") sleeve.classList.remove("is-tracking");
     if (reduceMotion) {
-      if (B.mode === "needle") { Object.assign(B, needlePoint()); bee.classList.add("is-needle"); } else Object.assign(B, wanderPoint(0));
-      placeBee(0); return;
+      if (mode === "needle") { Object.assign(B, needlePoint()); placeBee(0); land(); } else { Object.assign(B, wanderPoint(0)); placeBee(0); }
+      return;
     }
-    if (Audio.on) Audio.buzz?.(B.mode === "needle" ? 1.2 : 0.7);
+    if (Audio.on) Audio.buzz?.(mode === "needle" ? 1 : 0.6);
     if (!B.raf) B.raf = requestAnimationFrame(tick);
   }
   if (bee) {
-    // only fly while the section is on screen
     new IntersectionObserver((es) => {
       beeSeen = es.some((e) => e.isIntersecting);
       if (beeSeen && !B.raf && !reduceMotion) B.raf = requestAnimationFrame(tick);
@@ -1080,13 +1103,11 @@
     beeGo("wander");
   }
 
-
   /* ------------------------------------------------------------------------
-     DRIS COVER SHADERS, from VNGRD//'s VJ deck. One per edition:
-       day   INK           colour poured into water; your pointer pours it
-       night LIQUID CHROME molten metal with a thin-film sheen; your pointer pushes it
-       loud  PLASMA        the loud classic; your pointer bends it
-     The music (when playing) swells them. Paused when off screen; skipped
+     DRIS COVER SHADER, from VNGRD//'s VJ deck:
+       INK: colour poured into water; your pointer (or finger) pours it, no
+       clicking. Each edition has its own inks. It flows faster while the
+       record plays. Paused when off screen; skipped
      without WebGL2 or with reduced motion.
      ------------------------------------------------------------------------ */
   (function coverShader() {
@@ -1096,8 +1117,8 @@
     if (!gl) return;
     const PALS = {
       day: "vec3 pal(float t){float s=.5+.5*sin(6.2831*t);return mix(vec3(.10,.14,1.),mix(vec3(.55,.18,1.),vec3(.15,.75,1.),s),.45+.3*s)*.32;}",
-      night: "vec3 pal(float t){return .5+.5*cos(6.2831*(t+vec3(0.,.33,.67)));}",
-      loud: "vec3 pal(float t){return .5+.5*cos(6.2831*(t*.8+vec3(.15,.55,.85)));}"
+      night: "vec3 pal(float t){float s=.5+.5*sin(6.2831*t);return mix(vec3(1.,.28,.08),mix(vec3(1.,.62,.18),vec3(.95,.18,.42),s),.45+.3*s)*.3;}",
+      loud: "vec3 pal(float t){float s=.5+.5*sin(6.2831*t);return mix(vec3(.7,1.,.05),mix(vec3(1.,.15,.65),vec3(.1,.85,1.),s),.4+.4*s)*.34;}"
     };
     const head = (ed) => "#version 300 es\nprecision highp float;\nuniform vec2 R;uniform float T,B,M,K;uniform vec4 HAND;uniform sampler2D PREV;out vec4 o;\n" +
       "float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}\n" +
@@ -1106,27 +1127,15 @@
       PALS[ed] + "\nmat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}\n" +
       "vec3 prev(vec2 uv){return texture(PREV,uv).rgb;}\n" +
       "vec2 hand1(){return HAND.x>=0.?(vec2(1.-HAND.x,1.-HAND.y)-.5)*vec2(R.x/R.y,1.):vec2(sin(T*.37)*.5,cos(T*.29)*.3);}\n";
-    const LOOKS = {
-      day: // INK
+    // INK in every edition, each in its own colours: hover to pour, nothing to click
+    const INK =
         "void main(){vec2 uv=gl_FragCoord.xy/R;vec2 p=(gl_FragCoord.xy-.5*R)/R.y;" +
         "float a1=fbm(p*1.8+T*.07),a2=fbm(p*1.8+vec2(4.1,7.3)-T*.06);vec2 curl=vec2(a2-.5,.5-a1)*(.004+B*.006);" +
         "vec3 c=prev(uv-curl-(uv-.5)*.0012)*.987;vec2 h=hand1();" +
         "c+=pal(T*.04+fbm(p*3.)*.6)*smoothstep(.1+K*.18,0.,length(p-h))*(.25+K*.9);" +
         "vec2 h2=vec2(cos(T*.23)*.62,sin(T*.31)*.34);c+=pal(T*.04+.5)*smoothstep(.07+M*.12,0.,length(p-h2))*.18;" +
-        "o=vec4(min(c,vec3(1.3)),1.);}",
-      night: // LIQUID CHROME
-        "void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec2 p=uv*1.5+hand1()*.25;float t=T*.11;" +
-        "vec2 q=vec2(fbm(p+t),fbm(p+vec2(5.2,1.3)-t));vec2 r=vec2(fbm(p+3.*q+vec2(1.7,9.2)+t*1.3+B*.5),fbm(p+3.*q+vec2(8.3,2.8)-t));" +
-        "float f=fbm(p+3.*r);float e=.01;float fx=fbm(p+3.*r+vec2(e,0.))-f,fy=fbm(p+3.*r+vec2(0.,e))-f;" +
-        "vec3 n=normalize(vec3(-fx/e*.25,-fy/e*.25,1.));vec3 l=normalize(vec3(.5,.7,.6));" +
-        "float spec=pow(max(dot(reflect(-l,n),vec3(0,0,1)),0.),28.);float fres=pow(1.-n.z,2.);" +
-        "vec3 film=.5+.5*cos(6.2831*(f*1.8+fres*1.5+vec3(0.,.33,.67)+T*.02));" +
-        "vec3 neon=.5+.5*cos(6.2831*(f*2.6+vec3(.55,.75,.95)+T*.03));vec3 col=mix(vec3(.01,.01,.03),mix(film,neon,.5)*1.35,smoothstep(.15,.85,f))+spec*(1.6+K*2.5)+fres*film*.9;" +
-        "col*=.85+B*.8;o=vec4(col,1.);}",
-      loud: // PLASMA
-        "void main(){vec2 p=(gl_FragCoord.xy-.5*R)/R.y*3.+hand1()*.5;float t=T*.4;float v=sin(p.x+t)+sin((p.y+t)*.8)+sin((p.x+p.y+t)*.6)+sin(length(p+vec2(sin(t*.7),cos(t*.5))*2.)*1.5);" +
-        "vec3 c=pal(v*.18+T*.03+B*.1);c=pow(c,vec3(.8))*(.9+K*.3);o=vec4(c,1.);}"
-    };
+        "o=vec4(min(c,vec3(1.3)),1.);}";
+    const LOOKS = { day: INK, night: INK, loud: INK };
     // the finish: ACES tone, a vignette, a little grain (as on the VJ deck)
     const FIN = "#version 300 es\nprecision highp float;uniform sampler2D S;uniform vec2 RS;uniform float T;out vec4 o;\n" +
       "vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}\n" +
@@ -1171,7 +1180,7 @@
       fb = [target(), target()];
     }
     // pointer: drawing on the cover
-    const ptr = { x: -1, y: -1, on: 0, k: 0 };
+    const ptr = { x: -1, y: -1, on: 0 };
     coverEl.addEventListener("pointermove", (e) => {
       const r = coverEl.getBoundingClientRect();
       ptr.x = (e.clientX - r.left) / r.width; ptr.y = (e.clientY - r.top) / r.height; ptr.on = performance.now();
@@ -1180,7 +1189,6 @@
       const t = e.touches[0], r = coverEl.getBoundingClientRect();
       ptr.x = (t.clientX - r.left) / r.width; ptr.y = (t.clientY - r.top) / r.height; ptr.on = performance.now();
     }, { passive: true });
-    coverEl.addEventListener("pointerdown", () => { ptr.k = 1; });
     let seen = false, raf = 0, t0 = performance.now(), lvl = 0;
     function frame(now) {
       raf = 0;
@@ -1192,15 +1200,13 @@
       if (!P) { coverEl.classList.remove("has-gl"); return; }
       const T = (now - t0) / 1000, live = sleeve.classList.contains("is-playing");
       lvl += ((live ? 1 : 0.15) - lvl) * 0.03;
-      const beat = live ? Math.pow(Math.max(0, Math.sin(T * Math.PI * 2 * 2.03)), 16) : 0; // ~122 bpm pulse while the record plays
-      ptr.k *= 0.9;
       const active = now - ptr.on < 1800;
       // scene → fb[cur] (reads the previous frame)
       const a = fb[cur], b = fb[1 - cur];
       gl.bindFramebuffer(gl.FRAMEBUFFER, a.f); gl.viewport(0, 0, W, H);
       gl.useProgram(P.p);
       gl.uniform2f(P.u.R, W, H); gl.uniform1f(P.u.T, T);
-      gl.uniform1f(P.u.B, 0.12 + lvl * 0.35 + beat * 0.25); gl.uniform1f(P.u.M, 0.2 + lvl * 0.3); gl.uniform1f(P.u.K, Math.max(beat * 0.6, ptr.k));
+      gl.uniform1f(P.u.B, 0.12 + lvl * 0.35); gl.uniform1f(P.u.M, 0.2 + lvl * 0.3); gl.uniform1f(P.u.K, 0);
       gl.uniform4f(P.u.HAND, active ? 1 - ptr.x : -1, active ? ptr.y : -1, -1, -1);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, b.t); gl.uniform1i(P.u.PREV, 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
