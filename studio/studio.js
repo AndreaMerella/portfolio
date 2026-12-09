@@ -998,6 +998,24 @@
   });
 
   setEdition(edition(), { sound: false });
+  // AM. mark: colour, move and sound, per edition (like the previous site's logo).
+  const am = $(".brand .am");
+  if (am) {
+    const COLORS = { day: ["var(--accent)", "var(--accent-2)", ""], night: ["var(--accent)", "var(--accent-2)", ""], loud: ["var(--pink)", "var(--acid)", "var(--orange)", ""] };
+    let ci = 0;
+    am.addEventListener("click", (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const ed = root.dataset.edition;
+      const list = COLORS[ed] || COLORS.day;
+      am.style.color = list[ci++ % list.length];
+      am.classList.remove("is-hit-day", "is-hit-night", "is-hit-loud");
+      void am.offsetWidth;
+      am.classList.add(`is-hit-${ed}`);
+      if (!Audio.on) setSound(true); else Audio.word(ci % 2 ? "sound" : "systems");
+    });
+    am.addEventListener("animationend", () => am.classList.remove("is-hit-day", "is-hit-night", "is-hit-loud"));
+  }
+
   // Intro gate: click the AM. mark, fall into the dot, land on the page.
   const gate = $("#gate");
   const ready = () => requestAnimationFrame(() => root.classList.add("is-ready"));

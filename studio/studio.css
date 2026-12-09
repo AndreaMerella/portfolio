@@ -456,11 +456,16 @@ em { font-style: normal; color: var(--accent); }
   .nav-links { gap: 18px; }
 }
 @media (max-width: 960px) {
-  .nav { grid-template-columns: 1fr auto; }
-  .nav-links { display: none; }
+  :root { --nav-h: 96px; }
+  .nav { grid-template-columns: 1fr auto; grid-template-rows: 56px 36px; row-gap: 0; align-items: center; }
+  .nav-right { grid-column: 2; grid-row: 1; }
+  .nav-links { grid-column: 1 / -1; grid-row: 2; display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; font-size: 11px; height: 36px; align-items: center; }
+  .nav-links::-webkit-scrollbar { display: none; }
+  .nav-links a::after { bottom: -4px; }
+  .cs-bar { height: 58px; }
 }
 @media (max-width: 820px) {
-  :root { --nav-h: 58px; }
+  :root { --nav-h: 94px; }
   .brand .name { display: none; }
   .editions button { padding: 0 9px; }
   .sound-toggle .lbl { display: none; }
@@ -621,3 +626,13 @@ em { font-style: normal; color: var(--accent); }
   .brief > .brief-q:nth-child(n), .brief-go { grid-column: 1 / -1; grid-row: auto; justify-self: start; }
   .socials { grid-column: 1 / -1; }
 }
+
+/* AM. mark: click it like on the previous site */
+.brand .am { cursor: pointer; transition: color 0.3s; }
+.am.is-hit-day { animation: am-bounce 0.6s cubic-bezier(0.19, 1, 0.22, 1); }
+.am.is-hit-night { animation: am-shake 0.32s linear; }
+.am.is-hit-loud { animation: am-smash 0.5s ease-in-out; }
+@keyframes am-bounce { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-9px) scale(1.06); } }
+@keyframes am-shake { 0%, 100% { transform: translate(0, 0) skewX(0); } 20%, 60% { transform: translate(-3px, 2px) skewX(8deg); } 40%, 80% { transform: translate(3px, -2px) skewX(-8deg); } }
+@keyframes am-smash { 0% { transform: scale(1) rotate(0); } 20% { transform: scale(1.4) rotate(-15deg); } 40% { transform: scale(0.8) rotate(20deg); } 60% { transform: scale(1.2) rotate(-5deg); } 100% { transform: scale(1) rotate(0); } }
+.nw { white-space: nowrap; }
