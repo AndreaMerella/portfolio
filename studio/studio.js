@@ -871,187 +871,95 @@
   let toastT;
   function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("is-on"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("is-on"), 1800); }
 
-  // Spotify player: loads only when asked for, under the sleeve.
-  const listenBtn = $("#listen-btn"), embed = $("#embed"), sleeve = $("#sleeve");
-  listenBtn.addEventListener("click", () => {
-    if (!embed.firstChild) {
-      const f = document.createElement("iframe");
-      f.src = listenBtn.dataset.src; f.title = "Andrea Merella on Spotify";
+  // Music player: Spotify / SoundCloud inside the page, loaded when the section gets near.
+  const PLAYERS = {
+    spotify: { title: "Andrea Merella on Spotify", h: 352,
+      src: "https://open.spotify.com/embed/artist/0XPPJdH7cRPxVBSjXfi9iE?utm_source=generator&theme=0" },
+    soundcloud: { title: "Andrea Merella on SoundCloud", h: 352,
+      src: "https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/andrea_merella&color=%23ff4a1c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=true" }
+  };
+  const embed = $("#embed"), sleeve = $("#sleeve"), tabs = $$("[data-player]");
+  const frames = {};
+  function showPlayer(name, { sound = true } = {}) {
+    tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.player === name)));
+    if (!frames[name]) {
+      const c = PLAYERS[name], f = document.createElement("iframe");
+      f.src = c.src; f.title = c.title; f.height = c.h; f.loading = "lazy";
       f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-      embed.appendChild(f);
+      f.addEventListener("load", () => embed.classList.add("is-loaded"), { once: true });
+      frames[name] = f; embed.appendChild(f);
     }
-    const open = embed.hidden;
-    embed.hidden = !open;
-    sleeve.classList.toggle("is-playing", open);
-    listenBtn.textContent = open ? "■ Hide player" : "▶ Play on Spotify";
-    Audio.pluck(open ? 7 : 3, 0.6);
-  });
+    Object.entries(frames).forEach(([k, f]) => { f.hidden = k !== name; });
+    embed.dataset.player = name;
+    if (sound) Audio.pluck(name === "spotify" ? 5 : 7, 0.6);
+  }
+  tabs.forEach((t) => t.addEventListener("click", () => showPlayer(t.dataset.player)));
+  if (embed) {
+    const near = new IntersectionObserver((es) => {
+      if (es.some((e) => e.isIntersecting)) { showPlayer("spotify", { sound: false }); near.disconnect(); }
+    }, { rootMargin: "600px 0px" });
+    near.observe(embed);
+  }
+  sleeve?.addEventListener("click", () => { sleeve.classList.toggle("is-playing"); Audio.word("sound"); });
 
   /* ------------------------------------------------------------------------
-     CHAT — a short conversation that ends in an email to Andrea.
-     If FORM_ENDPOINT is set (e.g. a Formspree URL) the message is posted
-     there; otherwise the visitor's mail app opens with everything filled in.
+     CONTACT BOX. If FORM_ENDPOINT is set (e.g. a Formspree URL) the message
+     is posted there; otherwise the visitor's mail app opens, filled in.
      ------------------------------------------------------------------------ */
+  if (window.SITE && window.SITE.classic === false) $("#classic-link")?.remove();
   const FORM_ENDPOINT = "";
-  const talk = $("#talk"), chat = $("#chat"), log = $("#chat-log"), choicesEl = $("#chat-choices");
-  const form = $("#chat-form"), input = $("#chat-in"), sendBtn = $("#chat-send");
-  const TOPICS = {
-    "A project": "Tell me about it: what you’re making, roughly when, and any links.",
-    "Hiring": "What’s the role, and where’s the team?",
-    "Sound or voice work": "What do you need? Sound design, music, voiceover…",
-    "Just saying hi": "Go ahead, I’m listening."
-  };
-  const state = { step: "topic", topic: "", name: "", email: "", message: "", started: false, busy: false };
-  const esc = (t) => t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const wait = (ms) => new Promise((r) => setTimeout(r, reduceMotion ? 0 : ms));
-
-  function bubble(cls, html) {
-    const el = document.createElement("div");
-    el.className = `msg ${cls}`;
-    el.innerHTML = html;
-    log.appendChild(el);
-    log.scrollTop = log.scrollHeight;
-    return el;
+  const cbox = $("#cbox"), cform = $("#cbox-form"), cstatus = $("#cbox-status");
+  let cLast = null;
+  function openContact(prefill = "") {
+    cLast = document.activeElement;
+    cbox.hidden = false;
+    requestAnimationFrame(() => cbox.classList.add("is-open"));
+    document.documentElement.classList.add("cbox-lock");
+    if (prefill && !cform.message.value) cform.message.value = prefill;
+    cstatus.textContent = "";
+    Audio.word("sound");
+    setTimeout(() => cform.name.focus({ preventScroll: true }), reduceMotion ? 0 : 120);
   }
-  async function say(text, { html = false } = {}) {
-    state.busy = true;
-    const t = bubble("a typing", "<i></i><i></i><i></i><i></i><i></i>");
-    t.setAttribute("aria-label", "Andrea is typing");
-    await wait(450 + Math.min(900, text.length * 12));
-    t.remove();
-    bubble("a", html ? text : esc(text));
-    Audio.tick(9, 0.5);
-    state.busy = false;
+  function closeContact() {
+    cbox.classList.remove("is-open");
+    document.documentElement.classList.remove("cbox-lock");
+    setTimeout(() => { cbox.hidden = true; }, reduceMotion ? 0 : 260);
+    cLast?.focus?.({ preventScroll: true });
   }
-  function ask({ choices = null, placeholder = "Type your reply…", type = "text" } = {}) {
-    choicesEl.innerHTML = "";
-    if (choices) {
-      choices.forEach((c) => {
-        const b = document.createElement("button");
-        b.type = "button"; b.textContent = c;
-        b.addEventListener("click", () => answer(c));
-        choicesEl.appendChild(b);
-      });
+  $$("[data-contact]").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); openContact(b.dataset.contact || ""); }));
+  $$("[data-cbox-close]").forEach((b) => b.addEventListener("click", closeContact));
+  cbox.addEventListener("keydown", (e) => {
+    e.stopPropagation(); // typing must not play the A–K note keys
+    if (e.key === "Escape") closeContact();
+    if (e.key === "Tab") { // keep focus inside the box
+      const f = $$("button, input, textarea, a[href]", cbox).filter((x) => x.offsetParent);
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
-    input.placeholder = placeholder || "";
-    input.dataset.type = type;
-    input.disabled = false;
-    sendBtn.disabled = false;
-    if (finePointer) input.focus({ preventScroll: true });
-  }
-  function lock() { input.disabled = true; sendBtn.disabled = true; choicesEl.innerHTML = ""; }
-
-  async function start(topic = "") {
-    if (state.started) { if (topic && state.step === "topic") answer(topic); return; }
-    state.started = true;
-    lock();
-    await say("Hi, Andrea here.");
-    await say("What brings you here?");
-    ask({ choices: Object.keys(TOPICS), placeholder: "Or type your own…" });
-    if (topic) answer(topic);
-  }
-  async function answer(raw) {
-    const text = raw.trim();
-    if (!text || state.busy) return;
-    lock();
-    input.value = ""; fit();
-    bubble("u", esc(text));
-    Audio.tick(4, 0.5);
-    switch (state.step) {
-      case "topic":
-        state.topic = text;
-        state.step = "name";
-        await say(TOPICS[text] ? "Nice. First, what’s your name?" : "Got it. What’s your name?");
-        ask({ placeholder: "Your name" });
-        break;
-      case "name":
-        state.name = text.slice(0, 80);
-        state.step = "email";
-        await say(`Good to meet you, ${state.name.split(" ")[0]}. What’s the best email to reach you?`);
-        ask({ placeholder: "you@example.com", type: "email" });
-        break;
-      case "email":
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(text)) {
-          await say("That email doesn’t look quite right. Try again?");
-          ask({ placeholder: "you@example.com", type: "email" });
-          break;
-        }
-        state.email = text;
-        state.step = "message";
-        await say(TOPICS[state.topic] || "Tell me a bit more.");
-        ask({ placeholder: "Your message" });
-        break;
-      case "message":
-        state.message = text.slice(0, 4000);
-        state.step = "confirm";
-        await say("Here’s what I’ll get:");
-        bubble("a summary", `<b>From</b>${esc(state.name)} · ${esc(state.email)}<b>About</b>${esc(state.topic)}<b>Message</b>${esc(state.message)}`);
-        ask({ choices: ["Send it", "Start over"], placeholder: "" });
-        input.disabled = true;
-        break;
-      case "confirm":
-        if (/^start over/i.test(text)) {
-          Object.assign(state, { step: "topic", topic: "", name: "", email: "", message: "" });
-          await say("No problem. What brings you here?");
-          ask({ choices: Object.keys(TOPICS), placeholder: "Or type your own…" });
-          break;
-        }
-        state.step = "done";
-        await send();
-        break;
-      default:
-        await say(`I’ve got your message. You can also write to ${CONTACT_EMAIL} any time.`);
-    }
-  }
-  async function send() {
-    const subject = `${state.topic} · ${state.name}`;
-    const body = `${state.message}\n\n${state.name}\n${state.email}`;
+  });
+  cform.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = cform.name.value.trim(), email = cform.email.value.trim(), message = cform.message.value.trim();
+    const bad = !name ? cform.name : !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) ? cform.email : !message ? cform.message : null;
+    if (bad) { cstatus.textContent = bad === cform.email ? "That email doesn’t look right." : "Please fill in every field."; bad.focus(); Audio.tick(1, 0.5); return; }
+    const subject = `Hello from ${name}`;
+    const body = `${message}\n\n${name}\n${email}`;
     if (FORM_ENDPOINT) {
+      cstatus.textContent = "Sending…";
       try {
         const r = await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ name: state.name, email: state.email, topic: state.topic, message: state.message, _subject: subject }) });
+          body: JSON.stringify({ name, email, message, _subject: subject }) });
         if (!r.ok) throw new Error(r.status);
-        Audio.word("systems");
-        await say(`Sent. I’ll reply to ${state.email} soon. Thanks, ${state.name.split(" ")[0]}!`);
+        cstatus.textContent = `Sent. I’ll reply to ${email} soon.`;
+        cform.reset(); Audio.word("systems");
         return;
-      } catch (_) { /* fall through to email */ }
+      } catch (_) { /* fall back to email */ }
     }
     location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    cstatus.textContent = `Your email app should open with this filled in. If not, write to ${CONTACT_EMAIL}.`;
     Audio.word("systems");
-    await say("Your email app should open with everything filled in. Just press send there.");
-    await say(`If nothing opened, you can copy the message below and send it to ${CONTACT_EMAIL}.`);
-    choicesEl.innerHTML = "";
-    const c = document.createElement("button");
-    c.type = "button"; c.textContent = "Copy message";
-    c.addEventListener("click", () => {
-      navigator.clipboard?.writeText(`To: ${CONTACT_EMAIL}\nSubject: ${subject}\n\n${body}`).then(() => toast("Message copied"), () => toast(`Write to ${CONTACT_EMAIL}`));
-    });
-    choicesEl.appendChild(c);
-  }
-
-  function fit() { input.style.height = "auto"; input.style.height = `${Math.min(140, input.scrollHeight)}px`; }
-  input.addEventListener("input", fit);
-  input.addEventListener("keydown", (e) => {
-    e.stopPropagation(); // typing must not trigger the A–K note keys
-    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); answer(input.value); }
   });
-  form.addEventListener("submit", (e) => { e.preventDefault(); answer(input.value); });
-
-  function openChat(topic = "") {
-    chat.hidden = false;
-    talk.setAttribute("aria-expanded", "true");
-    Audio.word("sound");
-    start(topic);
-  }
-  function closeChat() {
-    chat.hidden = true;
-    talk.setAttribute("aria-expanded", "false");
-    talk.focus({ preventScroll: true });
-  }
-  talk.addEventListener("click", () => openChat());
-  $("#chat-x").addEventListener("click", closeChat);
-  addEventListener("keydown", (e) => { if (e.key === "Escape" && !chat.hidden && !cs.classList.contains("is-open")) closeChat(); });
-  $$("[data-chat]").forEach((b) => b.addEventListener("click", () => openChat(b.dataset.chat)));
 
   // Pause off-screen featured videos.
   const vio = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }));

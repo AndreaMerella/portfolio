@@ -73,6 +73,7 @@
         <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span class="lbl">Sound off</span>
       </button>
+      <button class="talk-nav mono" data-contact aria-haspopup="dialog"><span>Let’s talk</span></button>
     </div>
   </header>
 
@@ -228,38 +229,34 @@
               </svg>
             </div>
             <div class="cover">
-              <span class="mono">Andrea Merella</span>
-              <div class="dris">DRIS</div>
+              <div class="cover-top mono"><span>Andrea Merella</span><span>Music · Voice</span></div>
               <svg class="cover-wave" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q 25 4 50 30 T 100 30 T 150 30 T 200 30 T 250 30 T 300 30 T 350 30 T 400 30" /></svg>
-              <span class="mono">Records · Edits · Voice</span>
+              <div class="dris">DRIS</div>
             </div>
           </div>
-          <button class="btn solid mono listen-btn" id="listen-btn" data-src="https://open.spotify.com/embed/artist/0XPPJdH7cRPxVBSjXfi9iE?utm_source=generator&amp;theme=0">▶ Play on Spotify</button>
-          <div class="embed" id="embed" hidden></div>
         </div>
 
-        <div class="music reveal">
-          <div class="mrow">
-            <span class="mono faint">Records</span>
-            <h3>Releases &amp; edits</h3>
-            <p>Music, edits and sound design released under my own name.</p>
-            <div class="mlinks mono">
-              <a href="https://open.spotify.com/artist/0XPPJdH7cRPxVBSjXfi9iE" target="_blank" rel="noopener">Spotify ↗</a>
-              <a href="https://soundcloud.com/andrea_merella" target="_blank" rel="noopener">SoundCloud ↗</a>
-              <a href="https://andreamerella.bandcamp.com/" target="_blank" rel="noopener">Bandcamp ↗</a>
+        <div class="player reveal">
+          <div class="tabs mono" role="tablist" aria-label="Music player">
+            <button role="tab" aria-selected="true" data-player="spotify">Spotify</button>
+            <button role="tab" aria-selected="false" data-player="soundcloud">SoundCloud</button>
+            <a href="https://andreamerella.bandcamp.com/" target="_blank" rel="noopener">Bandcamp ↗</a>
+          </div>
+          <div class="embed" id="embed" role="tabpanel"><span class="ph mono">Loading player…</span></div>
+
+          <div class="mrows">
+            <div class="mrow">
+              <span class="mono faint">Voice</span>
+              <h3>Voiceover &amp; acting</h3>
+              <p>Narration, characters and voiceover.</p>
+              <div class="mlinks mono"><button data-contact="Voice work: ">Ask about voice work →</button></div>
             </div>
-          </div>
-          <div class="mrow">
-            <span class="mono faint">Voice</span>
-            <h3>Voiceover &amp; acting</h3>
-            <p>Narration, characters and voiceover.</p>
-            <div class="mlinks mono"><button data-chat="Sound or voice work">Ask about voice work →</button></div>
-          </div>
-          <div class="mrow">
-            <span class="mono faint">Video</span>
-            <h3>Sessions &amp; visuals</h3>
-            <p>Audiovisual experiments and live material.</p>
-            <div class="mlinks mono"><a href="https://www.youtube.com/@andreadris" target="_blank" rel="noopener">YouTube ↗</a></div>
+            <div class="mrow">
+              <span class="mono faint">Video</span>
+              <h3>Sessions &amp; visuals</h3>
+              <p>Audiovisual experiments and live material.</p>
+              <div class="mlinks mono"><a href="https://www.youtube.com/@andreadris" target="_blank" rel="noopener">YouTube ↗</a></div>
+            </div>
           </div>
         </div>
       </div>
@@ -276,19 +273,22 @@
           <span id="mail-addr">hello@andreamerella.com</span>
           <span class="copy mono">Copy ⧉</span>
         </a>
-        <button class="chat-cta mono reveal" data-chat="">Or start a chat →</button>
+        <button class="chat-cta mono reveal" data-contact>Write a message →</button>
         <div class="socials mono reveal">
           <a href="https://www.instagram.com/andrea_dris/" target="_blank" rel="noopener">Instagram</a>
           <a href="https://x.com/andrea_dris" target="_blank" rel="noopener">X</a>
-          <a href="https://github.com/AndreaMerella" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.youtube.com/@andreadris" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://github.com/AndreaMerella" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://open.spotify.com/artist/0XPPJdH7cRPxVBSjXfi9iE" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://soundcloud.com/andrea_merella" target="_blank" rel="noopener">SoundCloud</a>
+          <a href="https://andreamerella.bandcamp.com/" target="_blank" rel="noopener">Bandcamp</a>
         </div>
       </div>
 
       <footer class="footer mono">
         <span>© 2026 Andrea Merella</span>
         <span>Sound · Interactive · Product</span>
-        <span><a href="classic/">Previous portfolio ↗</a></span>
+        <span><a href="classic/" id="classic-link" title="The previous, more playful portfolio">Playground ↗</a></span>
       </footer>
     </section>
   </main>
@@ -297,25 +297,31 @@
   <div class="preview" id="preview" aria-hidden="true"></div>
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-  <!-- ============ CHAT ============ -->
-  <button class="talk mono" id="talk" aria-controls="chat" aria-expanded="false"><span class="dot"></span> Let’s talk</button>
-  <section class="chat" id="chat" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
-    <header class="chat-head">
-      <span class="chat-avatar" aria-hidden="true">AM</span>
-      <div>
-        <b id="chat-title">Andrea Merella</b>
-        <span class="mono mute">Amsterdam · replies by email</span>
+  <!-- ============ CONTACT BOX ============ -->
+  <div class="cbox" id="cbox" role="dialog" aria-modal="true" aria-labelledby="cbox-title" hidden>
+    <div class="cbox-scrim" data-cbox-close></div>
+    <div class="cbox-panel">
+      <button class="cbox-x" data-cbox-close aria-label="Close">✕</button>
+      <span class="mono mute">Contact</span>
+      <h2 id="cbox-title">Let’s build <em>together</em>.</h2>
+      <p class="cbox-lede">Got a project in mind or just want to connect? Let’s have a chat!</p>
+      <form id="cbox-form" novalidate>
+        <label><span class="mono">Name / Company</span><input name="name" autocomplete="name" required></label>
+        <label><span class="mono">Email address</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span class="mono">Project details / Message</span><textarea name="message" rows="4" required></textarea></label>
+        <button class="cbox-send" type="submit">Send message <span aria-hidden="true">→</span></button>
+        <p class="cbox-status mono" id="cbox-status" aria-live="polite"></p>
+      </form>
+      <div class="cbox-foot mono">
+        <a href="mailto:hello@andreamerella.com" class="cbox-mail">hello@andreamerella.com</a>
+        <span class="cbox-social">
+          <a href="https://www.instagram.com/andrea_dris/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://x.com/andrea_dris" target="_blank" rel="noopener">X</a>
+          <a href="https://www.youtube.com/@andreadris" target="_blank" rel="noopener">YouTube</a>
+        </span>
       </div>
-      <button class="chat-x" id="chat-x" aria-label="Close chat">✕</button>
-    </header>
-    <div class="chat-log" id="chat-log" aria-live="polite"></div>
-    <div class="chat-choices" id="chat-choices"></div>
-    <form class="chat-form" id="chat-form" autocomplete="on">
-      <label class="sr" for="chat-in">Your reply</label>
-      <textarea id="chat-in" rows="1" placeholder="Type your reply…" disabled></textarea>
-      <button class="chat-send" id="chat-send" aria-label="Send" disabled>↑</button>
-    </form>
-  </section>
+    </div>
+  </div>
 
   <!-- ============ CASE STUDY ============ -->
   <div class="cs" id="cs" role="dialog" aria-modal="true" aria-labelledby="cs-title">
@@ -332,6 +338,7 @@
     </article>
   </div>
 
+  <script src="settings.js"></script>
   <script src="studio/studio.js" defer></script>
 </body>
 </html>
