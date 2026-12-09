@@ -977,7 +977,7 @@
     setTimeout(scFail, 9000);
   }
   let stuckT, switching = false;
-  // Every start goes through the bee: it flies to the record, lowers the stylus,
+  // Every start goes through the bee: it flies to the record, dips onto the groove,
   // and only then does the music start. Changing track: the needle lifts, hops
   // back to the outer groove, drops, and the next track starts.
   function cue(prep) {
@@ -1028,8 +1028,8 @@
   function needlePoint() {
     const a = artist.getBoundingClientRect(), d = $(".disc", sleeve).getBoundingClientRect();
     const r = d.width / 2, cx = d.left + r, cy = d.top + r, w = bee.offsetWidth, f = grooveR(), ang = -0.42;
-    // the stylus tip sits at (24, 53) of the 56-unit drawing
-    return { x: cx + Math.cos(ang) * r * f - a.left - w * 24 / 56, y: cy + Math.sin(ang) * r * f - a.top - w * 53 / 56 };
+    // the nose (48.2, 25 of the 56-unit drawing) sits in the groove; the bee pivots down onto it
+    return { x: cx + Math.cos(ang) * r * f - a.left - w * 48.2 / 56, y: cy + Math.sin(ang) * r * f - a.top - w * 25 / 56 };
   }
   function wanderPoint(t) {
     const a = artist.getBoundingClientRect(), s = sleeve.getBoundingClientRect(), k = t / 1000 + B.seed;
@@ -1050,7 +1050,7 @@
     bee.classList.add("is-needle"); sleeve.classList.add("is-tracking"); setGroove();
     if (Audio.on) Audio.tick(1, 0.35);
     const f = B.onLand; B.onLand = null;
-    setTimeout(() => f && f(), 260); // the stylus lowers, then the sound
+    setTimeout(() => f && f(), 380); // nose down on the groove, then the sound
   }
   let beeSeen = true;
   function tick(now) {

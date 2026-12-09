@@ -359,7 +359,7 @@ em { font-style: normal; color: var(--accent); }
 .player { grid-column: 7 / span 6; }
 .artist { position: relative; }
 /* The bee: a small drone, always about. Press play and it lands on the record,
-   lowers its stylus into the groove and plays it; it tracks inwards as the song goes. */
+   dips its nose onto the groove and plays it; it tracks inwards as the song goes. */
 .bee { position: absolute; left: 0; top: 0; z-index: 3; width: 46px; pointer-events: none; will-change: transform; }
 .bee-b { transform: scaleX(var(--face, 1)); transition: transform 0.2s; }
 .bee svg { display: block; width: 100%; overflow: visible; animation: hover-bob 0.5s ease-in-out infinite alternate; }
@@ -375,17 +375,17 @@ em { font-style: normal; color: var(--accent); }
 .bee .wings path { fill: color-mix(in srgb, var(--accent) 18%, rgba(255, 255, 255, 0.35)); stroke: var(--accent); stroke-width: 0.8; transform-box: fill-box; transform-origin: 40% 100%; animation: flap 0.05s linear infinite alternate; }
 .bee .wings .w2 { animation-delay: 0.025s; }
 @keyframes flap { from { transform: rotate(10deg) scaleY(1); } to { transform: rotate(-16deg) scaleY(0.4); } }
-/* the stylus: tucked in while flying, lowered on the record */
-.bee .stylus { transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0.25); transition: transform 0.35s var(--ease); }
-.bee .arm { stroke: #b9bcc6; stroke-width: 1.4; stroke-linecap: round; }
-.bee .tip { fill: #fff; }
+/* On the record it becomes the needle: nose down onto the groove, flattened low,
+   wings folded back, a spark where the nose meets the vinyl */
+.bee svg { transform-box: view-box; transform-origin: 48.2px 25px; transition: transform 0.45s var(--ease); }
+.bee .tip { fill: #fff; opacity: 0; transition: opacity 0.3s; }
 .bee .tipglow { fill: var(--accent); opacity: 0; transition: opacity 0.3s; }
-.bee.is-needle svg { animation: none; }
-.bee.is-needle .stylus { transform: none; }
+.bee.is-needle svg { animation: none; transform: rotate(24deg) scale(1, 0.78); }
+.bee.is-needle .tip { opacity: 1; }
 .bee.is-needle .tipglow { opacity: 0.9; animation: spark 0.18s ease-in-out infinite alternate; }
 @keyframes spark { to { opacity: 0.35; } }
-.bee.is-needle .wings path { animation-duration: 0.6s; }
-/* the groove the stylus is in lights up on the record */
+.bee.is-needle .wings path { animation: none; transform: rotate(-58deg) scaleY(0.55); transition: transform 0.4s var(--ease); }
+/* the groove under its nose lights up on the record */
 .disc .groove { fill: none; stroke: var(--accent); stroke-width: 0.9; opacity: 0; transition: opacity 0.6s, r 0.4s linear; filter: drop-shadow(0 0 2px var(--accent)); }
 .sleeve.is-tracking .disc .groove { opacity: 0.85; }
 [data-edition="loud"] .bee .shell, [data-edition="loud"] .bee .tail { stroke: #0b0b0b; stroke-width: 1.6; }
