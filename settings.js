@@ -4,5 +4,9 @@ window.SITE = {
   // The old, playful portfolio at andreamerella.com/classic/
   // true  = online, linked as "Playground" in the footer
   // false = switched off: the link disappears and /classic/ sends people to the homepage
-  classic: true
+  classic: true,
+
+  // Contact form service address (e.g. https://formspree.io/f/xxxxxxx).
+  // Empty = "Send" opens the visitor's email app, addressed to hello@andreamerella.com
+  formEndpoint: ""
 };

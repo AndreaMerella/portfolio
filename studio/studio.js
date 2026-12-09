@@ -907,7 +907,7 @@
      is posted there; otherwise the visitor's mail app opens, filled in.
      ------------------------------------------------------------------------ */
   if (window.SITE && window.SITE.classic === false) $("#classic-link")?.remove();
-  const FORM_ENDPOINT = "";
+  const FORM_ENDPOINT = (window.SITE && window.SITE.formEndpoint) || "";
   const cbox = $("#cbox"), cform = $("#cbox-form"), cstatus = $("#cbox-status");
   let cLast = null;
   function openContact(prefill = "") {
