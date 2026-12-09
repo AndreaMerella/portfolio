@@ -155,7 +155,7 @@ em { font-style: normal; color: var(--accent); }
   margin: auto 0 0; padding-bottom: 3.5vh;
   font-weight: 700; font-stretch: 100%;
   font-size: clamp(40px, 6.6vw, 124px); line-height: 0.96; letter-spacing: -0.022em;
-  max-width: 16ch;
+  max-width: 22ch;
 }
 .hero h1 .ln { display: block; overflow: hidden; padding: 0.04em 0 0.1em; margin: -0.04em 0 -0.1em; }
 .hero h1 .ln > span { display: inline-block; transform: translateY(110%); transition: transform 1.4s var(--ease); }
