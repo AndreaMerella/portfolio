@@ -4,6 +4,7 @@
    Each section is a "band" that owns its colours, so Loud can paint them.
    ========================================================================== */
 
+@font-face { font-family: "Bungee"; src: url("fonts/bungee.woff2") format("woff2"); font-display: block; }
 @font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 @font-face { font-family: "Space Mono"; src: url("fonts/space-mono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Space Mono"; src: url("fonts/space-mono-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
@@ -154,8 +155,8 @@ em { font-style: normal; color: var(--accent); }
 .hero h1 {
   margin: auto 0 0; padding-bottom: 3.5vh;
   font-weight: 700; font-stretch: 100%;
-  font-size: clamp(40px, 6.6vw, 124px); line-height: 0.96; letter-spacing: -0.022em;
-  max-width: 22ch;
+  font-size: clamp(40px, 6.4vw, 118px); line-height: 0.96; letter-spacing: -0.022em;
+  max-width: 100%;
 }
 .hero h1 .ln { display: block; overflow: hidden; padding: 0.04em 0 0.1em; margin: -0.04em 0 -0.1em; }
 .hero h1 .ln > span { display: inline-block; transform: translateY(110%); transition: transform 1.4s var(--ease); }
@@ -557,3 +558,37 @@ em { font-style: normal; color: var(--accent); }
 [data-edition="loud"] #cbox-form input, [data-edition="loud"] #cbox-form textarea { border: 2px solid #0b0b0b; border-radius: 0; background: #fff; }
 [data-edition="loud"] .cbox-send { border-radius: 0; box-shadow: 5px 5px 0 var(--pink); }
 [data-edition="loud"] .cbox-x { border: 2px solid #0b0b0b; border-radius: 0; }
+
+/* ---------- AM. mark (nav) ---------- */
+.brand .am { font-family: "Bungee", var(--sans); font-weight: 400; font-size: 19px; line-height: 1; letter-spacing: 0; display: inline-flex; align-items: flex-end; gap: 2px; }
+.brand .am i { width: 0.3em; height: 0.3em; background: var(--accent); margin-bottom: 0.08em; transition: transform 0.4s var(--spring); }
+.brand:hover .am i { transform: scale(1.4) rotate(45deg); }
+[data-edition="loud"] .nav:not(.is-scrolled) .brand .am i { background: var(--acid); }
+
+/* ---------- Intro gate: click AM. and fall into the dot ---------- */
+.gate { display: none; }
+.gate-on .gate, .gate.is-through {
+  position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px;
+  background: var(--bg); color: var(--ink); text-align: center; padding: var(--pad);
+}
+.gate-on body { overflow: hidden; }
+.gate-logo { display: inline-flex; align-items: flex-end; gap: 0.04em; font-family: "Bungee", var(--sans); font-size: clamp(96px, 22vw, 300px); line-height: 0.8; cursor: pointer; transition: transform 0.5s var(--spring); }
+.gate-logo:hover { transform: scale(1.04) rotate(-2deg); }
+.gate-am { transition: opacity 0.45s, transform 0.7s var(--ease); }
+.gate-dot { display: block; width: 0.26em; height: 0.26em; background: var(--accent); margin-bottom: 0.02em; transform-origin: 50% 50%; animation: gate-pulse 1.6s var(--ease) infinite; }
+@keyframes gate-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+.gate-what { margin: 0; font-size: clamp(12px, 1.3vw, 15px); letter-spacing: 0.04em; }
+.gate-opts { margin: 0; display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; font-size: 12px; color: var(--mute); }
+.gate-opts button { text-decoration: underline; text-underline-offset: 4px; color: var(--mute); }
+.gate-opts button:hover { color: var(--ink); }
+.gate-what, .gate-opts { transition: opacity 0.35s; }
+.gate.is-opening { pointer-events: none; }
+.gate.is-opening .gate-am { opacity: 0; transform: translateX(-30%) scale(0.9); }
+.gate.is-opening .gate-what, .gate.is-opening .gate-opts { opacity: 0; }
+.gate.is-opening .gate-dot { animation: none; transform: scale(var(--zoom, 60)); transition: transform 0.95s cubic-bezier(0.7, 0, 0.2, 1); }
+.gate.is-through { background: transparent; transition: background 0s; }
+.gate.is-through .gate-dot { opacity: 0; transition: opacity 0.6s, transform 0s; }
+[data-edition="loud"] .gate { background: var(--blue); color: #fff; }
+[data-edition="loud"] .gate-dot { background: var(--acid); }
+[data-edition="loud"] .gate-opts, [data-edition="loud"] .gate-opts button { color: #fff; }
+@media (prefers-reduced-motion: reduce) { .gate-dot { animation: none; } }

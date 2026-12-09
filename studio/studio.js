@@ -973,5 +973,33 @@
   });
 
   setEdition(edition(), { sound: false });
-  requestAnimationFrame(() => document.documentElement.classList.add("is-ready"));
+  // Intro gate: click the AM. mark, fall into the dot, land on the page.
+  const gate = $("#gate");
+  const ready = () => requestAnimationFrame(() => root.classList.add("is-ready"));
+  if (gate && root.classList.contains("gate-on")) {
+    const dot = $(".gate-dot", gate);
+    let going = false;
+    function enter(withSound) {
+      if (going) return; going = true;
+      try { sessionStorage.setItem("am-in", "1"); } catch (_) {}
+      if (withSound) setSound(true);
+      const r = dot.getBoundingClientRect();
+      const far = Math.hypot(Math.max(r.left, innerWidth - r.left), Math.max(r.top, innerHeight - r.top));
+      gate.style.setProperty("--zoom", String(Math.ceil((far * 2.2) / r.width)));
+      gate.classList.add("is-opening");
+      const t = reduceMotion ? 0 : 950;
+      setTimeout(() => {
+        root.classList.remove("gate-on");
+        gate.classList.add("is-through");
+        ready();
+        setTimeout(() => gate.remove(), reduceMotion ? 0 : 700);
+      }, t);
+    }
+    $("#gate-in").addEventListener("click", () => enter(true));
+    $("#gate-quiet").addEventListener("click", () => enter(false));
+    addEventListener("keydown", (e) => { if (e.key === "Escape") enter(false); });
+  } else {
+    gate?.remove();
+    ready();
+  }
 })();
