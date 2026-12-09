@@ -913,15 +913,17 @@
   function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("is-on"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("is-on"), 1800); }
 
   /* ------------------------------------------------------------------------
-     RECORD PLAYER. The tracks come from SoundCloud (a hidden widget does the
-     streaming); the deck, the record and the bee are ours. Press play: the
-     record slides out and spins, the bee buzzes about and lands on it as the
-     needle. Pause: it takes off and settles on the sleeve.
+     RECORD PLAYER. Two sources behind one deck:
+       · your own files (SITE.tracks in settings.js): played by the page itself,
+         so they start on phones too, and the visuals can hear them;
+       · otherwise SoundCloud, streamed by a hidden widget.
+     Press play: the bee flies to the record and dips onto the groove, and the
+     sound comes in as it lands.
      ------------------------------------------------------------------------ */
   const SC_USER = "https://soundcloud.com/andrea_merella";
   const sleeve = $("#sleeve"), deck = $("#deck"), tracksEl = $("#tracks"), bee = $("#bee"), artist = $(".artist");
-  const npTitle = $("#np-title"), npTime = $("#np-time"), npFill = $("#np-fill"), npBar = $("#np-bar");
-  let widget = null, sounds = [], cur = -1, playing = false, wantPlay = false, durMs = 0, scReady = false;
+  const npTitle = $("#np-title"), npTime = $("#np-time"), npFill = $("#np-fill"), npBar = $("#np-bar"), npSrc = $("#np-src");
+  let sounds = [], cur = -1, playing = false, switching = false, stuckT;
   const fmtMs = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   function drawTracks() {
@@ -930,85 +932,156 @@
       <span class="n mono">${k === cur && playing ? "▶" : pad2(k + 1)}</span><span class="t">${esc(s.title || "…")}</span><span class="d mono">${s.duration ? fmtMs(s.duration) : ""}</span></button></li>`).join("");
   }
   tracksEl.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) playIndex(+b.dataset.k); });
-  function scFail() {
-    if (scReady) return;
-    tracksEl.innerHTML = `<li class="tracks-ph mono mute">The player couldn’t load here. Listen on <a href="${SC_USER}" target="_blank" rel="noopener">SoundCloud</a>, Spotify or Bandcamp below.</li>`;
-  }
-  function loadSC() {
-    if (widget) return;
-    const f = document.createElement("iframe");
-    f.className = "sc-frame"; f.title = "SoundCloud player"; f.allow = "autoplay"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
-    f.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(SC_USER)}&auto_play=false&visual=false&show_artwork=false&hide_related=true&show_comments=false&show_reposts=false`;
-    document.body.appendChild(f);
-    const api = document.createElement("script");
-    api.src = "https://w.soundcloud.com/player/api.js";
-    api.onerror = scFail;
-    api.onload = () => {
-      widget = window.SC.Widget(f);
-      const E = window.SC.Widget.Events;
-      widget.bind(E.READY, () => {
-        scReady = true;
-        let tries = 0;
-        const pull = () => widget.getSounds((list) => {
-          sounds = (list || []).filter(Boolean);
-          drawTracks();
-          if (cur < 0 && sounds[0]) npTitle.textContent = sounds[0].title || "Press play";
-          if (sounds.some((x) => !x.title) && ++tries < 12) setTimeout(pull, 1000);
-          if (!sounds.length && tries < 12) setTimeout(pull, 1000);
-        });
-        pull();
-      });
-      widget.bind(E.PLAY, () => {
-        playing = true; wantPlay = false; clearTimeout(stuckT);
-        widget.getCurrentSoundIndex((k) => { cur = k; B.track = k; widget.getCurrentSound((s) => { if (s) { npTitle.textContent = s.title; durMs = s.duration || 0; if (sounds[k]) sounds[k] = s; } drawTracks(); }); });
-        setPlaying(true);
-        if (!B.needle) beeGo("needle"); // started some other way (next track after the last one ended): the bee follows
-      });
-      widget.bind(E.PAUSE, () => { playing = false; drawTracks(); if (!switching) { setPlaying(false); beeGo("wander"); } });
-      widget.bind(E.FINISH, () => { playing = false; });
-      widget.bind(E.PLAY_PROGRESS, (p) => {
-        B.prog = p.relativePosition || 0;
-        npFill.style.width = `${(p.relativePosition * 100).toFixed(2)}%`;
-        npBar.setAttribute("aria-valuenow", String(Math.round(p.relativePosition * 100)));
-        npTime.textContent = fmtMs(p.currentPosition);
-      });
+
+  // What every source reports back
+  const on = {
+    play(k) {
+      playing = true; clearTimeout(stuckT);
+      if (k != null) { cur = k; B.track = k; }
+      if (sounds[cur]) npTitle.textContent = sounds[cur].title;
+      setPlaying(true); drawTracks();
+      if (!B.needle) beeGo("needle"); // started without the deck (next song after one ends): the bee follows
+    },
+    pause() { playing = false; drawTracks(); if (!switching) { setPlaying(false); beeGo("wander"); } },
+    progress(rel, ms) {
+      B.prog = rel || 0;
+      npFill.style.width = `${((rel || 0) * 100).toFixed(2)}%`;
+      npBar.setAttribute("aria-valuenow", String(Math.round((rel || 0) * 100)));
+      npTime.textContent = fmtMs(ms);
+    },
+    list(l) { sounds = l; drawTracks(); if (cur < 0 && sounds[0]) npTitle.textContent = sounds[0].title || "Press play"; },
+    fail() {
+      tracksEl.innerHTML = `<li class="tracks-ph mono mute">The player couldn’t load here. Listen on <a href="${SC_USER}" target="_blank" rel="noopener">SoundCloud</a>, Spotify or Bandcamp below.</li>`;
+    }
+  };
+
+  // ---- Source 1: your own files. The tap on play starts the audio at once,
+  // silent (that is what phones require), and it fades in when the bee lands.
+  function localSource(list) {
+    const el = new window.Audio();
+    el.preload = "none"; el.playsInline = true; el.setAttribute("playsinline", "");
+    let actx = null, gain = null, an = null, buf = null, k = -1;
+    const items = list.map((t) => ({ title: t.title, src: t.file, duration: 0 }));
+    // read each file's length without downloading it
+    items.forEach((it) => { const m = new window.Audio(); m.preload = "metadata"; m.src = it.src; m.addEventListener("loadedmetadata", () => { it.duration = m.duration * 1000; drawTracks(); }, { once: true }); });
+    function graph() {
+      if (actx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      actx = new AC();
+      const s = actx.createMediaElementSource(el);
+      gain = actx.createGain(); gain.gain.value = 0;
+      an = actx.createAnalyser(); an.fftSize = 256; an.smoothingTimeConstant = 0.82; buf = new Uint8Array(an.frequencyBinCount);
+      s.connect(gain); gain.connect(an); an.connect(actx.destination);
+    }
+    el.addEventListener("play", () => { if (!switching) on.play(k); });
+    el.addEventListener("pause", () => { if (!el.ended) on.pause(); });
+    el.addEventListener("timeupdate", () => on.progress(el.duration ? el.currentTime / el.duration : 0, el.currentTime * 1000));
+    el.addEventListener("ended", () => { if (k < items.length - 1) src.start(k + 1, true); else { on.pause(); } });
+    const src = {
+      ready: true,
+      load() { on.list(items); },
+      // called inside the tap: start now, silent; `land` brings the sound in
+      start(i, auto) {
+        graph(); actx && actx.resume();
+        if (i !== k) { k = i; el.src = items[i].src; }
+        if (gain) { gain.gain.cancelScheduledValues(0); gain.gain.value = 0; } else el.muted = true;
+        const p = el.play(); if (p && p.catch) p.catch(() => {});
+        if (auto) src.land();
+      },
+      land() {
+        try { el.currentTime = 0; } catch (_) {}
+        if (gain) { const t = actx.currentTime; gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(1, t + 0.25); } else el.muted = false;
+        on.play(k);
+      },
+      pause() { el.pause(); },
+      seek(f) { if (el.duration) el.currentTime = f * el.duration; },
+      // how loud the low end is right now, 0..1 (for the cover and the bee)
+      level() { if (!an || el.paused) return 0; an.getByteFrequencyData(buf); let s = 0; for (let i = 1; i < 10; i++) s += buf[i]; return s / (9 * 255); }
     };
-    document.head.appendChild(api);
-    setTimeout(scFail, 9000);
+    return src;
   }
-  let stuckT, switching = false;
+
+  // ---- Source 2: SoundCloud, through a hidden widget
+  function scSource() {
+    let widget = null, ready = false, started = false;
+    const src = {
+      ready: false,
+      load() {
+        if (started) return; started = true;
+        const f = document.createElement("iframe");
+        f.className = "sc-frame"; f.title = "SoundCloud player"; f.allow = "autoplay"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
+        f.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(SC_USER)}&auto_play=false&visual=false&show_artwork=false&hide_related=true&show_comments=false&show_reposts=false`;
+        document.body.appendChild(f);
+        const api = document.createElement("script");
+        api.src = "https://w.soundcloud.com/player/api.js";
+        api.onerror = () => on.fail();
+        api.onload = () => {
+          widget = window.SC.Widget(f);
+          const E = window.SC.Widget.Events;
+          widget.bind(E.READY, () => {
+            ready = src.ready = true;
+            let tries = 0;
+            const pull = () => widget.getSounds((l) => {
+              on.list((l || []).filter(Boolean));
+              if ((sounds.some((x) => !x.title) || !sounds.length) && ++tries < 12) setTimeout(pull, 1000);
+            });
+            pull();
+          });
+          widget.bind(E.PLAY, () => widget.getCurrentSoundIndex((k) => { widget.getCurrentSound((s) => { if (s && sounds[k]) sounds[k] = s; on.play(k); }); }));
+          widget.bind(E.PAUSE, () => on.pause());
+          widget.bind(E.PLAY_PROGRESS, (p) => on.progress(p.relativePosition, p.currentPosition));
+        };
+        document.head.appendChild(api);
+        setTimeout(() => { if (!ready) on.fail(); }, 9000);
+      },
+      start(i) { this.k = i; },
+      land() {
+        widget.skip(this.k); widget.play();
+        clearTimeout(stuckT);
+        stuckT = setTimeout(() => { if (!playing) { toast("Your phone blocked the player. Use the SoundCloud button below."); } }, 3500);
+      },
+      pause() { widget && widget.pause(); },
+      seek(f) { widget && widget.getDuration((d) => widget.seekTo(f * d)); },
+      level() { return 0; }
+    };
+    return src;
+  }
+
+  const MY = (window.SITE && Array.isArray(window.SITE.tracks) && window.SITE.tracks.filter((t) => t && t.file)) || [];
+  const src = MY.length ? localSource(MY) : scSource();
+  if (npSrc) npSrc.textContent = MY.length ? "Andrea Merella · DRIS" : "Andrea Merella · SoundCloud";
+  window.__music = src;
+
   // Every start goes through the bee: it flies to the record, dips onto the groove,
-  // and only then does the music start. Changing track: the needle lifts, hops
-  // back to the outer groove, drops, and the next track starts.
-  function cue(prep, idx) {
-    if (!widget || !scReady) { wantPlay = true; loadSC(); return; }
+  // and the sound comes in as it lands. Changing track: the needle lifts, hops
+  // to the new song's groove, drops, and the next one starts.
+  function cue(i) {
+    if (!src.ready) { src.load(); toast("Loading the tracks…"); return; }
+    if (!sounds.length) return;
+    i = Math.max(0, Math.min(sounds.length - 1, i));
     const wasPlaying = playing;
     switching = true;
-    if (wasPlaying) widget.pause();
-    B.prog = 0; if (idx != null) B.track = Math.max(0, idx);
+    if (wasPlaying && !MY.length) src.pause();
+    src.start(i);              // inside the tap: phones allow sound only from here
+    B.prog = 0; B.track = i;
     setPlaying(true);
-    beeGo("needle", () => {
-      switching = false;
-      prep(); widget.play();
-      clearTimeout(stuckT);
-      // Some phones refuse to start audio inside the hidden player: say so.
-      stuckT = setTimeout(() => { if (!playing) toast("Tap play again, or open it on SoundCloud"); }, 3500);
-    }, wasPlaying);
+    beeGo("needle", () => { switching = false; src.land(); }, wasPlaying);
   }
-  function playIndex(k) { Audio.tick(5, 0.4); cue(() => widget.skip(k), k); }
+  function playIndex(k) { Audio.tick(5, 0.4); cue(k); }
   $("#np-play").addEventListener("click", () => {
-    if (playing) { widget.pause(); return; }
-    if (cur < 0) cue(() => widget.skip(0), 0); else cue(() => {}, cur);
+    if (playing) { switching = false; src.pause(); return; }
+    cue(cur < 0 ? 0 : cur);
   });
-  $("#np-next").addEventListener("click", () => cue(() => widget.next(), Math.min(cur + 1, sounds.length - 1)));
-  $("#np-prev").addEventListener("click", () => cue(() => widget.prev(), Math.max(cur - 1, 0)));
+  $("#np-next").addEventListener("click", () => cue(cur + 1));
+  $("#np-prev").addEventListener("click", () => cue(cur - 1));
   npBar.addEventListener("click", (e) => {
-    if (!widget || cur < 0) return;
+    if (cur < 0) return;
     const r = npBar.getBoundingClientRect();
-    widget.getDuration((d) => widget.seekTo(((e.clientX - r.left) / r.width) * d));
+    src.seek((e.clientX - r.left) / r.width);
   });
   if (deck) {
-    const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { loadSC(); near.disconnect(); } }, { rootMargin: "700px 0px" });
+    const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { src.load(); near.disconnect(); } }, { rootMargin: "700px 0px" });
     near.observe(deck);
   }
   function setPlaying(on) {
@@ -1061,7 +1134,7 @@
     const t = now - B.t0;
     if (B.mode === "needle") {
       const tg = needlePoint();
-      if (B.landed) { B.x = tg.x; B.y = tg.y; setGroove(); placeBee(0); }
+      if (B.landed) { const lv = window.__music ? window.__music.level() : 0; B.x = tg.x; B.y = tg.y - lv * 3; setGroove(); placeBee(0); }
       else {
         const lift = t < (B.hop ? 260 : 650);
         // first a buzz (or, changing track, a little hop up off the record), then the approach
@@ -1191,7 +1264,7 @@
       const t = e.touches[0], r = coverEl.getBoundingClientRect();
       ptr.x = (t.clientX - r.left) / r.width; ptr.y = (t.clientY - r.top) / r.height; ptr.on = performance.now();
     }, { passive: true });
-    let seen = false, raf = 0, t0 = performance.now(), lvl = 0;
+    let seen = false, raf = 0, t0 = performance.now(), lvl = 0, bass = 0;
     function frame(now) {
       raf = 0;
       if (!seen) return;
@@ -1201,14 +1274,16 @@
       const P = progs[ed];
       if (!P) { coverEl.classList.remove("has-gl"); return; }
       const T = (now - t0) / 1000, live = sleeve.classList.contains("is-playing");
+      const lv = window.__music ? window.__music.level() : 0;
       lvl += ((live ? 1 : 0.15) - lvl) * 0.03;
+      bass += (lv - bass) * 0.25;
       const active = now - ptr.on < 1800;
       // scene → fb[cur] (reads the previous frame)
       const a = fb[cur], b = fb[1 - cur];
       gl.bindFramebuffer(gl.FRAMEBUFFER, a.f); gl.viewport(0, 0, W, H);
       gl.useProgram(P.p);
       gl.uniform2f(P.u.R, W, H); gl.uniform1f(P.u.T, T);
-      gl.uniform1f(P.u.B, 0.12 + lvl * 0.35); gl.uniform1f(P.u.M, 0.2 + lvl * 0.3); gl.uniform1f(P.u.K, 0);
+      gl.uniform1f(P.u.B, 0.12 + lvl * 0.3 + bass * 0.9); gl.uniform1f(P.u.M, 0.2 + lvl * 0.3); gl.uniform1f(P.u.K, 0);
       gl.uniform4f(P.u.HAND, active ? 1 - ptr.x : -1, active ? ptr.y : -1, -1, -1);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, b.t); gl.uniform1i(P.u.PREV, 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
