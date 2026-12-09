@@ -530,11 +530,12 @@
   const soundBtn = $("#sound");
   const hint = $("#hint");
   function setSound(v) {
+    if (v) window.__amTilt?.(); // iPhone asks once for motion access, on this tap
     Audio.setOn(v);
     soundBtn.setAttribute("aria-pressed", v);
     $(".lbl", soundBtn).textContent = v ? "Sound on" : "Sound off";
     hint.textContent = v
-      ? (finePointer ? "Move to tune · Click to play · Keys A to K play notes" : "Drag to tune · Tap to play")
+      ? (finePointer ? "Move to tune · Click to play · Keys A to K play notes" : "Tilt or drag to tune · Tap to play")
       : "Move to tune the signal · Tap “sound” to switch it on";
     if (v) { Audio.drone(heroVisible ? 1 : 0); setTimeout(() => Audio.word("sound"), 60); }
   }
@@ -620,6 +621,37 @@
     Audio.tune(mouse.tx, mouse.ty);
   });
   hero.addEventListener("pointerleave", () => { mouse.active = false; });
+  if (!finePointer) {
+    let touching = false, tilted = 0, lastTune = 0;
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const steer = (x, y) => {
+      mouse.tx = clamp01(x); mouse.ty = clamp01(y); mouse.active = true;
+      const now = performance.now();
+      if (now - lastTune > 60) { lastTune = now; Audio.tune(mouse.tx, mouse.ty); }
+    };
+    // Dragging a finger over the field tunes it, even while the page scrolls.
+    hero.addEventListener("touchmove", (e) => {
+      const t = e.touches[0], r = hero.getBoundingClientRect();
+      touching = true; steer((t.clientX - r.left) / r.width, (t.clientY - r.top) / r.height);
+    }, { passive: true });
+    hero.addEventListener("touchend", () => { touching = false; });
+    // Tilting the phone tunes it too.
+    addEventListener("deviceorientation", (e) => {
+      if (touching || e.gamma == null || !heroVisible) return;
+      tilted = performance.now();
+      steer((e.gamma + 30) / 60, (e.beta - 15) / 60);
+    });
+    window.__amTilt = () => {
+      const D = window.DeviceOrientationEvent;
+      if (D && typeof D.requestPermission === "function") D.requestPermission().catch(() => {});
+    };
+    // Left alone, the signal drifts slowly so it never sits still.
+    setInterval(() => {
+      if (touching || performance.now() - tilted < 1500 || !heroVisible) return;
+      const s = performance.now() / 1000;
+      steer(0.5 + 0.38 * Math.sin(s * 0.21), 0.5 + 0.32 * Math.sin(s * 0.13 + 1.7));
+    }, 120);
+  }
   function ripple(x, y, step) {
     pulses.push({ x, y, t: performance.now() });
     if (pulses.length > 6) pulses.shift();
@@ -1031,15 +1063,14 @@
       if (withSound) setSound(true);
       const r = dot.getBoundingClientRect();
       const far = Math.hypot(Math.max(r.left, innerWidth - r.left), Math.max(r.top, innerHeight - r.top));
-      gate.style.setProperty("--zoom", String(Math.ceil((far * 2.2) / r.width)));
-      gate.classList.add("is-opening");
-      const t = reduceMotion ? 0 : 950;
-      setTimeout(() => {
-        root.classList.remove("gate-on");
-        gate.classList.add("is-through");
-        ready();
-        setTimeout(() => gate.remove(), reduceMotion ? 0 : 700);
-      }, t);
+      gate.style.setProperty("--cx", `${r.left + r.width / 2}px`);
+      gate.style.setProperty("--cy", `${r.top + r.height / 2}px`);
+      gate.style.setProperty("--far", `${Math.ceil(far)}px`);
+      // The page is already there underneath: the dot opens a soft iris onto it.
+      root.classList.remove("gate-on");
+      gate.classList.add("is-through");
+      requestAnimationFrame(() => requestAnimationFrame(() => { gate.classList.add("is-opening"); ready(); }));
+      setTimeout(() => gate.remove(), reduceMotion ? 0 : 1400);
     }
     $("#gate-in").addEventListener("click", () => enter(true));
     $("#gate-quiet").addEventListener("click", () => enter(false));
