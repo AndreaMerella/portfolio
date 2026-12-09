@@ -482,7 +482,12 @@ em { font-style: normal; color: var(--accent); }
   .section-head .aside { grid-column: 1 / -1; justify-self: start; text-align: left; }
   .feat:nth-child(n) { grid-column: 1 / -1; }
   .feat:nth-child(1) .frame { aspect-ratio: 16 / 10; }
-  .feat .cta { opacity: 1; transform: none; }
+  .feat .cta { opacity: 1; transform: none; top: auto; right: auto; bottom: 0; left: 0; z-index: auto; position: static; display: inline-flex; margin-top: 14px; height: 34px; padding: 0 14px; border: 1px solid var(--line); background: transparent; }
+  .feat { display: flex; flex-direction: column; align-items: flex-start; }
+  .feat .frame { width: 100%; }
+  .feat .cap { order: 2; width: 100%; grid-template-columns: 1fr; gap: 6px; }
+  .feat .cap > span { order: -1; }
+  .feat .cta { order: 3; }
   .row a { grid-template-columns: minmax(0, 1fr) 24px; gap: 10px 16px; padding: 22px 0; }
   .row a::before { inset: 0 -10px; }
   .row .n { grid-column: 1; grid-row: 1; }
