@@ -32,7 +32,7 @@
       url: "https://vngrd.live", urlLabel: "vngrd.live",
       media: { kind: "video", src: "media/vngrd.mp4", poster: "media/vngrd-poster.webp" },
       body: [
-        "VNGRD//LIVE takes sound and turns it into picture, live. Load a track and it shoots the music video in real time. Speak and it subtitles you in another language, burned into the recording. Plug in a controller and it becomes a VJ rig. There is also a studio for making the track and a podcast mode with a remote guest and a live transcript.",
+        "VNGRD// LIVE takes sound and turns it into picture, live. Load a track and it shoots the music video in real time. Speak and it subtitles you in another language, burned into the recording. Plug in a controller and it becomes a VJ rig. There is also a studio for making the track and a podcast mode with a remote guest and a live transcript.",
         "Nothing to install, nothing uploaded, no render wait: it records 1080p60 while it plays and the audio never leaves your machine. It behaves like a TV channel rather than a filter app, with a running order and graphics timed to the music. No framework, just the browser’s own media engines driven directly.",
         "VNGRD// MAG is the project’s magazine. Issue 01, “DATA CENTER FM: The Physics of the Hum”, follows how the sound of machines, from factories to AI data centres, gets into music and into us. Read it at <a href=\"https://vngrd.live/mag/\" target=\"_blank\" rel=\"noopener\">vngrd.live/mag</a>."
       ],
@@ -269,6 +269,12 @@
       </a>
     </li>`).join("");
   $("#count").textContent = PROJECTS.length;
+  // Number only the rows on show: 01, 02, 03… whatever the filter.
+  function numberRows() {
+    let n = 0;
+    $$(".row", indexEl).forEach((r) => { if (getComputedStyle(r).display !== "none") $(".n", r).textContent = pad2(++n); });
+  }
+  numberRows();
 
   const filtersEl = $("#filters");
   filtersEl.innerHTML = FILTERS.map(([k, label]) => {
@@ -280,7 +286,9 @@
     if (!b) return;
     const k = b.dataset.filter;
     $$(".chip", filtersEl).forEach((c) => c.setAttribute("aria-pressed", c === b));
+    indexEl.classList.toggle("is-filtered", k !== "all");
     $$(".row", indexEl).forEach((r) => r.classList.toggle("is-hidden", k !== "all" && !r.dataset.tags.split(" ").includes(k)));
+    numberRows();
     Audio.tick(FILTERS.findIndex((f) => f[0] === k) + 2, 0.5);
   });
 
