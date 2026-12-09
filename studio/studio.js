@@ -860,15 +860,6 @@
     });
   }, 90);
 
-  // Email: mailto on click, plus copy to clipboard.
-  const mail = $("#mail");
-  $("#mail-addr").textContent = CONTACT_EMAIL;
-  mail.href = `mailto:${CONTACT_EMAIL}`;
-  $(".copy", mail).addEventListener("click", (e) => {
-    e.preventDefault(); e.stopPropagation();
-    navigator.clipboard?.writeText(CONTACT_EMAIL).then(() => toast("Email copied"));
-    Audio.tick(7, 0.6);
-  });
   const toastEl = $("#toast");
   let toastT;
   function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("is-on"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("is-on"), 1800); }
@@ -905,8 +896,9 @@
   sleeve?.addEventListener("click", () => { sleeve.classList.toggle("is-playing"); Audio.word("sound"); });
 
   /* ------------------------------------------------------------------------
-     CONTACT BOX. If FORM_ENDPOINT is set (e.g. a Formspree URL) the message
-     is posted there; otherwise the visitor's mail app opens, filled in.
+     CONTACT BOX. Sent straight from the page: Web3Forms if a key is set,
+     else a custom endpoint, else FormSubmit to CONTACT_EMAIL (no key needed;
+     the very first message triggers a one-time "Activate form" email).
      ------------------------------------------------------------------------ */
   if (window.SITE && window.SITE.classic === false) $("#classic-link")?.remove();
   const FORM_ENDPOINT = (window.SITE && window.SITE.formEndpoint) || "";
@@ -974,30 +966,27 @@
     const brief = [needs && `Looking for: ${needs}`, when && `Timing: ${when}`].filter(Boolean).join("\n");
     const body = [brief, message, `${name}\n${email}`].filter(Boolean).join("\n\n");
     const W3F = (window.SITE && window.SITE.web3formsKey) || "";
-    if (W3F || FORM_ENDPOINT) {
-      const sendBtn = $(".cbox-send", cform);
-      sendBtn.disabled = true; cstatus.textContent = "Sending…";
-      try {
-        const r = W3F
-          ? await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-              body: JSON.stringify({ access_key: W3F, subject, from_name: name, name, email, replyto: email, message: body }) })
-          : await fetch(FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-              body: JSON.stringify({ name, email, needs, timing: when, message, _subject: subject }) });
-        const data = await r.json().catch(() => ({}));
-        if (!r.ok || data.success === false) throw new Error(r.status);
-        cform.reset(); picked.need.clear(); picked.when.clear(); drawChips();
-        cbox.classList.add("is-sent");
-        $("#cbox-done-to").textContent = email;
-        Audio.word("systems");
-        return;
-      } catch (_) {
-        cstatus.textContent = `That didn’t go through. Please try again in a moment.`;
-        return;
-      } finally { sendBtn.disabled = false; }
-    }
-    location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    cstatus.textContent = `Your email app should open with this filled in. If not, write to ${CONTACT_EMAIL}.`;
-    Audio.word("systems");
+    const json = { "Content-Type": "application/json", Accept: "application/json" };
+    const sendBtn = $(".cbox-send", cform);
+    sendBtn.disabled = true; cstatus.textContent = "Sending…";
+    try {
+      const r = W3F
+        ? await fetch("https://api.web3forms.com/submit", { method: "POST", headers: json,
+            body: JSON.stringify({ access_key: W3F, subject, from_name: name, name, email, replyto: email, message: body }) })
+        : FORM_ENDPOINT
+        ? await fetch(FORM_ENDPOINT, { method: "POST", headers: json,
+            body: JSON.stringify({ name, email, needs, timing: when, message, _subject: subject }) })
+        : await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, { method: "POST", headers: json,
+            body: JSON.stringify({ name, email, message: body, _subject: subject, _replyto: email, _template: "box", _captcha: "false" }) });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || String(data.success) === "false") throw new Error(r.status);
+      cform.reset(); picked.need.clear(); picked.when.clear(); drawChips();
+      cbox.classList.add("is-sent");
+      $("#cbox-done-to").textContent = email;
+      Audio.word("systems");
+    } catch (_) {
+      cstatus.textContent = "That didn’t go through. Please try again in a moment.";
+    } finally { sendBtn.disabled = false; }
   });
 
   // Pause off-screen featured videos.

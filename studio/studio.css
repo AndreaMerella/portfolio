@@ -393,7 +393,7 @@ em { font-style: normal; color: var(--accent); }
 .mail .copy { white-space: nowrap; }
 .chat-cta { grid-column: 7 / span 3; justify-self: start; height: 48px; padding: 0 20px; border: 2px solid var(--ink); border-radius: 99px; transition: background 0.3s, color 0.3s; }
 .chat-cta:hover { background: var(--ink); color: var(--bg); }
-.socials { grid-column: 8 / span 5; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: flex-end; }
+.socials { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: flex-start; }
 .socials a { color: var(--mute); transition: color 0.3s; }
 .socials a:hover { color: var(--ink); }
 .footer { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding: 28px 0 32px; margin-top: clamp(80px, 10vw, 160px); border-top: 1px solid var(--line); color: var(--faint); }

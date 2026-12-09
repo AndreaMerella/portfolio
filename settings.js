@@ -6,8 +6,9 @@ window.SITE = {
   // false = switched off: the link disappears and /classic/ sends people to the homepage
   classic: true,
 
-  // Contact form service address (e.g. https://formspree.io/f/xxxxxxx).
-  // Empty = "Send" opens the visitor's email app, addressed to hello@andreamerella.com
+  // The contact box sends to hello@andreamerella.com by itself (via FormSubmit).
+  // The very first message sends an "Activate form" email there: click it once.
+  // Optional: another form service address (e.g. https://formspree.io/f/xxxxxxx).
   formEndpoint: "",
 
   // Web3Forms access key: messages from the contact box arrive in your inbox,
