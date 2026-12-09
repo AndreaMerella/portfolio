@@ -261,15 +261,33 @@
               <div class="dris">DRIS</div>
             </div>
           </div>
+          <div class="bee" id="bee" aria-hidden="true"><svg viewBox="0 0 64 48">
+              <g class="wings"><ellipse class="w1" cx="26" cy="12" rx="11" ry="7"/><ellipse class="w2" cx="36" cy="11" rx="10" ry="6.5"/></g>
+              <ellipse cx="30" cy="28" rx="17" ry="12" fill="#ffc21a" stroke="#111" stroke-width="2.5"/>
+              <path d="M22 17.5 q-3 10.5 0 21 M30 16 q-3 12 0 24 M38 17.5 q-3 10.5 0 21" stroke="#111" stroke-width="4.5" fill="none"/>
+              <circle cx="49" cy="25" r="8" fill="#111"/><circle cx="51.5" cy="23" r="2" fill="#fff"/>
+              <path d="M52 18 q4-7 8-7 M48 17.5 q1-8 4-10" stroke="#111" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <path d="M12.5 28 l-7 1.5 7 2.5" fill="#111"/>
+            </svg></div>
         </div>
 
         <div class="player reveal">
-          <div class="tabs mono" role="tablist" aria-label="Music player">
-            <button role="tab" aria-selected="true" data-player="spotify">Spotify</button>
-            <button role="tab" aria-selected="false" data-player="soundcloud">SoundCloud</button>
-            <a href="https://andreamerella.bandcamp.com/" target="_blank" rel="noopener">Bandcamp ↗</a>
+          <div class="deck" id="deck">
+            <div class="np">
+              <button class="np-btn np-prev" id="np-prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M7 5v14M19 5 9 12l10 7z"/></svg></button>
+              <button class="np-btn np-play" id="np-play" aria-label="Play"><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+              <button class="np-btn np-next" id="np-next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M17 5v14M5 5l10 7-10 7z"/></svg></button>
+              <div class="np-meta"><span class="mono mute" id="np-src">Andrea Merella · SoundCloud</span><b id="np-title">Press play</b></div>
+              <span class="np-time mono" id="np-time">0:00</span>
+            </div>
+            <div class="np-bar" id="np-bar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i id="np-fill"></i></div>
+            <ol class="tracks" id="tracks"><li class="tracks-ph mono mute">Loading tracks…</li></ol>
           </div>
-          <div class="embed" id="embed" role="tabpanel"><span class="ph mono">Loading player…</span></div>
+          <div class="platforms mono">
+            <a href="https://soundcloud.com/andrea_merella" target="_blank" rel="noopener" class="pf-sc"><svg viewBox="0 0 32 16" aria-hidden="true"><path d="M17 3.2a6.6 6.6 0 0 1 9.8 4.6A3.9 3.9 0 0 1 28 15.4H17z"/><path d="M14.6 4.6v10.8M12.4 5.8v9.6M10.2 6.6v8.8M8 7.6v7.8M5.8 8.8v6.6M3.6 9.8v5.6M1.4 11v4.4" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg><span>SoundCloud</span></a>
+            <a href="https://open.spotify.com/artist/0XPPJdH7cRPxVBSjXfi9iE" target="_blank" rel="noopener" class="pf-sp"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M6.2 9.2c3.9-1.2 8.3-.8 11.6 1.1M6.9 12.3c3.2-.9 6.6-.6 9.5 1M7.6 15.2c2.5-.7 5.1-.4 7.3.8" fill="none" stroke-width="1.7" stroke-linecap="round"/></svg><span>Spotify</span></a>
+            <a href="https://andreamerella.bandcamp.com/" target="_blank" rel="noopener" class="pf-bc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6H23l-7.5 12H1z"/></svg><span>Bandcamp</span></a>
+          </div>
 
           <div class="mrows">
             <div class="mrow">

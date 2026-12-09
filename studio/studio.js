@@ -532,7 +532,15 @@
       scrubFilter.frequency.setTargetAtTime(300 + pos * 2400, t, 0.1);
     }
     function wave() { if (!ready()) return null; analyser.getFloatTimeDomainData(timeData); return timeData; }
-    return { setOn, drone, tune, pluck, tick, page, word, shift, scrubTo, wave, get on() { return on; } };
+    // The bee's buzz: a soft, wobbling saw that comes and goes.
+    function buzz(dur = 1) {
+      if (!ready()) return;
+      const t = ctx.currentTime, n = Math.ceil(dur * 100), curve = new Float32Array(n);
+      for (let i = 0; i < n; i++) { const tt = i / 100; curve[i] = 175 + 22 * Math.sin(tt * 2 * Math.PI * 5.5) + 12 * Math.sin(tt * 2 * Math.PI * 1.3); }
+      const o = osc("sawtooth", 175, t, dur, 0.022, [master], 0.08);
+      o.frequency.cancelScheduledValues(t); o.frequency.setValueCurveAtTime(curve, t, dur);
+    }
+    return { setOn, drone, tune, pluck, tick, page, word, shift, scrubTo, wave, buzz, get on() { return on; } };
   })();
 
   const soundBtn = $("#sound");
@@ -904,36 +912,162 @@
   let toastT;
   function toast(msg) { toastEl.textContent = msg; toastEl.classList.add("is-on"); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove("is-on"), 1800); }
 
-  // Music player: Spotify / SoundCloud inside the page, loaded when the section gets near.
-  const PLAYERS = {
-    spotify: { title: "Andrea Merella on Spotify", h: 352,
-      src: "https://open.spotify.com/embed/artist/0XPPJdH7cRPxVBSjXfi9iE?utm_source=generator&theme=0" },
-    soundcloud: { title: "Andrea Merella on SoundCloud", h: 352,
-      src: "https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/andrea_merella&color=%23ff4a1c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=true" }
-  };
-  const embed = $("#embed"), sleeve = $("#sleeve"), tabs = $$("[data-player]");
-  const frames = {};
-  function showPlayer(name, { sound = true } = {}) {
-    tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.player === name)));
-    if (!frames[name]) {
-      const c = PLAYERS[name], f = document.createElement("iframe");
-      f.src = c.src; f.title = c.title; f.height = c.h; f.loading = "lazy";
-      f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-      f.addEventListener("load", () => embed.classList.add("is-loaded"), { once: true });
-      frames[name] = f; embed.appendChild(f);
+  /* ------------------------------------------------------------------------
+     RECORD PLAYER. The tracks come from SoundCloud (a hidden widget does the
+     streaming); the deck, the record and the bee are ours. Press play: the
+     record slides out and spins, the bee buzzes about and lands on it as the
+     needle. Pause: it takes off and settles on the sleeve.
+     ------------------------------------------------------------------------ */
+  const SC_USER = "https://soundcloud.com/andrea_merella";
+  const sleeve = $("#sleeve"), deck = $("#deck"), tracksEl = $("#tracks"), bee = $("#bee"), artist = $(".artist");
+  const npTitle = $("#np-title"), npTime = $("#np-time"), npFill = $("#np-fill"), npBar = $("#np-bar");
+  let widget = null, sounds = [], cur = -1, playing = false, wantPlay = false, durMs = 0, scReady = false;
+  const fmtMs = (ms) => { const s = Math.max(0, Math.round(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function drawTracks() {
+    if (!sounds.length) return;
+    tracksEl.innerHTML = sounds.map((s, k) => `<li class="${k === cur ? "is-on" : ""}"><button data-k="${k}">
+      <span class="n mono">${k === cur && playing ? "▶" : pad2(k + 1)}</span><span class="t">${esc(s.title || "…")}</span><span class="d mono">${s.duration ? fmtMs(s.duration) : ""}</span></button></li>`).join("");
+  }
+  tracksEl.addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) playIndex(+b.dataset.k); });
+  function scFail() {
+    if (scReady) return;
+    tracksEl.innerHTML = `<li class="tracks-ph mono mute">The player couldn’t load here. Listen on <a href="${SC_USER}" target="_blank" rel="noopener">SoundCloud</a>, Spotify or Bandcamp below.</li>`;
+  }
+  function loadSC() {
+    if (widget) return;
+    const f = document.createElement("iframe");
+    f.className = "sc-frame"; f.title = "SoundCloud player"; f.allow = "autoplay"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
+    f.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(SC_USER)}&auto_play=false&visual=false&show_artwork=false&hide_related=true&show_comments=false&show_reposts=false`;
+    document.body.appendChild(f);
+    const api = document.createElement("script");
+    api.src = "https://w.soundcloud.com/player/api.js";
+    api.onerror = scFail;
+    api.onload = () => {
+      widget = window.SC.Widget(f);
+      const E = window.SC.Widget.Events;
+      widget.bind(E.READY, () => {
+        scReady = true;
+        let tries = 0;
+        const pull = () => widget.getSounds((list) => {
+          sounds = (list || []).filter(Boolean);
+          drawTracks();
+          if (cur < 0 && sounds[0]) npTitle.textContent = sounds[0].title || "Press play";
+          if (sounds.some((x) => !x.title) && ++tries < 12) setTimeout(pull, 1000);
+          if (!sounds.length && tries < 12) setTimeout(pull, 1000);
+        });
+        pull();
+      });
+      widget.bind(E.PLAY, () => {
+        playing = true; wantPlay = false; clearTimeout(stuckT);
+        widget.getCurrentSoundIndex((k) => { cur = k; widget.getCurrentSound((s) => { if (s) { npTitle.textContent = s.title; durMs = s.duration || 0; if (sounds[k]) sounds[k] = s; } drawTracks(); }); });
+        setPlaying(true);
+      });
+      widget.bind(E.PAUSE, () => { playing = false; setPlaying(false); drawTracks(); });
+      widget.bind(E.FINISH, () => { playing = false; });
+      widget.bind(E.PLAY_PROGRESS, (p) => {
+        npFill.style.width = `${(p.relativePosition * 100).toFixed(2)}%`;
+        npBar.setAttribute("aria-valuenow", String(Math.round(p.relativePosition * 100)));
+        npTime.textContent = fmtMs(p.currentPosition);
+      });
+    };
+    document.head.appendChild(api);
+    setTimeout(scFail, 9000);
+  }
+  let stuckT;
+  function request(fn) {
+    if (!widget || !scReady) { wantPlay = true; loadSC(); return; }
+    fn();
+    // Some phones refuse to start audio inside the hidden player: offer the track on SoundCloud instead.
+    clearTimeout(stuckT);
+    stuckT = setTimeout(() => { if (!playing) toast("Tap play again, or open it on SoundCloud"); }, 3500);
+  }
+  function playIndex(k) {
+    Audio.tick(5, 0.4);
+    request(() => { widget.skip(k); widget.play(); });
+  }
+  $("#np-play").addEventListener("click", () => {
+    if (playing) { widget.pause(); return; }
+    request(() => (cur < 0 ? (widget.skip(0), widget.play()) : widget.play()));
+  });
+  $("#np-next").addEventListener("click", () => request(() => widget.next()));
+  $("#np-prev").addEventListener("click", () => request(() => widget.prev()));
+  npBar.addEventListener("click", (e) => {
+    if (!widget || cur < 0) return;
+    const r = npBar.getBoundingClientRect();
+    widget.getDuration((d) => widget.seekTo(((e.clientX - r.left) / r.width) * d));
+  });
+  sleeve.addEventListener("click", () => $("#np-play").click());
+  if (deck) {
+    const near = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { loadSC(); near.disconnect(); } }, { rootMargin: "700px 0px" });
+    near.observe(deck);
+  }
+  function setPlaying(on) {
+    deck.classList.toggle("is-playing", on);
+    sleeve.classList.toggle("is-playing", on);
+    $("#np-play").setAttribute("aria-label", on ? "Pause" : "Play");
+    if (on) Audio.drone(0);
+    beeGo(on ? "needle" : "rest");
+  }
+
+  // The bee: a little flight model. It always flies towards a target; the target
+  // wanders while it buzzes about, then becomes the needle point on the record.
+  const B = { x: 0, y: 0, vx: 0, vy: 0, mode: "rest", t0: 0, raf: 0, face: 1 };
+  function anchor(which) {
+    const a = artist.getBoundingClientRect();
+    if (which === "needle") {
+      const d = $(".disc", sleeve).getBoundingClientRect();
+      const r = d.width / 2, cx = d.left + r, cy = d.top + r;
+      // a groove near the outer edge, on the side of the record that sticks out
+      return { x: cx + r * 0.62 - a.left - 26, y: cy - r * 0.5 - a.top - 30 };
     }
-    Object.keys(frames).forEach((k) => { if (k !== name) { frames[k].remove(); delete frames[k]; } });
-    embed.dataset.player = name;
-    if (sound) Audio.pluck(name === "spotify" ? 5 : 7, 0.6);
+    const c = $(".cover", sleeve).getBoundingClientRect();
+    return { x: c.left - a.left - 14, y: c.top - a.top - 34 };
   }
-  tabs.forEach((t) => t.addEventListener("click", () => showPlayer(t.dataset.player)));
-  if (embed) {
-    const near = new IntersectionObserver((es) => {
-      if (es.some((e) => e.isIntersecting)) { showPlayer("spotify", { sound: false }); near.disconnect(); }
-    }, { rootMargin: "600px 0px" });
-    near.observe(embed);
+  function placeBee() {
+    bee.style.transform = `translate3d(${B.x.toFixed(1)}px, ${B.y.toFixed(1)}px, 0) rotate(${Math.max(-25, Math.min(25, B.vx * 2.2)).toFixed(1)}deg)`;
+    bee.style.setProperty("--face", B.face);
   }
-  sleeve?.addEventListener("click", () => { sleeve.classList.toggle("is-playing"); Audio.word("sound"); });
+  function beeGo(mode) {
+    if (!bee) return;
+    B.mode = mode; B.t0 = performance.now();
+    bee.classList.remove("is-resting", "is-needle");
+    if (reduceMotion) { Object.assign(B, anchor(mode)); placeBee(); bee.classList.add(mode === "needle" ? "is-needle" : "is-resting"); return; }
+    if (Audio.on) Audio.buzz?.(mode === "needle" ? 1.6 : 1);
+    cancelAnimationFrame(B.raf);
+    const roam = mode === "needle" ? 1700 : 1100;
+    const step = (now) => {
+      const t = now - B.t0, a = artist.getBoundingClientRect();
+      let tg;
+      if (t < roam) {
+        // buzz about over the sleeve on a looping path
+        const k = t / 1000;
+        tg = { x: a.width * (0.42 + 0.34 * Math.sin(k * 3.1 + 0.6)), y: a.width * (0.3 + 0.24 * Math.sin(k * 4.3)) };
+      } else tg = anchor(mode);
+      const stiff = t < roam ? 0.012 : 0.03, damp = t < roam ? 0.9 : 0.82;
+      B.vx = (B.vx + (tg.x - B.x) * stiff) * damp + (t < roam ? (Math.random() - 0.5) * 1.4 : 0);
+      B.vy = (B.vy + (tg.y - B.y) * stiff) * damp + (t < roam ? (Math.random() - 0.5) * 1.4 : 0);
+      B.x += B.vx; B.y += B.vy;
+      if (Math.abs(B.vx) > 0.6) B.face = B.vx > 0 ? 1 : -1;
+      const landed = t > roam && Math.hypot(tg.x - B.x, tg.y - B.y) < 1.2 && Math.hypot(B.vx, B.vy) < 0.25;
+      if (landed) {
+        B.x = tg.x; B.y = tg.y; B.vx = B.vy = 0; B.raf = 0;
+        if (mode === "needle") B.face = -1;
+        placeBee(); bee.classList.add(mode === "needle" ? "is-needle" : "is-resting");
+        return;
+      }
+      placeBee();
+      B.raf = requestAnimationFrame(step);
+    };
+    B.raf = requestAnimationFrame(step);
+  }
+  if (bee) {
+    const setRest = () => { if (B.mode === "rest" && !B.raf) { Object.assign(B, anchor("rest")); placeBee(); bee.classList.add("is-resting"); } };
+    requestAnimationFrame(setRest);
+    addEventListener("resize", () => { if (bee.classList.contains("is-resting") || bee.classList.contains("is-needle")) { Object.assign(B, anchor(B.mode)); placeBee(); } });
+    // A visit now and then while the record waits: it buzzes round and settles again.
+    sleeve.addEventListener("pointerenter", () => { if (!playing && bee.classList.contains("is-resting")) beeGo("rest"); });
+  }
 
   /* ------------------------------------------------------------------------
      CONTACT BOX. Sent straight from the page: Web3Forms if a key is set,
