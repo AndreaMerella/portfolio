@@ -366,6 +366,11 @@ em { font-style: normal; color: var(--accent); }
 .bee.is-needle { width: 10px; height: 10px; box-shadow: 0 0 14px 3px color-mix(in srgb, var(--accent) 70%, transparent); animation: needle 0.45s ease-in-out infinite alternate; }
 @keyframes needle { to { box-shadow: 0 0 22px 6px color-mix(in srgb, var(--accent) 45%, transparent); } }
 [data-edition="loud"] .bee { background: var(--acid); }
+/* Night: a black record on a black page needs an edge and a bit of light */
+[data-edition="night"] .disc svg > circle:first-child { stroke: rgba(255, 255, 255, 0.16); stroke-width: 1.2; }
+[data-edition="night"] .disc svg > g { stroke-opacity: 0.11; }
+[data-edition="night"] .disc svg > path { fill-opacity: 0.1; }
+[data-edition="night"] .disc { filter: drop-shadow(0 0 28px rgba(255, 255, 255, 0.05)); }
 .deck { border-radius: 12px; background: var(--panel-2); padding: 18px 18px 8px; }
 [data-edition="loud"] .deck { border: 3px solid #0b0b0b; border-radius: 0; box-shadow: 8px 8px 0 #0b0b0b; }
 .np { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }
