@@ -826,7 +826,7 @@
     Audio.scrubTo(speed, y / maxY);
     clearTimeout(scrubIdle); scrubIdle = setTimeout(() => Audio.scrubTo(0, y / maxY), 90);
     nav.classList.toggle("is-scrolled", y > 40);
-    tc.classList.toggle("is-hidden", y < innerHeight * 0.75);
+    tc.classList.toggle("is-hidden", y < innerHeight * 0.75 || y > maxY - innerHeight * 1.1);
     const frames = Math.floor(y / 4);
     const f = frames % 25, s = Math.floor(frames / 25) % 60, m = Math.floor(frames / 1500) % 60;
     tc.innerHTML = `<b>●</b> TC 00:${pad2(m)}:${pad2(s)}:${pad2(f)}`;
@@ -834,7 +834,8 @@
     for (const sec of sections) if (sec.getBoundingClientRect().top < innerHeight * 0.4) cur = sec.id;
     navLinks.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${cur}`));
   }
-  addEventListener("scroll", onScroll, { passive: true });
+  let scrollQueued = false;
+  addEventListener("scroll", () => { if (scrollQueued) return; scrollQueued = true; requestAnimationFrame(() => { scrollQueued = false; onScroll(); }); }, { passive: true });
   onScroll();
 
   const io = new IntersectionObserver((entries) => {
@@ -889,7 +890,7 @@
       f.addEventListener("load", () => embed.classList.add("is-loaded"), { once: true });
       frames[name] = f; embed.appendChild(f);
     }
-    Object.entries(frames).forEach(([k, f]) => { f.hidden = k !== name; });
+    Object.keys(frames).forEach((k) => { if (k !== name) { frames[k].remove(); delete frames[k]; } });
     embed.dataset.player = name;
     if (sound) Audio.pluck(name === "spotify" ? 5 : 7, 0.6);
   }
