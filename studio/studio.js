@@ -1019,19 +1019,22 @@
       const d = $(".disc", sleeve).getBoundingClientRect();
       const r = d.width / 2, cx = d.left + r, cy = d.top + r;
       // a groove near the outer edge, on the side of the record that sticks out
-      return { x: cx + r * 0.62 - a.left - 26, y: cy - r * 0.5 - a.top - 30 };
+      return { x: cx + r * 0.66 - a.left - 5, y: cy - r * 0.42 - a.top - 5 };
     }
-    const c = $(".cover", sleeve).getBoundingClientRect();
-    return { x: c.left - a.left - 14, y: c.top - a.top - 34 };
+    // rest: the full stop after DRIS
+    const rg = document.createRange(); rg.selectNodeContents($(".dris", sleeve));
+    const t = rg.getBoundingClientRect(), s = t.height * 0.14;
+    bee.style.width = bee.style.height = `${Math.round(s)}px`;
+    return { x: t.right - a.left + s * 0.25, y: t.bottom - a.top - s * 2.1 };
   }
   function placeBee() {
-    bee.style.transform = `translate3d(${B.x.toFixed(1)}px, ${B.y.toFixed(1)}px, 0) rotate(${Math.max(-25, Math.min(25, B.vx * 2.2)).toFixed(1)}deg)`;
-    bee.style.setProperty("--face", B.face);
+    bee.style.transform = `translate3d(${B.x.toFixed(1)}px, ${B.y.toFixed(1)}px, 0) rotate(${(B.vx * 6).toFixed(1)}deg)`;
   }
   function beeGo(mode) {
     if (!bee) return;
     B.mode = mode; B.t0 = performance.now();
-    bee.classList.remove("is-resting", "is-needle");
+    bee.classList.remove("is-resting", "is-needle"); bee.classList.add("is-flying");
+    bee.style.width = bee.style.height = "";
     if (reduceMotion) { Object.assign(B, anchor(mode)); placeBee(); bee.classList.add(mode === "needle" ? "is-needle" : "is-resting"); return; }
     if (Audio.on) Audio.buzz?.(mode === "needle" ? 1.6 : 1);
     cancelAnimationFrame(B.raf);
@@ -1053,7 +1056,7 @@
       if (landed) {
         B.x = tg.x; B.y = tg.y; B.vx = B.vy = 0; B.raf = 0;
         if (mode === "needle") B.face = -1;
-        placeBee(); bee.classList.add(mode === "needle" ? "is-needle" : "is-resting");
+        placeBee(); bee.classList.remove("is-flying"); bee.classList.add(mode === "needle" ? "is-needle" : "is-resting");
         return;
       }
       placeBee();

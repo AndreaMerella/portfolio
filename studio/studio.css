@@ -358,15 +358,14 @@ em { font-style: normal; color: var(--accent); }
 [data-edition="loud"] #listen .cover-wave path { stroke: var(--acid); }
 .player { grid-column: 7 / span 6; }
 .artist { position: relative; }
-/* The bee: buzzes about, then lands on the record and plays it like a needle */
-.bee { position: absolute; left: 0; top: 0; width: 66px; z-index: 3; pointer-events: none; will-change: transform; }
-.bee svg { display: block; width: 100%; overflow: visible; transform: scaleX(var(--face, 1)); transition: transform 0.18s; }
-.bee .wings ellipse { fill: rgba(255, 255, 255, 0.78); stroke: #111; stroke-width: 1.6; transform-box: fill-box; transform-origin: 50% 100%; animation: flap 0.07s linear infinite alternate; }
-.bee .w2 { animation-delay: 0.035s !important; }
-.bee.is-resting .wings ellipse { animation-duration: 1.4s; }
-.bee.is-needle .wings ellipse { animation-duration: 0.5s; }
-@keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(0.25); } }
-[data-edition="loud"] .bee svg ellipse:not(.w1):not(.w2) { fill: var(--acid); }
+/* The dot from the AM. mark: buzzes about, then lands on the record as the needle.
+   At rest it is the full stop after DRIS. */
+.bee { position: absolute; left: 0; top: 0; z-index: 3; width: 0.075em; height: 0.075em; pointer-events: none; will-change: transform; }
+.bee { width: 16px; height: 16px; background: var(--accent); box-shadow: 0 0 0 0 transparent; transition: box-shadow 0.4s, width 0.3s, height 0.3s; }
+.bee.is-flying { box-shadow: 0 0 18px 2px color-mix(in srgb, var(--accent) 60%, transparent); }
+.bee.is-needle { width: 10px; height: 10px; box-shadow: 0 0 14px 3px color-mix(in srgb, var(--accent) 70%, transparent); animation: needle 0.45s ease-in-out infinite alternate; }
+@keyframes needle { to { box-shadow: 0 0 22px 6px color-mix(in srgb, var(--accent) 45%, transparent); } }
+[data-edition="loud"] .bee { background: var(--acid); }
 .deck { border-radius: 12px; background: var(--panel-2); padding: 18px 18px 8px; }
 [data-edition="loud"] .deck { border: 3px solid #0b0b0b; border-radius: 0; box-shadow: 8px 8px 0 #0b0b0b; }
 .np { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr) auto; align-items: center; gap: 8px; }

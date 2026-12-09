@@ -26,7 +26,7 @@
   <script>try { var e = localStorage.getItem("am-edition"); if (e === "day" || e === "night" || e === "loud") document.documentElement.dataset.edition = e; } catch (_) {}</script>
   <link rel="preload" href="studio/fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{if(!sessionStorage.getItem("am-in")&&!/^#./.test(location.hash)&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))document.documentElement.classList.add("gate-on")}catch(e){}</script>
-  <link rel="stylesheet" href="studio/studio.css">
+  <link rel="stylesheet" href="studio/studio.css?v=dot1">
 
   <script type="application/ld+json">
   {
@@ -261,14 +261,7 @@
               <div class="dris">DRIS</div>
             </div>
           </div>
-          <div class="bee" id="bee" aria-hidden="true"><svg viewBox="0 0 64 48">
-              <g class="wings"><ellipse class="w1" cx="26" cy="12" rx="11" ry="7"/><ellipse class="w2" cx="36" cy="11" rx="10" ry="6.5"/></g>
-              <ellipse cx="30" cy="28" rx="17" ry="12" fill="#ffc21a" stroke="#111" stroke-width="2.5"/>
-              <path d="M22 17.5 q-3 10.5 0 21 M30 16 q-3 12 0 24 M38 17.5 q-3 10.5 0 21" stroke="#111" stroke-width="4.5" fill="none"/>
-              <circle cx="49" cy="25" r="8" fill="#111"/><circle cx="51.5" cy="23" r="2" fill="#fff"/>
-              <path d="M52 18 q4-7 8-7 M48 17.5 q1-8 4-10" stroke="#111" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-              <path d="M12.5 28 l-7 1.5 7 2.5" fill="#111"/>
-            </svg></div>
+          <i class="bee" id="bee" aria-hidden="true"></i>
         </div>
 
         <div class="player reveal">
@@ -391,7 +384,7 @@
     </article>
   </div>
 
-  <script src="settings.js"></script>
-  <script src="studio/studio.js" defer></script>
+  <script src="settings.js?v=dot1"></script>
+  <script src="studio/studio.js?v=dot1" defer></script>
 </body>
 </html>
