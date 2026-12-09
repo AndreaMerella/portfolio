@@ -30,7 +30,7 @@
   <script>try { var e = localStorage.getItem("am-edition"); if (e === "day" || e === "night" || e === "loud") document.documentElement.dataset.edition = e; } catch (_) {}</script>
   <link rel="preload" href="studio/fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{if(!sessionStorage.getItem("am-in")&&!/^#./.test(location.hash)&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))document.documentElement.classList.add("gate-on")}catch(e){}</script>
-  <link rel="stylesheet" href="studio/studio.css?v=fade1">
+  <link rel="stylesheet" href="studio/studio.css?v=sc2">
 
   <script type="application/ld+json">
   {
@@ -290,6 +290,7 @@
               <span class="np-time mono" id="np-time">0:00</span>
             </div>
             <div class="np-bar" id="np-bar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i id="np-fill"></i></div>
+            <div class="sc-slot" id="sc-slot"><span class="mono">Tap play here once to start the music</span></div>
             <ol class="tracks" id="tracks"><li class="tracks-ph mono mute">Loading tracks…</li></ol>
           </div>
           <div class="platforms mono">
@@ -400,7 +401,7 @@
     </article>
   </div>
 
-  <script src="settings.js?v=fade1"></script>
-  <script src="studio/studio.js?v=fade1" defer></script>
+  <script src="settings.js?v=sc2"></script>
+  <script src="studio/studio.js?v=sc2" defer></script>
 </body>
 </html>

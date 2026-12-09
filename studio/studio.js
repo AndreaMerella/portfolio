@@ -1025,15 +1025,17 @@
 
   // ---- Source 2: SoundCloud, through a hidden widget
   function scSource() {
-    let widget = null, ready = false, started = false;
+    let widget = null, ready = false, started = false, waiting = false, playingNow = false;
     const src = {
       ready: false,
       load() {
         if (started) return; started = true;
         const f = document.createElement("iframe");
-        f.className = "sc-frame"; f.title = "SoundCloud player"; f.allow = "autoplay"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
-        f.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(SC_USER)}&auto_play=false&visual=false&show_artwork=false&hide_related=true&show_comments=false&show_reposts=false`;
-        document.body.appendChild(f);
+        f.className = "sc-frame"; f.title = "SoundCloud player"; f.allow = "autoplay; encrypted-media";
+        f.src = `https://w.soundcloud.com/player/?url=${encodeURIComponent(SC_USER)}&auto_play=false&visual=false&show_artwork=false&hide_related=true&show_comments=false&show_reposts=false&color=%23111111`;
+        // kept inside the deck, folded away: if a phone refuses to let the page start it,
+        // it unfolds so one tap on SoundCloud's own play button starts it
+        $("#sc-slot").appendChild(f);
         const api = document.createElement("script");
         api.src = "https://w.soundcloud.com/player/api.js";
         api.onerror = () => on.fail();
@@ -1049,18 +1051,34 @@
             });
             pull();
           });
-          widget.bind(E.PLAY, () => widget.getCurrentSoundIndex((k) => { widget.getCurrentSound((s) => { if (s && sounds[k]) sounds[k] = s; on.play(k); }); }));
-          widget.bind(E.PAUSE, () => on.pause());
-          widget.bind(E.PLAY_PROGRESS, (p) => on.progress(p.relativePosition, p.currentPosition));
+          widget.bind(E.PLAY, () => {
+            waiting = false; clearTimeout(stuckT); deck.classList.remove("needs-tap"); if (!switching) widget.setVolume(100);
+            widget.getCurrentSoundIndex((k) => { widget.getCurrentSound((s) => { if (s && sounds[k]) sounds[k] = s; on.play(k); }); });
+          });
+          widget.bind(E.PAUSE, () => { if (!waiting) on.pause(); });
+          widget.bind(E.PLAY_PROGRESS, (p) => { playingNow = true; if (!waiting) on.progress(p.relativePosition, p.currentPosition); });
+          widget.bind(E.PAUSE, () => { playingNow = false; });
         };
         document.head.appendChild(api);
         setTimeout(() => { if (!ready) on.fail(); }, 9000);
       },
-      start(i) { this.k = i; },
+      // inside the tap: ask SoundCloud to start now, silent (most phones allow this from a tap)
+      start(i) {
+        this.k = i; waiting = true;
+        if (!finePointer && widget) { widget.setVolume(0); widget.skip(i); widget.play(); }
+      },
       land() {
-        widget.skip(this.k); widget.play();
+        if (finePointer || !playingNow) { widget.skip(this.k); widget.play(); }
+        else widget.seekTo(0);
+        let v = 0; const st = setInterval(() => { v += 20; widget.setVolume(Math.min(100, v)); if (v >= 100) clearInterval(st); }, 40);
         clearTimeout(stuckT);
-        stuckT = setTimeout(() => { if (!playing) { toast("Your phone blocked the player. Use the SoundCloud button below."); } }, 3500);
+        // refused (iPhone): don't fly off. Unfold SoundCloud's own player for one tap.
+        stuckT = setTimeout(() => {
+          if (playing) return;
+          deck.classList.add("needs-tap");
+          setPlaying(false); beeGo("wander");
+          toast("iPhone needs one tap on the SoundCloud play button");
+        }, 1800);
       },
       pause() {
         if (!widget) return;
