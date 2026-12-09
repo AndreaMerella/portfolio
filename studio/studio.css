@@ -382,15 +382,17 @@ em { font-style: normal; color: var(--accent); }
 .bee .tipglow { fill: var(--accent); opacity: 0; transition: opacity 0.3s; }
 .bee.is-needle svg { animation: none; transform: rotate(24deg) scale(1, 0.78); }
 .bee.is-needle .tip { opacity: 1; }
+.bee.is-needle .bee-b { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 70%, transparent)) drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 35%, transparent)); transition: filter 0.6s; }
 .bee.is-needle .tipglow { opacity: 0.9; animation: spark 0.18s ease-in-out infinite alternate; }
 @keyframes spark { to { opacity: 0.35; } }
 .bee.is-needle .wings path { animation: none; transform: rotate(-58deg) scaleY(0.55); transition: transform 0.4s var(--ease); }
 /* the groove under its nose lights up on the record */
-.disc .groove { fill: none; stroke: var(--accent); stroke-width: 0.9; opacity: 0; transition: opacity 0.6s, r 0.4s linear; filter: drop-shadow(0 0 2px var(--accent)); }
-.sleeve.is-tracking .disc .groove { opacity: 0.85; }
+.disc .groove { fill: none; stroke: color-mix(in srgb, var(--accent) 35%, #fff); stroke-width: 0.5; opacity: 0; transition: opacity 0.8s, r 0.6s var(--ease); filter: drop-shadow(0 0 1.5px color-mix(in srgb, var(--accent) 60%, transparent)); }
+.sleeve.is-tracking .disc .groove { opacity: 0.28; }
 [data-edition="loud"] .bee .shell, [data-edition="loud"] .bee .tail { stroke: #0b0b0b; stroke-width: 1.6; }
-[data-edition="loud"] .bee .band, [data-edition="loud"] .bee .visor, [data-edition="loud"] .bee .led, [data-edition="loud"] .bee .tipglow, [data-edition="loud"] .disc .groove { stroke: var(--acid); fill: var(--acid); }
+[data-edition="loud"] .bee .band, [data-edition="loud"] .bee .visor, [data-edition="loud"] .bee .led, [data-edition="loud"] .bee .tipglow { stroke: var(--acid); fill: var(--acid); }
 [data-edition="loud"] .bee .band, [data-edition="loud"] .disc .groove { fill: none; }
+[data-edition="loud"] .disc .groove { stroke: var(--acid); }
 @media (max-width: 820px) { .bee { width: 40px; } }
 /* The cover runs a VNGRD// shader (one per edition); draw on it with the mouse or a finger */
 .cover-gl { position: absolute !important; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 0.8s; }

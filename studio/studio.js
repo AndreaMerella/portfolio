@@ -960,7 +960,7 @@
       });
       widget.bind(E.PLAY, () => {
         playing = true; wantPlay = false; clearTimeout(stuckT);
-        widget.getCurrentSoundIndex((k) => { cur = k; widget.getCurrentSound((s) => { if (s) { npTitle.textContent = s.title; durMs = s.duration || 0; if (sounds[k]) sounds[k] = s; } drawTracks(); }); });
+        widget.getCurrentSoundIndex((k) => { cur = k; B.track = k; widget.getCurrentSound((s) => { if (s) { npTitle.textContent = s.title; durMs = s.duration || 0; if (sounds[k]) sounds[k] = s; } drawTracks(); }); });
         setPlaying(true);
         if (!B.needle) beeGo("needle"); // started some other way (next track after the last one ended): the bee follows
       });
@@ -980,12 +980,12 @@
   // Every start goes through the bee: it flies to the record, dips onto the groove,
   // and only then does the music start. Changing track: the needle lifts, hops
   // back to the outer groove, drops, and the next track starts.
-  function cue(prep) {
+  function cue(prep, idx) {
     if (!widget || !scReady) { wantPlay = true; loadSC(); return; }
     const wasPlaying = playing;
     switching = true;
     if (wasPlaying) widget.pause();
-    B.prog = 0;
+    B.prog = 0; if (idx != null) B.track = Math.max(0, idx);
     setPlaying(true);
     beeGo("needle", () => {
       switching = false;
@@ -995,13 +995,13 @@
       stuckT = setTimeout(() => { if (!playing) toast("Tap play again, or open it on SoundCloud"); }, 3500);
     }, wasPlaying);
   }
-  function playIndex(k) { Audio.tick(5, 0.4); cue(() => widget.skip(k)); }
+  function playIndex(k) { Audio.tick(5, 0.4); cue(() => widget.skip(k), k); }
   $("#np-play").addEventListener("click", () => {
     if (playing) { widget.pause(); return; }
-    if (cur < 0) cue(() => widget.skip(0)); else cue(() => {});
+    if (cur < 0) cue(() => widget.skip(0), 0); else cue(() => {}, cur);
   });
-  $("#np-next").addEventListener("click", () => cue(() => widget.next()));
-  $("#np-prev").addEventListener("click", () => cue(() => widget.prev()));
+  $("#np-next").addEventListener("click", () => cue(() => widget.next(), Math.min(cur + 1, sounds.length - 1)));
+  $("#np-prev").addEventListener("click", () => cue(() => widget.prev(), Math.max(cur - 1, 0)));
   npBar.addEventListener("click", (e) => {
     if (!widget || cur < 0) return;
     const r = npBar.getBoundingClientRect();
@@ -1024,7 +1024,9 @@
   // song, moving inwards as it plays, like a real tonearm.
   const groove = $("#groove");
   const B = { x: 40, y: 40, vx: 0, vy: 0, mode: "wander", t0: 0, raf: 0, face: 1, landed: false, needle: false, prog: 0, onLand: null, hop: false, seed: Math.random() * 100 };
-  const grooveR = () => 0.93 - 0.42 * Math.min(1, B.prog); // fraction of the record's radius
+  // Like a real record, each song has its own band of grooves: the first at the
+  // edge, the last near the label; the bee tracks across its song's band.
+  const grooveR = () => { const n = Math.max(1, sounds.length || 1); return 0.93 - 0.46 * Math.min(1, ((B.track || 0) + Math.min(1, B.prog)) / n); };
   function needlePoint() {
     const a = artist.getBoundingClientRect(), d = $(".disc", sleeve).getBoundingClientRect();
     const r = d.width / 2, cx = d.left + r, cy = d.top + r, w = bee.offsetWidth, f = grooveR(), ang = -0.42;
