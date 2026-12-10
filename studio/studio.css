@@ -760,52 +760,32 @@ em { font-style: normal; color: var(--accent); }
 [data-edition="loud"] .cbox-tick { border-radius: 0; background: #0b0b0b; color: var(--acid); }
 .timecode { display: none !important; }
 
-/* Letter & word hover: yellow highlight, black-to-white inversion, subtle underline */
-.word,
-.char,
-a:hover,
-button:hover {
-  transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
-}
-.word:hover,
-.char:hover {
-  color: #ffd60a;
-  position: relative;
-}
-.word::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 2px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.22s ease;
-  pointer-events: none;
-}
-.word:hover::after {
-  transform: scaleX(1);
-}
-[data-ink="black"]:hover,
-.ink-black:hover,
-.is-black:hover {
-  color: #ffffff !important;
+/* Mode translation: Day (Sleek bounce & contrast), Night (Tech glow & vibration in Night grade), Loud (Pop) */
+@keyframes night-vibrate {
+  0%, 100% { transform: translate3d(0, calc(var(--ty, 0px) - 2px), 0) rotate(0deg); }
+  25% { transform: translate3d(-1.5px, calc(var(--ty, 0px) - 2px), 0) rotate(-0.6deg); }
+  75% { transform: translate3d(1.5px, calc(var(--ty, 0px) - 2px), 0) rotate(0.6deg); }
 }
 
-/* Mode translation: Day (Sleek), Night (Tech dynamics in Night grade), Loud (Pop) */
-html[data-edition="day"] .word:hover,
-html[data-edition="day"] .char:hover {
+html[data-edition="day"] .word:hover {
+  --ty: -4px;
   color: #eab308;
 }
-html[data-edition="night"] .word:hover,
-html[data-edition="night"] .char:hover {
+html[data-edition="day"] #custom-cursor {
+  border-color: #ffffff;
+  mix-blend-mode: difference;
+}
+
+html[data-edition="night"] .word:hover {
+  animation: night-vibrate 0.14s linear infinite;
   color: #ffbe3b;
   text-shadow: 0 0 10px rgba(255, 159, 28, 0.35);
 }
-html[data-edition="loud"] .word:hover,
-html[data-edition="loud"] .char:hover {
+html[data-edition="night"] .cursor-trail {
+  box-shadow: 0 0 8px rgba(255, 159, 28, 0.28);
+}
+
+html[data-edition="loud"] .word:hover {
   color: #ffd60a;
 }
 html[data-edition="loud"] [data-ink="black"]:hover,
