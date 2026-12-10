@@ -3,17 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Andrea Merella · Creative Studio, Amsterdam</title>
-  <meta name="claude:search" content="A dark, editorial portfolio site for an audio specialist and creative developer. Visitors browse featured projects, filter a project index with hover previews and open full case studies. The hero is a field of signal lines that bends under the cursor and becomes a playable synth when sound is turned on. Studio-style personal website.">
-  <meta name="description" content="Andrea Merella is a creative studio in Amsterdam: websites, apps, branding and sound, from first idea to launch.">
+  <title>Andrea Merella · Audio &amp; Creative Development, Amsterdam</title>
+  <meta name="description" content="Audio and creative development in Amsterdam: web apps, sound design, interactive tools, and custom builds from prototype to launch.">
   <link rel="canonical" href="https://andreamerella.com/">
   <meta name="theme-color" content="#e9e5dc">
   <meta name="color-scheme" content="light dark">
-
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://andreamerella.com/">
-  <meta property="og:title" content="Andrea Merella · Creative Studio, Amsterdam">
-  <meta property="og:description" content="Websites, apps, branding and sound. From first idea to launch.">
+  <meta property="og:title" content="Andrea Merella · Audio &amp; Creative Development, Amsterdam">
+  <meta property="og:description" content="Audio and creative development in Amsterdam: web apps, sound design, interactive tools, and custom builds from prototype to launch.">
   <meta property="og:image" content="https://andreamerella.com/assets/images/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -29,7 +27,6 @@
   <link rel="preload" href="studio/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <script>try { var e = localStorage.getItem("am-edition"); if (e === "day" || e === "night" || e === "loud") document.documentElement.dataset.edition = e; } catch (_) {}</script>
   <link rel="preload" href="studio/fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{if(!sessionStorage.getItem("am-in")&&!/^#./.test(location.hash)&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))document.documentElement.classList.add("gate-on")}catch(e){}</script>
   <link rel="stylesheet" href="studio/studio.css?v=sc2">
 
   <script type="application/ld+json">
@@ -56,13 +53,6 @@
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
-
-  <!-- ============ INTRO GATE: click the AM. mark to go in ============ -->
-  <div class="gate" id="gate">
-    <button class="gate-logo" id="gate-in" aria-label="Enter the site with sound on"><span class="gate-am">AM</span><i class="gate-dot"></i></button>
-    <p class="gate-what mono">Engineering sound &amp; systems · Amsterdam</p>
-    <p class="gate-opts mono"><span class="gate-tip">Press the mark to enter with sound</span><button id="gate-quiet">Enter without sound</button></p>
-  </div>
 
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
@@ -95,9 +85,9 @@
     <section class="hero band wrap" aria-label="Introduction">
       <canvas id="field" aria-hidden="true"></canvas>
 
-      <div class="hero-meta mono fade-in">
+     <div class="hero-meta mono fade-in">
         <p><span class="dot"></span>&nbsp; Open to projects &amp; roles</p>
-        <p class="mute">Creative studio<br>Design · Development · Sound</p>
+        <p class="mute">Audio &amp; creative dev<br>Sound · Web · Tools</p>
         <p class="mute">Amsterdam, NL<br><span id="clock">--:-- CET</span></p>
       </div>
 
@@ -106,8 +96,8 @@
         <span class="ln"><span><button class="word w1" data-word="sound" data-tip="Play me">sound</button> &amp; <span class="nw"><button class="word w2" data-word="systems" data-tip="Switch edition">systems</button>.</span></span></span>
       </h1>
 
-      <div class="hero-foot fade-in">
-        <p class="intro"><strong>Andrea Merella</strong> is a creative studio in Amsterdam. Websites and apps, brand and creative direction, sound design and music, and the workflows that keep teams moving. From first idea to launch, for startups, small businesses and large companies.</p>
+    <div class="hero-foot fade-in">
+        <p class="intro"><strong>Andrea Merella</strong> is an audio and creative development studio in Amsterdam. I build web apps, sound tools, and practical software from scratch—taking ideas from rough prototype to live release.</p>
         <p class="hint mono mute" id="hint">Tap “sound” to turn the sound on</p>
         <p class="scroll mono mute"><a href="#work">Selected work ↓</a></p>
       </div>
@@ -135,12 +125,12 @@
         <span class="aside mono mute">Independent · Amsterdam</span>
       </div>
 
-      <span id="about" class="anchor" aria-hidden="true"></span>
+     <span id="about" class="anchor" aria-hidden="true"></span>
       <div class="about">
-        <p class="statement reveal">A creative lab for <em>sound design, digital products and brands</em>.</p>
+        <p class="statement reveal">Hands-on builds for <em>sound design, web tools and digital products</em>.</p>
         <div class="body reveal">
-          <p>Every project runs end to end, from the first idea to launch, with one person on the sound, the design and the build.</p>
-          <p>For companies, that also means finding the bottlenecks in how work gets done and building the tools that fix them.</p>
+          <p>I handle sound, interface, and code end to end without handing pieces off from first idea to launch.</p>
+          <p>That means standalone apps and audio tools, plus practical tools built around real bottlenecks in how teams work.</p>
         </div>
       </div>
 
@@ -303,7 +293,7 @@
             <div class="mrow">
               <span class="mono faint">Voice</span>
               <h3>Voiceover &amp; acting</h3>
-              <p>Narration, characters and voiceover.</p>
+              <p>Character voices, narration and commercial voiceover.</p>
               <div class="mlinks mono"><button data-contact data-need="Voiceover">Ask about voice work →</button></div>
             </div>
             <div class="mrow">
@@ -348,7 +338,6 @@
     </section>
   </main>
 
-  <div class="timecode mono" id="tc" aria-hidden="true"><b>●</b> TC 00:00:00:00</div>
   <div class="preview" id="preview" aria-hidden="true"></div>
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
@@ -359,8 +348,7 @@
       <button class="cbox-x" data-cbox-close aria-label="Close">✕</button>
       <span class="mono mute">Contact</span>
       <h2 id="cbox-title">Let’s build <em>together</em>.</h2>
-      <p class="cbox-lede">Got a project in mind or just want to connect? Let’s have a chat!</p>
-      <form id="cbox-form" novalidate>
+<p class="cbox-lede">Share a brief, a timeline, or a quick note.</p>      <form id="cbox-form" novalidate>
         <div class="brief-q"><span class="mono">What do you need?</span><div class="chips" data-group="need"></div></div>
         <div class="brief-q"><span class="mono">When?</span><div class="chips" data-group="when"></div></div>
         <label><span class="mono">Name / Company</span><input name="name" autocomplete="name" required></label>
