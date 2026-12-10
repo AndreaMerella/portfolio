@@ -832,12 +832,23 @@ html[data-edition="loud"] .cursor-trail {
 html[data-edition="loud"] .word:hover {
   color: #ffd60a;
 }
-html[data-edition="loud"] .row a:hover,
+@keyframes loudScanSweep {
+  0% { background-position: -140% 0; }
+  100% { background-position: 240% 0; }
+}
 html[data-edition="loud"] .svc:hover,
 html[data-edition="loud"] .mrow:hover,
-html[data-edition="loud"] a:hover,
-html[data-edition="loud"] button:hover {
-  background: rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 0 14px rgba(255, 214, 10, 0.22);
-  transition: background 0.14s ease, box-shadow 0.14s ease;
+html[data-edition="loud"] a:not(.word):hover,
+html[data-edition="loud"] button:not(.word):hover {
+  background-image: linear-gradient(
+    105deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.08) 46%,
+    rgba(255, 214, 10, 0.24) 50%,
+    rgba(255, 255, 255, 0.08) 54%,
+    transparent 64%
+  );
+  background-size: 220% 100%;
+  animation: loudScanSweep 0.85s ease-out;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
 }
