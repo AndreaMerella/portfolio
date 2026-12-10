@@ -401,11 +401,11 @@
 <div class="cursor-trail" id="trail-2" aria-hidden="true" style="width:6px;height:6px;"></div>
 <style>
 @media(hover:none),(pointer:coarse){#custom-cursor,.cursor-trail{display:none!important}}
-#custom-cursor{position:fixed;top:0;left:0;width:28px;height:28px;border-radius:50%;border:1.5px solid #fff;background:transparent;mix-blend-mode:difference;pointer-events:none;user-select:none;z-index:300000;will-change:transform;transform-origin:center;transform:translate3d(-200px,-200px,0)translate(-50%,-50%)scale(1);transition:width .16s ease,height .16s ease,border-radius .22s ease,background .22s ease,border-color .22s ease,opacity .18s ease}
+#custom-cursor{position:fixed;top:0;left:0;width:16px;height:16px;border-radius:50%;border:1.25px solid #fff;background:transparent;mix-blend-mode:difference;pointer-events:none;user-select:none;z-index:300000;will-change:transform;transform-origin:center;transform:translate3d(-200px,-200px,0)translate(-50%,-50%)scale(1);transition:width .16s ease,height .16s ease,border-radius .22s ease,background .22s ease,border-color .22s ease,opacity .18s ease}
 #custom-cursor.hovering{background:rgba(255,255,255,0.14)}
-html[data-edition="loud"] #custom-cursor{border-radius:0;border-width:2px}
+html[data-edition="loud"] #custom-cursor{width:16px;height:16px;border-radius:3px;border-width:1.5px}
 .cursor-trail{position:fixed;top:0;left:0;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;user-select:none;opacity:.28;z-index:299998;will-change:transform;transform:translate3d(-200px,-200px,0)translate(-50%,-50%);transition:border-radius .22s ease,opacity .22s ease}
-html[data-edition="loud"] .cursor-trail{border-radius:0;opacity:.45}
+html[data-edition="loud"] .cursor-trail{border-radius:3px;opacity:.32}
 </style>
 <script>
 (() => {
