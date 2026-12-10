@@ -770,19 +770,23 @@ em { font-style: normal; color: var(--accent); }
 }
 
 html[data-edition="day"] #custom-cursor {
-  width: 18px;
-  height: 18px;
-  border: 1.5px solid #0b0b0b;
-  background: rgba(255, 255, 255, 0.85);
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(11, 11, 11, 0.45);
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(2px);
   mix-blend-mode: normal;
+  transition: width 0.18s ease, height 0.18s ease, background 0.18s ease, border-color 0.18s ease;
 }
 html[data-edition="day"] #custom-cursor.hovering {
-  background: #0b0b0b;
-  border-color: #ffffff;
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(11, 11, 11, 0.7);
 }
 html[data-edition="day"] .word:hover {
-  --ty: -3px;
-  color: #eab308;
+  --ty: -2px;
+  opacity: 0.78;
 }
 
 html[data-edition="night"] #custom-cursor {
