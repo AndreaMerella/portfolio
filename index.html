@@ -52,6 +52,10 @@
   </script>
 </head>
 <body>
+  <div class="gate" id="gate">
+    <button class="gate-logo" id="gate-in" aria-label="Enter site"><span class="gate-am">AM</span><i class="gate-dot"></i></button>
+    <p class="gate-opts mono"><span class="gate-tip">Click to enter</span><button id="gate-quiet">Muted</button></p>
+  </div>
   <div class="grain" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
@@ -391,5 +395,10 @@
 
   <script src="settings.js?v=sc2"></script>
   <script src="studio/studio.js?v=sc2" defer></script>
+<div id="custom-cursor" aria-hidden="true"></div>
+<div class="cursor-trail" id="trail-1" aria-hidden="true" style="width:16px;height:16px;"></div>
+<div class="cursor-trail" id="trail-2" aria-hidden="true" style="width:8px;height:8px;"></div>
+<style>@media(hover:none),(pointer:coarse){#custom-cursor,.cursor-trail{display:none!important}}#custom-cursor{position:fixed;top:0;left:0;width:25px;height:25px;border-radius:50%;background:#fff;mix-blend-mode:exclusion;pointer-events:none;user-select:none;z-index:300000;will-change:transform;transform-origin:center;transform:translate3d(-200px,-200px,0)translate(-50%,-50%)scale(1);transition:width .16s ease,height .16s ease,border-radius .22s ease,background .22s ease,opacity .18s ease}html[data-edition="loud"] #custom-cursor{border-radius:0;background:#fff;mix-blend-mode:difference}.cursor-trail{position:fixed;top:0;left:0;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;user-select:none;opacity:.35;z-index:299998;will-change:transform;transform:translate3d(-200px,-200px,0)translate(-50%,-50%);transition:border-radius .22s ease,opacity .22s ease}html[data-edition="loud"] .cursor-trail{border-radius:0;opacity:.55}</style>
+<script>(()=>{if(!window.matchMedia||!window.matchMedia("(hover: hover) and (pointer: fine)").matches)return;const c=document.getElementById("custom-cursor"),ts=[document.getElementById("trail-1"),document.getElementById("trail-2")].filter(Boolean);if(!c)return;let mX=-200,mY=-200,act=false,tX=[-200,-200],tY=[-200,-200];window.addEventListener("mousemove",e=>{mX=e.clientX;mY=e.clientY;if(!act){act=true;tX[0]=tX[1]=mX;tY[0]=tY[1]=mY}},{passive:true});document.addEventListener("mouseleave",()=>{act=false;mX=-200;mY=-200});const sel="a,button,[role=\"button\"],.card,.work-card,.case-row,.edition,.play-btn,input,textarea,select,label";document.addEventListener("mouseover",e=>{if(e.target&&e.target.closest&&e.target.closest(sel))c.classList.add("hovering")});document.addEventListener("mouseout",e=>{if(e.target&&e.target.closest&&e.target.closest(sel)){const r=e.relatedTarget&&e.relatedTarget.closest?e.relatedTarget.closest(sel):null;if(!r)c.classList.remove("hovering")}});(function tick(){const s=c.classList.contains("hovering")?1.8:1;c.style.transform=`translate3d(${mX}px,${mY}px,0)translate(-50%,-50%)scale(${s})`;if(ts.length>=2){tX[0]+=(mX-tX[0])*0.2;tY[0]+=(mY-tY[0])*0.2;tX[1]+=(tX[0]-tX[1])*0.2;tY[1]+=(tY[0]-tY[1])*0.2;ts[0].style.transform=`translate3d(${tX[0]}px,${tY[0]}px,0)translate(-50%,-50%)`;ts[1].style.transform=`translate3d(${tX[1]}px,${tY[1]}px,0)translate(-50%,-50%)`}requestAnimationFrame(tick)})()})();</script>
 </body>
 </html>
