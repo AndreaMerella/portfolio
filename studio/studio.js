@@ -359,13 +359,13 @@
       const lfo = ctx.createOscillator(); lfoGain = ctx.createGain(); lfo.frequency.value = 0.07;
       lfo.connect(lfoGain).connect(filter.frequency); lfo.start();
       const air = ctx.createBufferSource(); air.buffer = noiseBuffer(); air.loop = true;
-      const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 1350; bp.Q.value = 0.9;
-      const ag = ctx.createGain(); ag.gain.value = 0.0055;
+      const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 3200; bp.Q.value = 0.8;
+      const ag = ctx.createGain(); ag.gain.value = 0.016;
       air.connect(bp).connect(ag).connect(droneBus); air.start();
 
       // Scroll scrub: band-passed noise whose level follows scroll speed, like tape under a playhead.
       const sn = ctx.createBufferSource(); sn.buffer = noiseBuffer(); sn.loop = true;
-      scrubFilter = ctx.createBiquadFilter(); scrubFilter.type = "bandpass"; scrubFilter.Q.value = 2.2; scrubFilter.frequency.value = 900;
+      scrubFilter = ctx.createBiquadFilter(); scrubFilter.type = "bandpass"; scrubFilter.Q.value = 6; scrubFilter.frequency.value = 900;
       scrub = ctx.createGain(); scrub.gain.value = 0;
       sn.connect(scrubFilter).connect(scrub).connect(master); sn.start();
       voice(edition());
@@ -380,7 +380,7 @@
       tremDepth.gain.setTargetAtTime(d.trem ? 0.5 : 0, t, 0.2);
       trem.gain.setTargetAtTime(d.trem ? 0.5 : 1, t, 0.2);
       bounceDepth.gain.setTargetAtTime(d.trem ? 120 : 0, t, 0.2);
-      filter.Q.setTargetAtTime(d.trem ? 4.5 : 3.2, t, 0.2);
+      filter.Q.setTargetAtTime(d.trem ? 9 : 6, t, 0.2);
     }
     function setOn(v) {
       on = v;
@@ -419,7 +419,7 @@
       if (!ready()) return;
       const t = ctx.currentTime, base = DRONE[edition()].cutoff;
       filter.frequency.setTargetAtTime(base * 0.4 + Math.pow(nx, 2) * 2600, t, 0.12);
-      filter.Q.setTargetAtTime(1.8 + (1 - ny) * 4.2, t, 0.2);
+      filter.Q.setTargetAtTime(2 + (1 - ny) * 14, t, 0.2);
     }
     // A note: the main musical gesture (hero clicks, opening a case study, keys).
     function pluck(step, vel = 1) {
@@ -1481,81 +1481,17 @@
   // AM. mark: colour, move and sound, per edition (like the previous site's logo).
   const am = $(".brand .am");
   if (am) {
-    const COLORS = {
-      day: ["var(--accent)", "var(--accent-2)", "#184e77", "#2d6a4f", ""],
-      night: ["var(--accent)", "var(--accent-2)", "#f4a261", "#80ed99", ""],
-      loud: ["var(--pink)", "var(--acid)", "var(--orange)", "#ffffff", "#ffbe0b", ""]
-    };
-    const DOT_PALETTE = [
-      { color: "#ff4d1a", radius: "0%",    rot: "0deg"   },
-      { color: "#ffbe0b", radius: "0%",    rot: "45deg"  },
-      { color: "#06d6a0", radius: "999px", rot: "0deg"   },
-      { color: "#ff006e", radius: "25%",   rot: "135deg" },
-      { color: "#fb8500", radius: "999px", rot: "90deg"  },
-      { color: "#ffffff", radius: "0%",    rot: "225deg" }
-    ];
-    const isBlockedLoudBlue = (v) => {
-      const s = String(v || "").trim().toLowerCase();
-      return s === "#0044ff" || s === "#04f" || s === "var(--blue)" || s === "rgb(0, 68, 255)";
-    };
-    function kickDotToDayPill() {
-      if (reduceMotion) return;
-      const dotEl = $(".brand .am i");
-      const dayEl = $('[data-ed="day"]');
-      if (!dotEl || !dayEl) return;
-      const fromR = dotEl.getBoundingClientRect();
-      const toR = dayEl.getBoundingClientRect();
-      if (!fromR.width || !toR.width) return;
-
-      const sx = fromR.left + fromR.width / 2;
-      const sy = fromR.top + fromR.height / 2;
-      const tx = toR.left + toR.width / 2;
-      const ty = toR.top + toR.height / 2;
-
-      const fly = document.createElement("span");
-      fly.className = "am-kicked-dot";
-      fly.style.left = `${sx}px`;
-      fly.style.top = `${sy}px`;
-      fly.style.background = getComputedStyle(dotEl).backgroundColor || "#ffbe0b";
-      document.body.appendChild(fly);
-
-      const anim = fly.animate([
-        { transform: "translate(-50%, -50%) scale(1)", opacity: 1 },
-        { transform: `translate(${(tx - sx) * 0.52 - 50}%, ${(ty - sy) * 0.52 - 26 - 50}%) scale(1.25)`, opacity: 1, offset: 0.42 },
-        { transform: `translate(${tx - sx - 50}%, ${ty - sy - 50}%) scale(1.12)`, opacity: 1, offset: 0.55 },
-        { transform: `translate(${(tx - sx) * 0.35 - 50}%, ${(ty - sy) * 0.35 - 16 - 50}%) scale(1.04)`, opacity: 1, offset: 0.78 },
-        { transform: "translate(-50%, -50%) scale(1)", opacity: 0.9 }
-      ], {
-        duration: 650,
-        easing: "cubic-bezier(0.22, 1, 0.36, 1)"
-      });
-      const cleanup = () => fly.remove();
-      anim.onfinish = cleanup;
-      setTimeout(cleanup, 750);
-    }
+    const COLORS = { day: ["var(--accent)", "var(--accent-2)", ""], night: ["var(--accent)", "var(--accent-2)", ""], loud: ["var(--pink)", "var(--acid)", "var(--orange)", ""] };
     let ci = 0;
     am.addEventListener("click", (e) => {
       e.preventDefault(); e.stopPropagation();
       const ed = root.dataset.edition;
-      const rawList = COLORS[ed] || COLORS.day;
-      const list = ed === "loud" ? rawList.filter((c) => !isBlockedLoudBlue(c)) : rawList;
-      const idx = ci++;
-      am.style.color = list[idx % list.length];
-
-      const dotEl = $(".brand .am i");
-      if (dotEl) {
-        const dList = ed === "loud" ? DOT_PALETTE.filter((p) => !isBlockedLoudBlue(p.color)) : DOT_PALETTE;
-        const dStep = dList[idx % dList.length];
-        dotEl.style.setProperty("--mark-color", dStep.color);
-        dotEl.style.setProperty("--mark-radius", dStep.radius);
-        dotEl.style.setProperty("--mark-rot", dStep.rot);
-      }
-
+      const list = COLORS[ed] || COLORS.day;
+      am.style.color = list[ci++ % list.length];
       am.classList.remove("is-hit-day", "is-hit-night", "is-hit-loud");
       void am.offsetWidth;
       am.classList.add(`is-hit-${ed}`);
-      if (ed === "loud") kickDotToDayPill();
-      if (!Audio.on) setSound(true); else Audio.word(idx % 2 ? "sound" : "systems");
+      if (!Audio.on) setSound(true); else Audio.word(ci % 2 ? "sound" : "systems");
     });
     am.addEventListener("animationend", () => am.classList.remove("is-hit-day", "is-hit-night", "is-hit-loud"));
   }
