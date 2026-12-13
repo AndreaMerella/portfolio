@@ -9,7 +9,6 @@
   <link rel="canonical" href="https://andreamerella.com/">
   <meta name="theme-color" content="#e9e5dc">
   <meta name="color-scheme" content="light dark">
-
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://andreamerella.com/">
   <meta property="og:title" content="Andrea Merella · Freelance developer &amp; sound designer, Amsterdam">
@@ -89,8 +88,8 @@
       <canvas id="field" aria-hidden="true"></canvas>
 
       <div class="hero-meta mono fade-in">
-        <p><span class="dot"></span>&nbsp; Open to projects &amp; roles</p>
         <p class="mute">Freelance<br>Web apps · Websites · Sound</p>
+        <p aria-hidden="true"></p>
         <p class="mute">Amsterdam, NL<br><span id="clock">--:-- CET</span></p>
       </div>
 
@@ -128,7 +127,7 @@
         <span class="aside mono mute">Freelance · Amsterdam</span>
       </div>
 
-      <span id="about" class="anchor" aria-hidden="true"></span>
+     <span id="about" class="anchor" aria-hidden="true"></span>
       <div class="about">
         <p class="statement reveal">One person on <em>the design, the build and the sound</em>.</p>
         <div class="body reveal">
@@ -302,7 +301,7 @@
             <div class="mrow">
               <span class="mono faint">Voice</span>
               <h3>Voiceover &amp; acting</h3>
-              <p>Narration, characters and voiceover.</p>
+              <p>Character voices, narration and commercial voiceover.</p>
               <div class="mlinks mono"><button data-contact data-need="Voiceover">Ask about voice work →</button></div>
             </div>
             <div class="mrow">
@@ -348,7 +347,6 @@
     </section>
   </main>
 
-  <div class="timecode mono" id="tc" aria-hidden="true"><b>●</b> TC 00:00:00:00</div>
   <div class="preview" id="preview" aria-hidden="true"></div>
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
@@ -403,5 +401,71 @@
 
   <script src="settings.js?v=pos1"></script>
   <script src="studio/studio.js?v=pos1" defer></script>
+<div id="custom-cursor" aria-hidden="true"><span id="loud-sq-mid"></span><span id="loud-sq-inner"></span></div>
+<div class="cursor-trail" id="trail-1" aria-hidden="true" style="width:12px;height:12px;"></div>
+<div class="cursor-trail" id="trail-2" aria-hidden="true" style="width:6px;height:6px;"></div>
+<style>
+@media(hover:none),(pointer:coarse){#custom-cursor,.cursor-trail{display:none!important}}
+#custom-cursor{position:fixed;top:0;left:0;width:16px;height:16px;border-radius:50%;border:1.25px solid #fff;background:transparent;mix-blend-mode:difference;pointer-events:none;user-select:none;z-index:300000;will-change:transform;transform-origin:center;transform:translate3d(-200px,-200px,0)translate(-50%,-50%)scale(1);transition:width .16s ease,height .16s ease,border-radius .22s ease,background .22s ease,border-color .22s ease,opacity .18s ease}
+#custom-cursor.hovering{background:rgba(255,255,255,0.14)}
+html[data-edition="loud"] #custom-cursor{width:16px;height:16px;border-radius:3px;border-width:1.5px}
+.cursor-trail{position:fixed;top:0;left:0;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;user-select:none;opacity:.28;z-index:299998;will-change:transform;transform:translate3d(-200px,-200px,0)translate(-50%,-50%);transition:border-radius .22s ease,opacity .22s ease}
+html[data-edition="loud"] .cursor-trail{border-radius:3px;opacity:.32}
+</style>
+<script>
+(() => {
+  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const c = document.getElementById("custom-cursor");
+  const ts = [document.getElementById("trail-1"), document.getElementById("trail-2")].filter(Boolean);
+  if (!c) return;
+  let mX = -200, mY = -200, act = false;
+  const tX = [-200, -200], tY = [-200, -200];
+  window.addEventListener("mousemove", (e) => {
+    mX = e.clientX;
+    mY = e.clientY;
+    if (!act) {
+      act = true;
+      tX[0] = tX[1] = mX;
+      tY[0] = tY[1] = mY;
+    }
+  }, { passive: true });
+  document.addEventListener("mouseleave", () => {
+    act = false;
+    mX = -200;
+    mY = -200;
+  });
+  const sel = "a,button,[role='button'],.card,.work-card,.case-row,.edition,.play-btn,input,textarea,select,label";
+  document.addEventListener("mouseover", (e) => {
+    if (e.target && e.target.closest && e.target.closest(sel)) c.classList.add("hovering");
+  });
+  document.addEventListener("mouseout", (e) => {
+    if (e.target && e.target.closest && e.target.closest(sel)) {
+      const r = e.relatedTarget && e.relatedTarget.closest ? e.relatedTarget.closest(sel) : null;
+      if (!r) c.classList.remove("hovering");
+    }
+  });
+  const ED_CURSOR = {
+    day:   { l1: 0.34, l2: 0.22, hover: 1.22 },
+    night: { l1: 0.14, l2: 0.08, hover: 1.35 },
+    loud:  { l1: 0.42, l2: 0.26, hover: 1.38 }
+  };
+  function tick() {
+    const ed = document.documentElement.dataset.edition || "day";
+    const cfg = ED_CURSOR[ed] || ED_CURSOR.day;
+    const s = c.classList.contains("hovering") ? cfg.hover : 1;
+    c.style.transform = `translate3d(${mX}px,${mY}px,0)translate(-50%,-50%)scale(${s})`;
+    if (ts.length >= 2) {
+      tX[0] += (mX - tX[0]) * cfg.l1;
+      tY[0] += (mY - tY[0]) * cfg.l1;
+      tX[1] += (tX[0] - tX[1]) * cfg.l2;
+      tY[1] += (tY[0] - tY[1]) * cfg.l2;
+      ts[0].style.transform = `translate3d(${tX[0]}px,${tY[0]}px,0)translate(-50%,-50%)`;
+      ts[1].style.transform = `translate3d(${tX[1]}px,${tY[1]}px,0)translate(-50%,-50%)`;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
 </body>
 </html>
