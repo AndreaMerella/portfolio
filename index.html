@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Andrea Merella · Creative Studio, Amsterdam</title>
-  <meta name="claude:search" content="A dark, editorial portfolio site for an audio specialist and creative developer. Visitors browse featured projects, filter a project index with hover previews and open full case studies. The hero is a field of signal lines that bends under the cursor and becomes a playable synth when sound is turned on. Studio-style personal website.">
-  <meta name="description" content="Andrea Merella is a creative studio in Amsterdam: websites, apps, branding and sound, from first idea to launch.">
+  <title>Andrea Merella · Freelance developer &amp; sound designer, Amsterdam</title>
+  <meta name="claude:search" content="A portfolio for a freelance developer and sound designer. Visitors browse featured projects, filter a project index with hover previews and open project details. The hero is a field of signal lines that bends under the cursor and becomes a playable synth when sound is turned on. Personal website.">
+  <meta name="description" content="I’m Andrea Merella, a freelance developer and sound designer in Amsterdam. I build web apps, websites and interactive sound, from first idea to launch.">
   <link rel="canonical" href="https://andreamerella.com/">
   <meta name="theme-color" content="#e9e5dc">
   <meta name="color-scheme" content="light dark">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://andreamerella.com/">
-  <meta property="og:title" content="Andrea Merella · Creative Studio, Amsterdam">
-  <meta property="og:description" content="Websites, apps, branding and sound. From first idea to launch.">
+  <meta property="og:title" content="Andrea Merella · Freelance developer &amp; sound designer, Amsterdam">
+  <meta property="og:description" content="Web apps, websites and sound. From first idea to launch.">
   <meta property="og:image" content="https://andreamerella.com/assets/images/og-card.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="AM. Andrea Merella, creative studio in Amsterdam. Engineering sound & systems.">
+  <meta property="og:image:alt" content="AM. Andrea Merella, freelance developer and sound designer in Amsterdam. I build web apps, websites &amp; sound.">
   <meta name="twitter:image" content="https://andreamerella.com/assets/images/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@andrea_dris">
@@ -29,8 +29,7 @@
   <link rel="preload" href="studio/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <script>try { var e = localStorage.getItem("am-edition"); if (e === "day" || e === "night" || e === "loud") document.documentElement.dataset.edition = e; } catch (_) {}</script>
   <link rel="preload" href="studio/fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{if(!sessionStorage.getItem("am-in")&&!/^#./.test(location.hash)&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))document.documentElement.classList.add("gate-on")}catch(e){}</script>
-  <link rel="stylesheet" href="studio/studio.css?v=sc2">
+  <link rel="stylesheet" href="studio/studio.css?v=pos1">
 
   <script type="application/ld+json">
   {
@@ -38,7 +37,7 @@
     "@type": "Person",
     "@id": "https://andreamerella.com/#person",
     "name": "Andrea Merella",
-    "jobTitle": "Creative Director & Developer",
+    "jobTitle": "Freelance developer & sound designer",
     "url": "https://andreamerella.com/",
     "address": { "@type": "PostalAddress", "addressLocality": "Amsterdam", "addressCountry": "NL" },
     "knowsAbout": ["Sound design", "Web Audio API", "Creative coding", "WebGL", "Next.js", "React", "TypeScript", "Supabase", "Music production"],
@@ -57,13 +56,6 @@
 <body>
   <div class="grain" aria-hidden="true"></div>
 
-  <!-- ============ INTRO GATE: click the AM. mark to go in ============ -->
-  <div class="gate" id="gate">
-    <button class="gate-logo" id="gate-in" aria-label="Enter the site with sound on"><span class="gate-am">AM</span><i class="gate-dot"></i></button>
-    <p class="gate-what mono">Engineering sound &amp; systems · Amsterdam</p>
-    <p class="gate-opts mono"><span class="gate-tip">Press the mark to enter with sound</span><button id="gate-quiet">Enter without sound</button></p>
-  </div>
-
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <a class="brand" href="#top" aria-label="Andrea Merella, back to top">
@@ -71,7 +63,8 @@
     </a>
     <nav class="nav-links mono" aria-label="Primary">
       <a href="#work">Work</a>
-      <a href="#services">Studio</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
       <a href="#listen">Listen</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -97,17 +90,17 @@
 
       <div class="hero-meta mono fade-in">
         <p><span class="dot"></span>&nbsp; Open to projects &amp; roles</p>
-        <p class="mute">Creative studio<br>Design · Development · Sound</p>
+        <p class="mute">Freelance<br>Web apps · Websites · Sound</p>
         <p class="mute">Amsterdam, NL<br><span id="clock">--:-- CET</span></p>
       </div>
 
       <h1>
-        <span class="ln"><span>Engineering</span></span>
-        <span class="ln"><span><button class="word w1" data-word="sound" data-tip="Play me">sound</button> &amp; <span class="nw"><button class="word w2" data-word="systems" data-tip="Switch edition">systems</button>.</span></span></span>
+        <span class="ln"><span>I build web <span class="nw"><button class="word w2" data-word="systems" data-tip="Switch edition">apps</button>,</span></span></span>
+        <span class="ln"><span>websites &amp; <span class="nw"><button class="word w1" data-word="sound" data-tip="Play me">sound</button>.</span></span></span>
       </h1>
 
       <div class="hero-foot fade-in">
-        <p class="intro"><strong>Andrea Merella</strong> is a creative studio in Amsterdam. Websites and apps, brand and creative direction, sound design and music, and the workflows that keep teams moving. From first idea to launch, for startups, small businesses and large companies.</p>
+        <p class="intro">I’m <strong>Andrea Merella</strong>, a freelance developer and sound designer in Amsterdam. I take an idea to working software fast: products, sites for small businesses, and interactive audio. AI tools speed up the build. The design, the sound and the testing are mine.</p>
         <p class="hint mono mute" id="hint">Tap “sound” to turn the sound on</p>
         <p class="scroll mono mute"><a href="#work">Selected work ↓</a></p>
       </div>
@@ -118,7 +111,7 @@
       <div class="section-head reveal">
         <span class="idx mono mute">01 / Work</span>
         <h2 id="work-title">Selected work</h2>
-        <span class="aside mono mute">Sound · Interactive · Product</span>
+        <span class="aside mono mute">Client work &amp; own products</span>
       </div>
 
       <div class="featured" id="featured"></div>
@@ -130,98 +123,62 @@
     <!-- ============ SERVICES ============ -->
     <section class="section band wrap" id="services" aria-labelledby="svc-title">
       <div class="section-head reveal">
-        <span class="idx mono mute">02 / Studio</span>
-        <h2 id="svc-title">The <em>studio</em></h2>
-        <span class="aside mono mute">Independent · Amsterdam</span>
+        <span class="idx mono mute">02 / Services</span>
+        <h2 id="svc-title">What I <em>do</em></h2>
+        <span class="aside mono mute">Freelance · Amsterdam</span>
       </div>
 
       <span id="about" class="anchor" aria-hidden="true"></span>
       <div class="about">
-        <p class="statement reveal">A creative lab for <em>sound design, digital products and brands</em>.</p>
+        <p class="statement reveal">One person on <em>the design, the build and the sound</em>.</p>
         <div class="body reveal">
-          <p>Every project runs end to end, from the first idea to launch, with one person on the sound, the design and the build.</p>
-          <p>For companies, that also means finding the bottlenecks in how work gets done and building the tools that fix them.</p>
+          <p>You talk directly to the person who does the work. No account managers, no handoffs.</p>
+          <p>I also work with agencies as a freelance creative developer, by the day or by the project.</p>
         </div>
       </div>
 
       <div class="services">
         <article class="svc reveal">
-          <div class="head mono"><span>CH 01</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-          <h3>Sound</h3>
-          <p>Sound for products, brands, screens and records.</p>
+          <div class="head mono"><span>01</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <h3>Websites &amp; web apps</h3>
+          <p>Designed, built and kept running.</p>
+          <ul>
+            <li>Business websites &amp; landing pages <span class="mono">WEB</span></li>
+            <li>Web apps &amp; installable PWAs <span class="mono">APP</span></li>
+            <li>Booking, payments &amp; e-commerce <span class="mono">SHOP</span></li>
+            <li>UX, UI &amp; design systems <span class="mono">UI</span></li>
+            <li>SEO &amp; multilingual sites <span class="mono">SEO</span></li>
+          </ul>
+        </article>
+        <article class="svc reveal">
+          <div class="head mono"><span>02</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <h3>Sound &amp; interactive</h3>
+          <p>Sound and visuals that respond to people.</p>
           <ul>
             <li>Sound design for products &amp; UI <span class="mono">SFX</span></li>
             <li>Sonic identity &amp; audio branding <span class="mono">ID</span></li>
-            <li>Sound for film, video &amp; ads <span class="mono">AD</span></li>
-            <li>Interactive &amp; spatial web audio <span class="mono">3D</span></li>
+            <li>Interactive web audio &amp; WebGL <span class="mono">GL</span></li>
             <li>Music production, mix &amp; master <span class="mono">LP</span></li>
+            <li>Voiceover &amp; narration <span class="mono">VO</span></li>
           </ul>
         </article>
         <article class="svc reveal">
-          <div class="head mono"><span>CH 02</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-          <h3>Brand &amp; creative</h3>
-          <p>Ideas and direction that hold a brand together.</p>
+          <div class="head mono"><span>03</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+          <h3>Automation &amp; AI</h3>
+          <p>Tools that take the repetitive work away.</p>
           <ul>
-            <li>Creative direction <span class="mono">CD</span></li>
-            <li>Brand identity &amp; art direction <span class="mono">BR</span></li>
-            <li>Editorial &amp; magazine <span class="mono">ED</span></li>
-            <li>Campaigns &amp; content <span class="mono">CMP</span></li>
-            <li>Concept development <span class="mono">R&amp;D</span></li>
-          </ul>
-        </article>
-        <article class="svc reveal">
-          <div class="head mono"><span>CH 03</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-          <h3>Web &amp; apps</h3>
-          <p>Websites and apps, designed, built and kept running.</p>
-          <ul>
-            <li>Websites &amp; business sites <span class="mono">WEB</span></li>
-            <li>Full-stack web applications <span class="mono">APP</span></li>
-            <li>Offline-first PWAs <span class="mono">PWA</span></li>
-            <li>UX, UI &amp; design systems <span class="mono">UI</span></li>
-            <li>Booking &amp; e-commerce <span class="mono">SHOP</span></li>
-            <li>SEO &amp; GEO (AI search) <span class="mono">SEO</span></li>
-            <li>Localization &amp; multilingual sites <span class="mono">L10N</span></li>
-          </ul>
-        </article>
-        <article class="svc reveal">
-          <div class="head mono"><span>CH 04</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-          <h3>Interactive</h3>
-          <p>Real-time visuals and tools that run in the browser.</p>
-          <ul>
-            <li>Creative development <span class="mono">GL</span></li>
-            <li>Audio-visual tools &amp; instruments <span class="mono">AV</span></li>
-            <li>Installations &amp; live visuals <span class="mono">RT</span></li>
-            <li>Rapid prototyping <span class="mono">PRO</span></li>
-          </ul>
-        </article>
-        <article class="svc reveal">
-          <div class="head mono"><span>CH 05</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-          <h3>Workflow &amp; automation</h3>
-          <p>Finding the bottlenecks and building what removes them.</p>
-          <ul>
-            <li>Process mapping &amp; audits <span class="mono">MAP</span></li>
             <li>Workflow automation <span class="mono">OPS</span></li>
             <li>Internal tools &amp; dashboards <span class="mono">INT</span></li>
-            <li>AI integration <span class="mono">AI</span></li>
-          </ul>
-        </article>
-        <article class="svc reveal">
-          <div class="head mono"><span>CH 06</span><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
-          <h3>Performance</h3>
-          <p>Voice work, music and live audiovisual sets.</p>
-          <ul>
-            <li>Voiceover &amp; voice acting <span class="mono">VO</span></li>
-            <li>Character &amp; narration <span class="mono">VA</span></li>
-            <li>Releases, edits &amp; remixes <span class="mono">EP</span></li>
-            <li>Live audiovisual sets <span class="mono">AV</span></li>
+            <li>AI features inside your product <span class="mono">AI</span></li>
+            <li>Rapid prototypes <span class="mono">PRO</span></li>
           </ul>
         </article>
       </div>
 
       <div class="facts">
           <div class="fact reveal"><span class="mono mute">Based in</span><div class="v">Amsterdam, NL</div></div>
-          <div class="fact reveal"><span class="mono mute">Disciplines</span><div class="v">Sound · Web · Brand</div></div>
-          <div class="fact reveal"><span class="mono mute">Shipped</span><div class="v"><span id="count">11</span> projects</div></div>
+          <div class="fact reveal"><span class="mono mute">Disciplines</span><div class="v">Web · Apps · Sound</div></div>
+          <div class="fact reveal"><span class="mono mute">Built</span><div class="v"><span id="count">11</span> projects</div></div>
           <div class="fact reveal"><span class="mono mute">Find me</span><div class="v"><a href="https://www.instagram.com/andrea_dris/" target="_blank" rel="noopener">@andrea_dris ↗</a></div></div>
         </div>
 
@@ -234,10 +191,52 @@
     </section>
 
 
+    <!-- ============ PROCESS ============ -->
+    <section class="section band wrap" id="process" aria-labelledby="process-title">
+      <div class="section-head reveal">
+        <span class="idx mono mute">03 / Process</span>
+        <h2 id="process-title">How I <em>work</em></h2>
+        <span class="aside mono mute">From first call to launch</span>
+      </div>
+
+      <ol class="steps">
+        <li class="step reveal">
+          <span class="mono step-n">01</span>
+          <h3>Talk</h3>
+          <p>A free 30-minute call. You tell me what your business does and what you want to build. I ask a lot of questions.</p>
+          <span class="mono step-t">Free · 30 min</span>
+        </li>
+        <li class="step reveal">
+          <span class="mono step-n">02</span>
+          <h3>Prototype</h3>
+          <p>A clickable prototype or storyboard, so you can see and test the idea before committing to the full build. If we go ahead, the fee counts toward the project.</p>
+          <span class="mono step-t">Fixed fee · about a week</span>
+        </li>
+        <li class="step reveal">
+          <span class="mono step-n">03</span>
+          <h3>Quote</h3>
+          <p>Once you like the direction, you get a fixed price, a timeline and a clear list of what’s included. No hourly surprises.</p>
+          <span class="mono step-t">Fixed price · in writing</span>
+        </li>
+        <li class="step reveal">
+          <span class="mono step-n">04</span>
+          <h3>Build</h3>
+          <p>I build in short rounds. Every week you get a live link to check progress and give feedback.</p>
+          <span class="mono step-t">Weekly live link</span>
+        </li>
+        <li class="step reveal">
+          <span class="mono step-n">05</span>
+          <h3>Launch &amp; care</h3>
+          <p>I launch it and hand it over. If you want, I keep it running with a monthly care plan: hosting, fixes and updates.</p>
+          <span class="mono step-t">Monthly · optional</span>
+        </li>
+      </ol>
+    </section>
+
     <!-- ============ LISTEN ============ -->
     <section class="section band wrap" id="listen" aria-labelledby="listen-title">
       <div class="section-head reveal">
-        <span class="idx mono mute">03 / Listen</span>
+        <span class="idx mono mute">04 / Listen</span>
         <h2 id="listen-title">Sound &amp; <em>voice</em></h2>
         <span class="aside mono mute">Records · Sound identity · Voice</span>
       </div>
@@ -319,8 +318,9 @@
 
     <!-- ============ CONTACT ============ -->
     <section class="contact band wrap" id="contact" aria-labelledby="contact-title">
-      <span class="mono mute reveal" style="display:block;margin-bottom:28px">04 / Contact</span>
+      <span class="mono mute reveal" style="display:block;margin-bottom:28px">05 / Contact</span>
       <h2 class="big reveal" id="contact-title">Have a project in mind?<br><em>Let’s make it happen</em>.</h2>
+      <p class="contact-lede reveal">Tell me what you’re building. I’ll reply within two days with questions or a time to talk.</p>
 
       <div class="brief reveal" id="brief">
         <div class="brief-q"><span class="mono mute">What do you need?</span><div class="chips" data-group="need"></div></div>
@@ -342,7 +342,7 @@
 
       <footer class="footer mono">
         <span>© 2026 Andrea Merella</span>
-        <span>Sound · Interactive · Product</span>
+        <span>Web apps · Websites · Sound</span>
         <span><a href="classic/" id="classic-link" title="The previous, more playful portfolio">Playground ↗</a></span>
       </footer>
     </section>
@@ -359,7 +359,7 @@
       <button class="cbox-x" data-cbox-close aria-label="Close">✕</button>
       <span class="mono mute">Contact</span>
       <h2 id="cbox-title">Let’s build <em>together</em>.</h2>
-      <p class="cbox-lede">Got a project in mind or just want to connect? Let’s have a chat!</p>
+      <p class="cbox-lede">Tell me what you’re building. I’ll reply within two days with questions or a time to talk.</p>
       <form id="cbox-form" novalidate>
         <div class="brief-q"><span class="mono">What do you need?</span><div class="chips" data-group="need"></div></div>
         <div class="brief-q"><span class="mono">When?</span><div class="chips" data-group="when"></div></div>
@@ -386,7 +386,7 @@
     </div>
   </div>
 
-  <!-- ============ CASE STUDY ============ -->
+  <!-- ============ PROJECT DETAILS ============ -->
   <div class="cs" id="cs" role="dialog" aria-modal="true" aria-labelledby="cs-title">
     <div class="cs-scrim" data-close></div>
     <article class="cs-panel" id="cs-panel" tabindex="-1">
@@ -394,14 +394,14 @@
         <span class="mono mute" id="cs-count">01 / 11</span>
         <div class="ctl">
           <a class="btn solid mono" id="cs-live" href="#" target="_blank" rel="noopener">Visit live ↗</a>
-          <button class="btn mono" data-close aria-label="Close case study">Close ✕</button>
+          <button class="btn mono" data-close aria-label="Close project">Close ✕</button>
         </div>
       </div>
       <div class="cs-body" id="cs-body"></div>
     </article>
   </div>
 
-  <script src="settings.js?v=sc2"></script>
-  <script src="studio/studio.js?v=sc2" defer></script>
+  <script src="settings.js?v=pos1"></script>
+  <script src="studio/studio.js?v=pos1" defer></script>
 </body>
 </html>

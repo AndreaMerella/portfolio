@@ -1,6 +1,6 @@
 /* ==========================================================================
    Andrea Merella — Studio edition
-   - Project data drives the featured grid, the index and the case studies.
+   - Project data drives the featured grid, the index and the project overlays.
    - Sound is OFF by default. When on, the hero becomes a playable synth and
      the work index becomes an instrument (each row is a note).
    ========================================================================== */
@@ -23,10 +23,25 @@
      ------------------------------------------------------------------------ */
   const PROJECTS = [
     {
+      id: "explorer", title: "Amsterdam Adventure", accent: "#7c5cf6",
+      lede: "The city as a classroom, for kids aged 5 to 14.",
+      short: "Free bilingual app: 50 real-world missions across 7 Amsterdam districts. No account, works offline.",
+      tags: ["app", "sound"], status: "Live", type: "Education · App",
+      role: "Concept, design, sound & development",
+      stack: "PWA · Capacitor (iOS / Android) · Offline-first",
+      url: "https://amsterdamadventure.nl", urlLabel: "amsterdamadventure.nl",
+      media: { kind: "img", src: "media/amsterdam-explorer-cover.webp", alt: "Amsterdam Adventure: Zoë, Paco, Rio and Botu, the app's four explorers" },
+      body: [
+        "A screen-to-street app that pushes kids off the device and into the city: 50 missions across 7 districts, from counting bakfietsen to estimating the height of a crane. A junior mode covers ages 5 to 8, a senior mode brings logic, history and architecture.",
+        "Kids level up across skill trees and keep a photo journal as proof of each mission. Parents get a protected dashboard to add missions and set screen-time reminders. A schools edition maps the missions to the Dutch core curriculum. No account, no tracking, everything stays on the device."
+      ],
+      highlights: ["50 missions · 7 districts · Dutch & English", "Junior and senior modes", "Photo journal & skill trees", "Parent dashboard · schools edition", "No account, no tracking, offline"]
+    },
+    {
       id: "vngrd", title: "VNGRD//", accent: "#b6f23a",
       lede: "A television studio that runs in a browser tab.",
       short: "Live AV studio in the browser: music videos, live subtitles, podcasts, VJ. Plus a magazine.",
-      tags: ["sound", "interactive", "product"], type: "Audiovisual software · Editorial",
+      tags: ["app", "sound"], status: "Live", type: "Audiovisual software · Editorial",
       role: "Concept, sound, design, engineering & editorial",
       stack: "Web Audio · Canvas · WebGL · Three.js · WebRTC · WebMIDI",
       url: "https://vngrd.live", urlLabel: "vngrd.live",
@@ -39,55 +54,10 @@
       highlights: ["Six modes: Interpreter, Music video, Studio, Podcast, VJ, Full studio", "Records 1080p60 while it plays", "Live translated subtitles burned into the picture", "Audio never leaves the machine", "VNGRD// MAG, Issue 01 (EN / IT)"]
     },
     {
-      id: "grappolo", title: "Grappolo", accent: "#4a9df0",
-      lede: "A voice-first attack diary for people living with cluster headache.",
-      short: "Photophobia-safe, voice-first attack diary. Talk, and it fills in the log.",
-      tags: ["product", "sound"], type: "Health tech · PWA",
-      role: "Product design & full-stack development",
-      stack: "Next.js · Whisper · GPT-4o mini · IndexedDB · Recharts",
-      url: "https://www.clusterheadache.nl", urlLabel: "clusterheadache.nl",
-      media: { kind: "img", src: "media/grappolo-cover.webp", alt: "Grappolo app identity" },
-      body: [
-        "During an attack, light hurts and typing is impossible. Grappolo is built for exactly that moment: a dark, photophobia-safe screen you talk to instead of tap. Say what is happening and the app transcribes it and turns it into a structured entry, with an attack timer and oxygen and triptan tracking.",
-        "The diary stays on the device. Over time it draws circadian charts of when attacks hit, and produces a printable consultation report a neurologist can read in minutes. Clinics can get their own branded version, with modules for cluster headache, migraine and chronic urticaria."
-      ],
-      highlights: ["Voice logging in Dutch, English and Italian", "Attack timer, oxygen & triptan tracking", "Circadian pattern charts", "Printable consultation report", "Clinic-branded versions"]
-    },
-    {
-      id: "waxtrace", title: "WAXtrace", accent: "#e8a020",
-      lede: "A crate-digging companion that listens to records with you.",
-      short: "Hold your phone to the speaker: identify the record, save it to your crate.",
-      tags: ["sound", "product"], type: "Music tool · PWA",
-      role: "Concept, audio & development",
-      stack: "Web Audio · Shazam API · Discogs · Cloudflare Workers · PWA",
-      url: "https://waxtrace.nl", urlLabel: "waxtrace.nl",
-      media: { kind: "img", src: "media/waxtrace.svg", alt: "WAXtrace vinyl logo", bg: "#050505" },
-      body: [
-        "Built for DJs and diggers in the record shop. WAXtrace listens for five seconds, identifies the track and pulls the release details from Discogs, then keeps everything in a personal crate that survives between visits.",
-        "When nothing matches, as with white labels and test pressings, it saves a waveform fingerprint to the crate anyway. The audio pipeline records raw PCM and builds the WAV itself, so it works on iPhone too, and the API keys stay behind a small Cloudflare Worker."
-      ],
-      highlights: ["Track recognition from five seconds of audio", "Discogs release details", "Crate with white-label fingerprints", "Works on iOS Safari · installable PWA"]
-    },
-    {
-      id: "dufattur", title: "Du Fattur", accent: "#3b82f6",
-      lede: "Invoicing for European freelancers, correct in any country and language.",
-      short: "Invoices in six languages, VAT checked, paid by QR or Tikkie, e-invoicing ready.",
-      tags: ["product"], type: "SaaS · PWA",
-      role: "Product design & full-stack development",
-      stack: "PWA · Supabase · VIES · UBL / Peppol",
-      url: "https://dufattur.nl", urlLabel: "dufattur.nl",
-      media: { kind: "img", src: "media/dufattur.svg", alt: "Du Fattur app icon and identity", bg: "#0a0a0a" },
-      body: [
-        "Du Fattur handles the business side of freelancing in Europe. Invoices come out in the client’s language (Dutch, English, Italian, German, French or Spanish), the client’s VAT number is checked against the EU VIES register, and reverse charge is applied when it should be.",
-        "Clients pay by EPC QR code or Tikkie link. Expenses, receipts and hours sit next to the invoices, a quarterly overview shows what to file, and invoices can be exported as UBL for Peppol e-invoicing."
-      ],
-      highlights: ["Six invoice languages", "VAT check via EU VIES · reverse charge", "EPC QR & Tikkie payments", "Expenses, receipts & hours", "UBL / Peppol export"]
-    },
-    {
       id: "casanina", title: "Casa Nina", accent: "#b5703a",
       lede: "A direct-booking home for a holiday apartment in Genova.",
       short: "Direct booking for a 5.0★ apartment in Genova: Stripe, synced calendar, smart check-in.",
-      tags: ["web", "product"], type: "Hospitality · Web",
+      tags: ["site", "app"], status: "Client project", type: "Hospitality · Web",
       role: "Design, illustration & development",
       stack: "Next.js · Stripe · iCal · Vikey",
       url: "https://casaninacarignano.com", urlLabel: "casaninacarignano.com",
@@ -99,10 +69,70 @@
       highlights: ["Animated SVG scenes", "Calendar synced with Airbnb (iCal)", "Stripe checkout & promo codes", "Vikey smart check-in"]
     },
     {
+      id: "grappolo", title: "Grappolo", accent: "#4a9df0",
+      lede: "A voice-first attack diary for people living with cluster headache.",
+      short: "Photophobia-safe, voice-first attack diary. Talk, and it fills in the log.",
+      tags: ["app"], status: "Live", type: "Health tech · PWA",
+      role: "Product design & full-stack development",
+      stack: "Next.js · Whisper · GPT-4o mini · IndexedDB · Recharts",
+      url: "https://www.clusterheadache.nl", urlLabel: "clusterheadache.nl",
+      media: { kind: "img", src: "media/grappolo-cover.webp", alt: "Grappolo app identity" },
+      body: [
+        "During an attack, light hurts and typing is impossible. Grappolo is built for exactly that moment: a dark, photophobia-safe screen you talk to instead of tap. Say what is happening and the app transcribes it and turns it into a structured entry, with an attack timer and oxygen and triptan tracking.",
+        "The diary stays on the device. Over time it draws circadian charts of when attacks hit, and produces a printable consultation report a neurologist can read in minutes. Clinics can get their own branded version, with modules for cluster headache, migraine and chronic urticaria."
+      ],
+      highlights: ["Voice logging in Dutch, English and Italian", "Attack timer, oxygen & triptan tracking", "Circadian pattern charts", "Printable consultation report", "Clinic-branded versions"]
+    },
+    {
+      id: "dufattur", title: "Du Fattur", accent: "#3b82f6",
+      lede: "Invoicing for European freelancers, correct in any country and language.",
+      short: "Invoices in six languages, VAT checked, paid by QR or Tikkie, e-invoicing ready.",
+      tags: ["app"], status: "Live", type: "SaaS · PWA",
+      role: "Product design & full-stack development",
+      stack: "PWA · Supabase · VIES · UBL / Peppol",
+      url: "https://dufattur.nl", urlLabel: "dufattur.nl",
+      media: { kind: "img", src: "media/dufattur.svg", alt: "Du Fattur app icon and identity", bg: "#0a0a0a" },
+      body: [
+        "Du Fattur handles the business side of freelancing in Europe. Invoices come out in the client’s language (Dutch, English, Italian, German, French or Spanish), the client’s VAT number is checked against the EU VIES register, and reverse charge is applied when it should be.",
+        "Clients pay by EPC QR code or Tikkie link. Expenses, receipts and hours sit next to the invoices, a quarterly overview shows what to file, and invoices can be exported as UBL for Peppol e-invoicing."
+      ],
+      highlights: ["Six invoice languages", "VAT check via EU VIES · reverse charge", "EPC QR & Tikkie payments", "Expenses, receipts & hours", "UBL / Peppol export"]
+    },
+    {
+      id: "drislab", title: "DRIS_LAB", accent: "#e6e3dc",
+      lede: "A lab for beats, synthesis and generative visuals.",
+      short: "Browser lab: drum machine, acid bass, granular synthesis and audio-reactive visuals.",
+      tags: ["sound"], status: "Experiment", type: "Audio-visual R&D",
+      role: "Sound & creative development",
+      stack: "Web Audio API · WebGL · Canvas",
+      url: "https://andreamerella.github.io/DrisLab/", urlLabel: "Launch lab",
+      media: { kind: "img", src: "media/drislab.webp", alt: "DRIS_LAB" },
+      body: [
+        "DRIS_LAB is a playground in three rooms. Audio Studio has a 16-step drum machine with 909, 808, trap and lo-fi kits plus a bassline sequencer with acid, techno and house presets. Visual Lab is a node canvas for building visuals, and Motion AI runs eight generative modes, from fractal tunnels to plasma and glitch.",
+        "It is where many ideas used in other projects were first prototyped."
+      ],
+      highlights: ["16-step drum machine & bassline sequencer", "Granular synthesis", "Node-based visual lab", "Eight generative visual modes"]
+    },
+    {
+      id: "waxtrace", title: "WAXtrace", accent: "#e8a020",
+      lede: "A crate-digging companion that listens to records with you.",
+      short: "Hold your phone to the speaker: identify the record, save it to your crate.",
+      tags: ["app", "sound"], status: "Live", archive: true, type: "Music tool · PWA",
+      role: "Concept, audio & development",
+      stack: "Web Audio · Shazam API · Discogs · Cloudflare Workers · PWA",
+      url: "https://waxtrace.nl", urlLabel: "waxtrace.nl",
+      media: { kind: "img", src: "media/waxtrace.svg", alt: "WAXtrace vinyl logo", bg: "#050505" },
+      body: [
+        "Built for DJs and diggers in the record shop. WAXtrace listens for five seconds, identifies the track and pulls the release details from Discogs, then keeps everything in a personal crate that survives between visits.",
+        "When nothing matches, as with white labels and test pressings, it saves a waveform fingerprint to the crate anyway. The audio pipeline records raw PCM and builds the WAV itself, so it works on iPhone too, and the API keys stay behind a small Cloudflare Worker."
+      ],
+      highlights: ["Track recognition from five seconds of audio", "Discogs release details", "Crate with white-label fingerprints", "Works on iOS Safari · installable PWA"]
+    },
+    {
       id: "nightmares", title: "I Have Nightmares", accent: "#8b5cf6",
       lede: "Feed your nightmares to the monster.",
       short: "Write a nightmare, feed the monster. AI turns it into an image; the confessions feed is public.",
-      tags: ["interactive", "product"], type: "Experimental app",
+      tags: ["app"], status: "Live", archive: true, type: "Experimental app",
       role: "Concept, design & development",
       stack: "Next.js · Supabase · Claude · Flux · Web Push",
       url: "https://i-do-not-have-dreams-ihave-nightmar.vercel.app/", urlLabel: "Launch app",
@@ -115,40 +145,10 @@
       highlights: ["AI rewrite, image and animation of each entry", "Anonymous public feed", "Push notifications · installable"]
     },
     {
-      id: "explorer", title: "Amsterdam Adventure", accent: "#7c5cf6",
-      lede: "The city as a classroom, for kids aged 5 to 14.",
-      short: "Free bilingual app: 50 real-world missions across 7 Amsterdam districts. No account, works offline.",
-      tags: ["product", "interactive"], type: "Education · App",
-      role: "Concept, design, sound & development",
-      stack: "PWA · Capacitor (iOS / Android) · Offline-first",
-      url: "https://amsterdamadventure.nl", urlLabel: "amsterdamadventure.nl",
-      media: { kind: "img", src: "media/amsterdam-explorer-cover.webp", alt: "Amsterdam Adventure: Zoë, Paco, Rio and Botu, the app's four explorers" },
-      body: [
-        "A screen-to-street app that pushes kids off the device and into the city: 50 missions across 7 districts, from counting bakfietsen to estimating the height of a crane. A junior mode covers ages 5 to 8, a senior mode brings logic, history and architecture.",
-        "Kids level up across skill trees and keep a photo journal as proof of each mission. Parents get a protected dashboard to add missions and set screen-time reminders. A schools edition maps the missions to the Dutch core curriculum. No account, no tracking, everything stays on the device."
-      ],
-      highlights: ["50 missions · 7 districts · Dutch & English", "Junior and senior modes", "Photo journal & skill trees", "Parent dashboard · schools edition", "No account, no tracking, offline"]
-    },
-    {
-      id: "drislab", title: "DRIS_LAB", accent: "#e6e3dc",
-      lede: "A lab for beats, synthesis and generative visuals.",
-      short: "Browser lab: drum machine, acid bass, granular synthesis and audio-reactive visuals.",
-      tags: ["sound", "interactive"], type: "Audio-visual R&D",
-      role: "Sound & creative development",
-      stack: "Web Audio API · WebGL · Canvas",
-      url: "https://andreamerella.github.io/DrisLab/", urlLabel: "Launch lab",
-      media: { kind: "img", src: "media/drislab.webp", alt: "DRIS_LAB" },
-      body: [
-        "DRIS_LAB is a playground in three rooms. Audio Studio has a 16-step drum machine with 909, 808, trap and lo-fi kits plus a bassline sequencer with acid, techno and house presets. Visual Lab is a node canvas for building visuals, and Motion AI runs eight generative modes, from fractal tunnels to plasma and glitch.",
-        "It is where many ideas used in other projects were first prototyped."
-      ],
-      highlights: ["16-step drum machine & bassline sequencer", "Granular synthesis", "Node-based visual lab", "Eight generative visual modes"]
-    },
-    {
       id: "grifone", title: "Grifone Spotter", accent: "#e5002a",
       lede: "A heritage hunt across Genova for Genoa CFC fans.",
       short: "Find, photograph and map every griffin in Genova. Badges, leaderboard, rossoblù.",
-      tags: ["product", "interactive"], type: "Community app · Prototype",
+      tags: ["app"], status: "Prototype", archive: true, type: "Community app",
       role: "Concept, design & development",
       stack: "Leaflet · OpenStreetMap · Geolocation · Photo capture",
       url: "https://andreamerella.github.io/grifone-spotter/", urlLabel: "Launch app",
@@ -163,7 +163,7 @@
       id: "hmu", title: "Heavy Marine Utility", accent: "#e2643a",
       lede: "Workwear from the harbour, designed for a circular economy.",
       short: "Sustainable fashion concept built on circular-economy principles.",
-      tags: ["web"], type: "Brand concept",
+      tags: ["site"], status: "Concept", archive: true, type: "Brand concept",
       role: "Concept, identity & web",
       stack: "Brand identity · Web",
       url: "https://andreamerella.github.io/Heavy-Marine-Utilities/", urlLabel: "View concept",
@@ -177,7 +177,7 @@
       id: "mattie", title: "MATTIE / Web3", accent: "#ec4899",
       lede: "A gallery and shop for digital wearables in the metaverse.",
       short: "Digital wearables and metaverse architecture, born in Voxels.",
-      tags: ["interactive"], type: "Metaverse · Web3",
+      tags: ["sound"], status: "Past project", archive: true, type: "Metaverse · Web3",
       role: "World building & digital design",
       stack: "Voxels · Ethereum · Tezos",
       url: "https://andreamerellaaudio.wixsite.com/driscreativelab/mattie-web3", urlLabel: "View archive",
@@ -188,8 +188,8 @@
       highlights: ["Virtual architecture", "Custom wearables & collectibles", "Multi-chain distribution"]
     }
   ];
-  const FEATURED = ["vngrd", "grappolo", "explorer"];
-  const FILTERS = [["all", "All"], ["sound", "Sound"], ["interactive", "Interactive"], ["product", "Product"], ["web", "Web"]];
+  const FEATURED = ["explorer", "vngrd", "casanina"];
+  const FILTERS = [["all", "All"], ["app", "Web apps"], ["site", "Websites"], ["sound", "Sound & interactive"]];
   const byId = Object.fromEntries(PROJECTS.map((p) => [p.id, p]));
   const pad2 = (n) => String(n).padStart(2, "0");
 
@@ -250,24 +250,35 @@
     const p = byId[id];
     return `<a class="feat reveal" href="#case-${p.id}" data-open="${p.id}">
       <div class="frame">${mediaHTML(p, { autoplay: p.media.kind === "video" })}</div>
-      <span class="cta mono">Case study →</span>
-      <div class="cap"><div><h3>${p.title}</h3><p>${p.lede}</p></div><span class="mono mute">${p.type}</span></div>
+      <span class="cta mono">View project →</span>
+      <div class="cap"><div><h3>${p.title}</h3><p>${p.lede}</p></div><span class="mono mute">${p.status} · ${p.type}</span></div>
     </a>`;
   }).join("");
 
   const indexEl = $("#index");
-  indexEl.innerHTML = PROJECTS.map((p, i) => `
-    <li class="row${FEATURED.includes(p.id) ? " is-feat" : ""}" data-tags="${p.tags.join(" ")}" style="--rowc:${p.accent}; --accent-row:color-mix(in srgb, ${p.accent} 45%, #f6f4ee)">
+  const rowHTML = (p, i) => `
+    <li class="row${FEATURED.includes(p.id) ? " is-feat" : ""}${p.archive ? " is-arch" : ""}" data-tags="${p.tags.join(" ")}" style="--rowc:${p.accent}; --accent-row:color-mix(in srgb, ${p.accent} 45%, #f6f4ee)">
       <a href="#case-${p.id}" data-open="${p.id}" data-i="${i}">
         <span class="n mono">${pad2(i + 1)}</span>
         <h3>${p.title}</h3>
         <span class="thumb">${mediaHTML(p)}</span>
         <span class="desc">${p.short}</span>
-        <span class="tags mono">${p.type}</span>
+        <span class="tags mono">${p.status}<br>${p.type}</span>
         ${fingerprint(p)}
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
-    </li>`).join("");
+    </li>`;
+  // Main projects first, then a folded "Archive & experiments" group.
+  const nArch = PROJECTS.filter((p) => p.archive).length;
+  indexEl.innerHTML = PROJECTS.map((p, i) => p.archive ? "" : rowHTML(p, i)).join("") +
+    `<li class="arch-head"><button class="arch-toggle mono" id="arch-toggle" aria-expanded="false">Archive &amp; experiments <sup>${nArch}</sup><span aria-hidden="true">+</span></button></li>` +
+    PROJECTS.map((p, i) => p.archive ? rowHTML(p, i) : "").join("");
+  $("#arch-toggle").addEventListener("click", (e) => {
+    const open = indexEl.classList.toggle("show-arch");
+    e.currentTarget.setAttribute("aria-expanded", String(open));
+    numberRows();
+    Audio.tick(open ? 7 : 2, 0.5);
+  });
   $("#count").textContent = PROJECTS.length;
   // Number only the rows on show: 01, 02, 03… whatever the filter.
   function numberRows() {
@@ -790,7 +801,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     CASE STUDY OVERLAY (deep-linkable: #case-<id>)
+     PROJECT OVERLAY (deep-linkable: #case-<id>)
      ------------------------------------------------------------------------ */
   const cs = $("#cs"), csPanel = $("#cs-panel"), csBody = $("#cs-body");
   let lastFocus = null;
@@ -806,15 +817,15 @@
       <h2 class="cs-title" id="cs-title">${p.fullTitle || p.title}</h2>
       <p class="cs-lede">${p.lede}</p>
       <div class="cs-meta">
-        <div><span class="mono faint">Role</span><div class="v">${p.role}</div></div>
-        <div><span class="mono faint">Discipline</span><div class="v">${p.tags.map((t) => t[0].toUpperCase() + t.slice(1)).join(", ")}</div></div>
+        <div><span class="mono faint">What I did</span><div class="v">${p.role}</div></div>
+        <div><span class="mono faint">Status</span><div class="v">${p.status}</div></div>
         <div><span class="mono faint">Built with</span><div class="v">${p.stack}</div></div>
-        <div><span class="mono faint">Live</span><div class="v"><a href="${p.url}" target="_blank" rel="noopener">${p.urlLabel} ↗</a></div></div>
+        <div><span class="mono faint">Link</span><div class="v"><a href="${p.url}" target="_blank" rel="noopener">${p.urlLabel} ↗</a></div></div>
       </div>
       <div class="cs-media ${p.media.contain ? "contain" : ""}" style="${p.media.bg ? `background:${p.media.bg}` : ""}">${mediaHTML(p, { autoplay: true })}</div>
       <div class="cs-cols">
         <div class="txt">${p.body.map((b) => `<p>${b}</p>`).join("")}</div>
-        <div class="hl"><span class="mono faint">Highlights</span><ul>${p.highlights.map((h) => `<li>${h}</li>`).join("")}</ul></div>
+        <div class="hl"><span class="mono faint">What it does</span><ul>${p.highlights.map((h) => `<li>${h}</li>`).join("")}</ul></div>
       </div>
       <button class="cs-next" data-next="${next.id}">
         <div><span class="mono faint">Next project</span><div class="t">${next.title}</div></div>
@@ -834,7 +845,7 @@
     cs.classList.remove("is-open");
     document.body.classList.remove("is-locked");
     $$("video", csBody).forEach((v) => v.pause());
-    document.title = "Andrea Merella · Sound & Systems Studio, Amsterdam";
+    document.title = "Andrea Merella · Freelance developer & sound designer, Amsterdam";
     if (push) history.pushState({}, "", "#work");
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
@@ -1380,7 +1391,7 @@
   const cbox = $("#cbox"), cform = $("#cbox-form"), cstatus = $("#cbox-status");
   // Brief: what the visitor needs, picked with chips; shared by the contact section and the box.
   const BRIEF = {
-    need: ["Website", "App", "Brand & creative direction", "Sound design", "Music", "Voiceover", "Workflow automation", "SEO & GEO", "Localization", "Something else"],
+    need: ["Website", "Web app", "Prototype", "Sound design", "Music", "Voiceover", "Automation & AI", "Something else"],
     when: ["As soon as possible", "This month", "Next few months", "Just exploring"]
   };
   const picked = { need: new Set(), when: new Set() };
@@ -1494,32 +1505,6 @@
     am.addEventListener("animationend", () => am.classList.remove("is-hit-day", "is-hit-night", "is-hit-loud"));
   }
 
-  // Intro gate: click the AM. mark, fall into the dot, land on the page.
-  const gate = $("#gate");
-  const ready = () => requestAnimationFrame(() => root.classList.add("is-ready"));
-  if (gate && root.classList.contains("gate-on")) {
-    const dot = $(".gate-dot", gate);
-    let going = false;
-    function enter(withSound) {
-      if (going) return; going = true;
-      try { sessionStorage.setItem("am-in", "1"); } catch (_) {}
-      if (withSound) setSound(true);
-      const r = dot.getBoundingClientRect();
-      const far = Math.hypot(Math.max(r.left, innerWidth - r.left), Math.max(r.top, innerHeight - r.top));
-      gate.style.setProperty("--cx", `${r.left + r.width / 2}px`);
-      gate.style.setProperty("--cy", `${r.top + r.height / 2}px`);
-      gate.style.setProperty("--far", `${Math.ceil(far)}px`);
-      // The page is already there underneath: the dot opens a soft iris onto it.
-      root.classList.remove("gate-on");
-      gate.classList.add("is-through");
-      requestAnimationFrame(() => requestAnimationFrame(() => { gate.classList.add("is-opening"); ready(); }));
-      setTimeout(() => gate.remove(), reduceMotion ? 0 : 1400);
-    }
-    $("#gate-in").addEventListener("click", () => enter(true));
-    $("#gate-quiet").addEventListener("click", () => enter(false));
-    addEventListener("keydown", (e) => { if (e.key === "Escape") enter(false); });
-  } else {
-    gate?.remove();
-    ready();
-  }
+  // No intro gate: land straight on the hero. Sound stays off until asked for.
+  requestAnimationFrame(() => root.classList.add("is-ready"));
 })();
