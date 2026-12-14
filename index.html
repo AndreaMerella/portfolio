@@ -27,7 +27,6 @@
   <link rel="preload" href="studio/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <script>try { var e = localStorage.getItem("am-edition"); if (e === "day" || e === "night" || e === "loud") document.documentElement.dataset.edition = e; } catch (_) {}</script>
   <link rel="preload" href="studio/fonts/bungee.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{if(!sessionStorage.getItem("am-in")&&!/^#./.test(location.hash)&&!/bot|crawl|spider|lighthouse/i.test(navigator.userAgent))document.documentElement.classList.add("gate-on")}catch(e){}</script>
   <link rel="stylesheet" href="studio/studio.css?v=r2">
 
   <script type="application/ld+json">
@@ -53,10 +52,6 @@
   </script>
 </head>
 <body>
-  <div class="gate" id="gate">
-    <button class="gate-logo" id="gate-in" aria-label="Enter site"><span class="gate-am">AM</span><i class="gate-dot"></i></button>
-    <p class="gate-opts mono"><span class="gate-tip">Click to enter</span><button id="gate-quiet">Muted</button></p>
-  </div>
   <div class="grain" aria-hidden="true"></div>
 
   <!-- ============ NAV ============ -->
