@@ -30,7 +30,8 @@
       role: "Concept, sound, design, engineering & editorial",
       stack: "Web Audio · Canvas · WebGL · Three.js · WebRTC · WebMIDI",
       url: "https://vngrd.live", urlLabel: "vngrd.live",
-      media: { kind: "video", src: "media/vngrd-reel.mp4", poster: "media/vngrd-reel-poster.webp" },
+      media: { kind: "video", src: "media/vngrd-ident.mp4", poster: "media/vngrd-ident-poster.webp" },
+      caseMedia: { kind: "video", src: "media/vngrd-reel.mp4", poster: "media/vngrd-reel-poster.webp" },
       body: [
         "VNGRD// LIVE takes sound and turns it into picture, live. Load a track and it shoots the music video in real time. Speak and it subtitles you in another language, burned into the recording. Plug in a controller and it becomes a VJ rig. There is also a studio for making the track and a podcast mode with a remote guest and a live transcript.",
         "Nothing to install, nothing uploaded, no render wait: it records 1080p60 while it plays and the audio never leaves your machine. It behaves like a TV channel rather than a filter app, with a running order and graphics timed to the music. No framework, just the browser’s own media engines driven directly.",
@@ -812,7 +813,7 @@
         <div><span class="mono faint">Built with</span><div class="v">${p.stack}</div></div>
         <div><span class="mono faint">Live</span><div class="v"><a href="${p.url}" target="_blank" rel="noopener">${p.urlLabel} ↗</a></div></div>
       </div>
-      <div class="cs-media ${p.media.contain ? "contain" : ""}" style="${p.media.bg ? `background:${p.media.bg}` : ""}">${mediaHTML(p, { autoplay: true })}</div>
+      <div class="cs-media ${p.media.contain ? "contain" : ""}" style="${p.media.bg ? `background:${p.media.bg}` : ""}">${mediaHTML(p.caseMedia ? { ...p, media: p.caseMedia } : p, { autoplay: true })}</div>
       <div class="cs-cols">
         <div class="txt">${p.body.map((b) => `<p>${b}</p>`).join("")}</div>
         <div class="hl"><span class="mono faint">Highlights</span><ul>${p.highlights.map((h) => `<li>${h}</li>`).join("")}</ul></div>
