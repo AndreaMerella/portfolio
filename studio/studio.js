@@ -30,10 +30,11 @@
       role: "Concept, sound, design, engineering & editorial",
       stack: "Web Audio · Canvas · WebGL · Three.js · WebRTC · WebMIDI",
       url: "https://vngrd.live", urlLabel: "vngrd.live",
-      media: { kind: "video", src: "media/vngrd.mp4", poster: "media/vngrd-poster.webp" },
+      media: { kind: "video", src: "media/vngrd-reel.mp4", poster: "media/vngrd-reel-poster.webp" },
       body: [
         "VNGRD// LIVE takes sound and turns it into picture, live. Load a track and it shoots the music video in real time. Speak and it subtitles you in another language, burned into the recording. Plug in a controller and it becomes a VJ rig. There is also a studio for making the track and a podcast mode with a remote guest and a live transcript.",
         "Nothing to install, nothing uploaded, no render wait: it records 1080p60 while it plays and the audio never leaves your machine. It behaves like a TV channel rather than a filter app, with a running order and graphics timed to the music. No framework, just the browser’s own media engines driven directly.",
+        "The idents in the reel were made with AI video and edited by me. Everything between them is real footage of the app.",
         "VNGRD// MAG is the project’s magazine. Issue 01, “DATA CENTER FM: The Physics of the Hum”, follows how the sound of machines, from factories to AI data centres, gets into music and into us. Read it at <a href=\"https://vngrd.live/mag/\" target=\"_blank\" rel=\"noopener\">vngrd.live/mag</a>."
       ],
       highlights: ["Six modes: Interpreter, Music video, Studio, Podcast, VJ, Full studio", "Records 1080p60 while it plays", "Live translated subtitles burned into the picture", "Audio never leaves the machine", "VNGRD// MAG, Issue 01 (EN / IT)"]
@@ -250,7 +251,7 @@
     const p = byId[id];
     return `<a class="feat reveal" href="#case-${p.id}" data-open="${p.id}">
       <div class="frame">${mediaHTML(p, { autoplay: p.media.kind === "video" })}</div>
-      <span class="cta mono">Case study →</span>
+      <span class="cta mono">See the project →</span>
       <div class="cap"><div><h3>${p.title}</h3><p>${p.lede}</p></div><span class="mono mute">${p.type}</span></div>
     </a>`;
   }).join("");
@@ -279,7 +280,7 @@
   const filtersEl = $("#filters");
   filtersEl.innerHTML = FILTERS.map(([k, label]) => {
     const n = k === "all" ? PROJECTS.length : PROJECTS.filter((p) => p.tags.includes(k)).length;
-    return `<button class="chip" data-filter="${k}" aria-pressed="${k === "all"}">${label}<sup>${n}</sup></button>`;
+    return `<button class="chip" data-filter="${k}" aria-pressed="${k === "all"}">${label}</button>`;
   }).join("");
   filtersEl.addEventListener("click", (e) => {
     const b = e.target.closest("[data-filter]");
@@ -790,7 +791,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     CASE STUDY OVERLAY (deep-linkable: #case-<id>)
+     PROJECT OVERLAY (deep-linkable: #case-<id>)
      ------------------------------------------------------------------------ */
   const cs = $("#cs"), csPanel = $("#cs-panel"), csBody = $("#cs-body");
   let lastFocus = null;
@@ -798,7 +799,7 @@
     const p = byId[id];
     if (!p) return;
     const i = PROJECTS.indexOf(p), next = PROJECTS[(i + 1) % PROJECTS.length];
-    $("#cs-count").textContent = `${pad2(i + 1)} / ${pad2(PROJECTS.length)}`;
+    $("#cs-count").textContent = "";
     const live = $("#cs-live");
     live.href = p.url; live.textContent = `${p.urlLabel} ↗`;
     csBody.innerHTML = `
@@ -818,7 +819,7 @@
       </div>
       <button class="cs-next" data-next="${next.id}">
         <div><span class="mono faint">Next project</span><div class="t">${next.title}</div></div>
-        <span class="mono">${pad2(PROJECTS.indexOf(next) + 1)} →</span>
+        <span class="mono">→</span>
       </button>`;
     if (!cs.classList.contains("is-open")) lastFocus = document.activeElement;
     cs.classList.add("is-open");
@@ -834,7 +835,7 @@
     cs.classList.remove("is-open");
     document.body.classList.remove("is-locked");
     $$("video", csBody).forEach((v) => v.pause());
-    document.title = "Andrea Merella · Sound & Systems Studio, Amsterdam";
+    document.title = "Andrea Merella · Engineering sound & systems";
     if (push) history.pushState({}, "", "#work");
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
