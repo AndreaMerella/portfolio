@@ -127,7 +127,8 @@
       media: { kind: "video", src: "media/amsterdam-adventure.mp4", poster: "media/amsterdam-adventure-poster.webp" },
       body: [
         "A screen-to-street app that pushes kids off the device and into the city: 50 missions across 7 districts, from counting bakfietsen to estimating the height of a crane. A junior mode covers ages 5 to 8, a senior mode brings logic, history and architecture.",
-        "Kids level up across skill trees and keep a photo journal as proof of each mission. Parents get a protected dashboard to add missions and set screen-time reminders. A schools edition maps the missions to the Dutch core curriculum. No account, no tracking, everything stays on the device."
+        "Kids level up across skill trees and keep a photo journal as proof of each mission. Parents get a protected dashboard to add missions and set screen-time reminders. A schools edition maps the missions to the Dutch core curriculum. No account, no tracking, everything stays on the device.",
+        "The trailer was made with AI video, starting from real screenshots of the app."
       ],
       highlights: ["50 missions · 7 districts · Dutch & English", "Junior and senior modes", "Photo journal & skill trees", "Parent dashboard · schools edition", "No account, no tracking, offline"]
     },
