@@ -101,6 +101,23 @@
       highlights: ["Animated SVG scenes", "Calendar synced with Airbnb (iCal)", "Stripe checkout & promo codes", "Vikey smart check-in"]
     },
     {
+      id: "nokt", title: "NOKT", accent: "#f05a1e",
+      lede: "An instrument built from a single sound.",
+      short: "Pick one sound (rain, a choir, a breakbeat, your mic) and it becomes four playable voices, chords and a patch that keeps evolving.",
+      tags: ["sound", "interactive", "product"], type: "Instrument · Audio software",
+      role: "Concept, sound design & development",
+      stack: "Web Audio · AudioWorklet · Live code · PWA · JUCE (plugin)",
+      url: "https://andreamerella.github.io/DrisLab/", urlLabel: "Open NOKT",
+      media: { kind: "img", src: "media/nokt.webp", alt: "NOKT: style bar, sound sources, four macro knobs and the effects patch" },
+      body: [
+        "NOKT takes one sound (rain, surf, an electric piano, a choir, a breakbeat, your own file or your microphone) and carves it into four playable voices. Chords play on top, a patch of effects reshapes it while it plays, and a few lines of live code are the score.",
+        "Pick a style, from ambient and IDM to jungle, breakcore, glitch and vaporwave, and it writes a starting piece you can keep editing. The patch mutates within limits you set, so a loop keeps evolving for hours. Export a seamless WAV loop for any DAW, or play it live with scenes, breaks and the mic.",
+        "It runs in the browser and installs as an app that works offline. A VST3 / AU plugin and desktop version on the same engine is in progress.",
+        "NOKT grew out of DRIS_LAB, my earlier playground for beats and generative visuals."
+      ],
+      highlights: ["One sound becomes four voices", "Seven styles · RANDOM writes a new piece", "Live code: seq(), chords(), radio()", "Seamless WAV loop export · MIDI learn", "Works offline · plugin in progress"]
+    },
+    {
       id: "nightmares", title: "I Have Nightmares", accent: "#8b5cf6",
       lede: "Feed your nightmares to the monster.",
       short: "Write a nightmare, feed the monster. AI turns it into an image; the confessions feed is public.",
@@ -131,21 +148,6 @@
         "The trailer was made with AI video, starting from real screenshots of the app."
       ],
       highlights: ["50 missions · 7 districts · Dutch & English", "Junior and senior modes", "Photo journal & skill trees", "Parent dashboard · schools edition", "No account, no tracking, offline"]
-    },
-    {
-      id: "drislab", title: "DRIS_LAB", accent: "#e6e3dc",
-      lede: "A lab for beats, synthesis and generative visuals.",
-      short: "Browser lab: drum machine, acid bass, granular synthesis and audio-reactive visuals.",
-      tags: ["sound", "interactive"], type: "Audio-visual R&D",
-      role: "Sound & creative development",
-      stack: "Web Audio API · WebGL · Canvas",
-      url: "https://andreamerella.github.io/DrisLab/", urlLabel: "Launch lab",
-      media: { kind: "img", src: "media/drislab.webp", alt: "DRIS_LAB" },
-      body: [
-        "DRIS_LAB is a playground in three rooms. Audio Studio has a 16-step drum machine with 909, 808, trap and lo-fi kits plus a bassline sequencer with acid, techno and house presets. Visual Lab is a node canvas for building visuals, and Motion AI runs eight generative modes, from fractal tunnels to plasma and glitch.",
-        "It is where many ideas used in other projects were first prototyped."
-      ],
-      highlights: ["16-step drum machine & bassline sequencer", "Granular synthesis", "Node-based visual lab", "Eight generative visual modes"]
     },
     {
       id: "grifone", title: "Grifone Spotter", accent: "#e5002a",
