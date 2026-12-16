@@ -59,7 +59,7 @@ Full-stack freelance operating system — proforma invoicing, revenue analytics,
 - Creator: Andrea Merella
 
 ### Allocation Matrix
-A shift board that puts the right people on the right stations, fairly. A lead taps who is in and the crew is dealt onto the stations, fair over the week and the month, moved on at every break, with cover for absences. Four floor types: production floor, warehouse, shop, restaurant. Offline app, no accounts, optional PIN encryption. Andrea built a tool like this for a company running a production floor; references on request.
+A shift board that puts the right people on the right stations, fairly. A lead taps who is in and the crew is dealt onto the stations, fair over the week and the month, moved on at every break, with cover for absences. Set up for a production floor or a warehouse. Offline app, no accounts, optional PIN encryption. This is a demo with sample data; Andrea built the original tool for a company running a production floor. References on request.
 - Type: SoftwareApplication
 - URL: https://allocation-matrix.vercel.app/
 - Creator: Andrea Merella
