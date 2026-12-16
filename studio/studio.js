@@ -56,14 +56,15 @@
       highlights: ["Voice logging in Dutch, English and Italian", "Attack timer, oxygen & triptan tracking", "Circadian pattern charts", "Printable consultation report", "Clinic-branded versions"]
     },
     {
-      id: "nokt", title: "NOKT", accent: "#f05a1e",
+      id: "nokt", title: "NOKT", accent: "#ff4a00",
       lede: "An instrument and plugin built from a single sound.",
       short: "Instrument and plugin: one sound becomes four voices, chords, a living patch and live code. VST3, AU, standalone and browser.",
       tags: ["sound", "interactive", "product"], type: "Instrument & plugin · VST3 / AU",
       role: "Concept, sound design & development",
       stack: "C++17 · JUCE · QuickJS · Web Audio · AudioWorklet · PWA",
       url: "https://andreamerella.github.io/DrisLab/", urlLabel: "Open NOKT",
-      media: { kind: "img", src: "media/nokt.webp", alt: "NOKT: style bar, sound sources, four macro knobs and the effects patch" },
+      media: { kind: "logo", src: "media/nokt-logo.svg", alt: "NOKT" },
+      caseMedia: { kind: "img", src: "media/nokt-plugin.webp", alt: "The NOKT plugin window" },
       body: [
         "NOKT is an instrument and plugin. It takes one sound (rain, surf, an electric piano, a choir, a breakbeat, your own file or your microphone) and carves it into four playable voices. Chords play on top, a patch of effects reshapes it while it plays, and a few lines of live code are the score.",
         "Pick a style, from ambient and IDM to jungle, breakcore, glitch and vaporwave, and it writes a starting piece you can keep editing. The patch mutates within limits you set, so a loop keeps evolving for hours. Export a seamless WAV loop, or play it live with scenes, breaks and the mic.",
