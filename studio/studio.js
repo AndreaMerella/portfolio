@@ -56,6 +56,23 @@
       highlights: ["Voice logging in Dutch, English and Italian", "Attack timer, oxygen & triptan tracking", "Circadian pattern charts", "Printable consultation report", "Clinic-branded versions"]
     },
     {
+      id: "nokt", title: "NOKT", accent: "#f05a1e",
+      lede: "An instrument and plugin built from a single sound.",
+      short: "Instrument and plugin: one sound becomes four voices, chords, a living patch and live code. VST3, AU, standalone and browser.",
+      tags: ["sound", "interactive", "product"], type: "Instrument & plugin · VST3 / AU",
+      role: "Concept, sound design & development",
+      stack: "C++17 · JUCE · QuickJS · Web Audio · AudioWorklet · PWA",
+      url: "https://andreamerella.github.io/DrisLab/", urlLabel: "Open NOKT",
+      media: { kind: "img", src: "media/nokt.webp", alt: "NOKT: style bar, sound sources, four macro knobs and the effects patch" },
+      body: [
+        "NOKT is an instrument and plugin. It takes one sound (rain, surf, an electric piano, a choir, a breakbeat, your own file or your microphone) and carves it into four playable voices. Chords play on top, a patch of effects reshapes it while it plays, and a few lines of live code are the score.",
+        "Pick a style, from ambient and IDM to jungle, breakcore, glitch and vaporwave, and it writes a starting piece you can keep editing. The patch mutates within limits you set, so a loop keeps evolving for hours. Export a seamless WAV loop, or play it live with scenes, breaks and the mic.",
+        "The same engine runs in three places: as a VST3 / AU plugin in your DAW, as a standalone desktop app for macOS, Windows and Linux, and in a browser tab, where it installs and works offline. The plugin follows the DAW’s tempo, its knobs can be automated, MIDI plays it and renders land straight in the project. The sound engine is my own C++, and the plugin runs the web app’s code language, so presets and code work the same everywhere.",
+        "NOKT grew out of DRIS_LAB, my earlier playground for beats and generative visuals."
+      ],
+      highlights: ["VST3 · AU · standalone · browser", "One sound becomes four voices", "Seven styles · RANDOM writes a new piece", "Live code is the score", "Seamless loop export · MIDI · works offline"]
+    },
+    {
       id: "waxtrace", title: "WAXtrace", accent: "#e8a020",
       lede: "A crate-digging companion that listens to records with you.",
       short: "Hold your phone to the speaker: identify the record, save it to your crate.",
@@ -99,23 +116,6 @@
         "Hand-built animated SVG scenes of the Ligurian coast sit on top of a practical booking flow: availability synced with the Airbnb calendar, payment through Stripe, promo codes and smart check-in through Vikey, in Italian and English."
       ],
       highlights: ["Animated SVG scenes", "Calendar synced with Airbnb (iCal)", "Stripe checkout & promo codes", "Vikey smart check-in"]
-    },
-    {
-      id: "nokt", title: "NOKT", accent: "#f05a1e",
-      lede: "An instrument built from a single sound.",
-      short: "Pick one sound (rain, a choir, a breakbeat, your mic) and it becomes four playable voices, chords and a patch that keeps evolving.",
-      tags: ["sound", "interactive", "product"], type: "Instrument · Audio software",
-      role: "Concept, sound design & development",
-      stack: "Web Audio · AudioWorklet · Live code · PWA · JUCE (plugin)",
-      url: "https://andreamerella.github.io/DrisLab/", urlLabel: "Open NOKT",
-      media: { kind: "img", src: "media/nokt.webp", alt: "NOKT: style bar, sound sources, four macro knobs and the effects patch" },
-      body: [
-        "NOKT takes one sound (rain, surf, an electric piano, a choir, a breakbeat, your own file or your microphone) and carves it into four playable voices. Chords play on top, a patch of effects reshapes it while it plays, and a few lines of live code are the score.",
-        "Pick a style, from ambient and IDM to jungle, breakcore, glitch and vaporwave, and it writes a starting piece you can keep editing. The patch mutates within limits you set, so a loop keeps evolving for hours. Export a seamless WAV loop for any DAW, or play it live with scenes, breaks and the mic.",
-        "It runs in the browser and installs as an app that works offline. A VST3 / AU plugin and desktop version on the same engine is in progress.",
-        "NOKT grew out of DRIS_LAB, my earlier playground for beats and generative visuals."
-      ],
-      highlights: ["One sound becomes four voices", "Seven styles · RANDOM writes a new piece", "Live code: seq(), chords(), radio()", "Seamless WAV loop export · MIDI learn", "Works offline · plugin in progress"]
     },
     {
       id: "nightmares", title: "I Have Nightmares", accent: "#8b5cf6",
