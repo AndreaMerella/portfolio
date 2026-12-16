@@ -67,12 +67,13 @@
       caseMedia: { kind: "img", src: "media/nokt-plugin.webp", alt: "The NOKT plugin window" },
       body: [
         "NOKT is an instrument and plugin. It takes one sound (rain, surf, an electric piano, a choir, a breakbeat, your own file or your microphone) and carves it into four playable voices. Chords play on top, a patch of effects reshapes it while it plays, and a few lines of live code are the score.",
-        "Pick a style, from ambient and IDM to jungle, breakcore, glitch and vaporwave, and it writes a starting piece you can keep editing. The patch mutates within limits you set, so a loop keeps evolving for hours. Export a seamless WAV loop, or play it live with scenes, breaks and the mic.",
+        "Pick a style, from ambient and IDM to jungle, breakcore, glitch and vaporwave, and it writes a starting piece you can keep editing. The patch mutates within limits you set, so a loop keeps evolving for hours. Export a seamless WAV loop, or play it live with scenes, breaks and the mic. In the browser, VIDEO records a clip of the code lighting up in time with the music, with the sound, as 9:16 for reels and stories or 16:9 for YouTube, ready to post.",
         "The same engine runs in three places: as a VST3 / AU plugin in your DAW, as a standalone desktop app for macOS, Windows and Linux, and in a browser tab, where it installs and works offline. The plugin follows the DAW’s tempo, its knobs can be automated, MIDI plays it and renders land straight in the project. The sound engine is my own C++, and the plugin runs the web app’s code language, so presets and code work the same everywhere.",
         "Download the plugin and app for <a href=\"https://github.com/AndreaMerella/NOKT/releases/download/app-latest/NOKT-macOS.zip\">macOS</a>, <a href=\"https://github.com/AndreaMerella/NOKT/releases/download/app-latest/NOKT-Windows.zip\">Windows</a> or <a href=\"https://github.com/AndreaMerella/NOKT/releases/download/app-latest/NOKT-Linux.zip\">Linux</a>, or <a href=\"https://andreamerella.github.io/NOKT/\" target=\"_blank\" rel=\"noopener\">open it in the browser</a>.",
         "NOKT grew out of DRIS_LAB, my earlier playground for beats and generative visuals."
       ],
-      highlights: ["VST3 · AU · standalone · browser", "One sound becomes four voices", "Seven styles · RANDOM writes a new piece", "Live code is the score", "Seamless loop export · MIDI · works offline"]
+      highlights: ["VST3 · AU · standalone · browser", "One sound becomes four voices", "Seven styles · RANDOM writes a new piece", "Live code is the score", "Seamless loop export · MIDI · works offline", "Video export for reels · 9:16 or 16:9"],
+      clips: [{ src: "media/nokt-video-export.mp4", poster: "media/nokt-video-export-poster.webp", caption: "A clip made with NOKT’s VIDEO export: the preset LULLABY CORE at 174 BPM, recorded straight from the app." }]
     },
     {
       id: "waxtrace", title: "WAXtrace", accent: "#e8a020",
@@ -823,6 +824,7 @@
         <div class="txt">${p.body.map((b) => `<p>${b}</p>`).join("")}</div>
         <div class="hl"><span class="mono faint">Highlights</span><ul>${p.highlights.map((h) => `<li>${h}</li>`).join("")}</ul></div>
       </div>
+      ${(p.clips || []).map((c) => `<figure class="cs-clip"><div class="cs-media"><video src="${asset(c.src)}" poster="${asset(c.poster)}" muted loop playsinline autoplay preload="auto"></video></div><figcaption class="mono mute">${c.caption}</figcaption></figure>`).join("")}
       <button class="cs-next" data-next="${next.id}">
         <div><span class="mono faint">Next project</span><div class="t">${next.title}</div></div>
         <span class="mono">→</span>
