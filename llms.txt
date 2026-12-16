@@ -1,10 +1,10 @@
 # Andrea Merella — Portfolio
 
-> Audio Specialist and Creative Developer based in Amsterdam, Netherlands.
+> Creative technologist and audio specialist based in Amsterdam, Netherlands.
 
 ## About
 
-Andrea Merella is an audio specialist and creative developer who works at the intersection of sound design, web engineering, and interactive media. Based in Amsterdam, he builds high-voltage digital experiences that combine spatial audio, real-time visuals, and robust web architecture.
+Andrea Merella is a creative technologist and audio specialist who works at the intersection of sound design, web engineering, and interactive media. Based in Amsterdam, he builds high-voltage digital experiences that combine spatial audio, real-time visuals, and robust web architecture.
 
 ## Core Capabilities
 
