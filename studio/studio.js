@@ -82,14 +82,14 @@
       tags: ["product", "web"], type: "Operations software · PWA",
       role: "Product design & development",
       stack: "Vanilla JS · PWA · Offline-first · Web Crypto (AES-GCM) · jsdom test suites",
-      url: "__AM_URL__", urlLabel: "Open the demo",
+      url: "https://allocation-matrix.vercel.app/", urlLabel: "Open the demo",
       media: { kind: "img", src: "media/allocation-matrix.webp", alt: "Allocation Matrix as a restaurant: kitchen, front of house, bar, dish and till" },
       caseMedia: { kind: "img", src: "media/allocation-matrix-floors.webp", alt: "The same board as a production floor, a warehouse, a shop and a restaurant" },
       body: [
         "I designed and built a tool like this for a company running a production floor, where it is used every shift. Allocation Matrix is my generic version of the idea: the same engine runs a production floor, a warehouse, a shop or a restaurant. References on request.",
         "A lead taps who’s in and presses Shuffle. The crew is dealt onto the stations: the most important ones are filled first, nobody repeats yesterday’s job, and the work stays fair over the week and the month. At every break the board moves people on by itself, and if someone leaves mid-shift it finds cover with the fewest moves.",
         "Each kind of floor brings its own stations, break times, colours and daily counts, from units and picks to transactions and covers. There is a week plan, a log with output per person, and a read-only floor view where anyone can find their name.",
-        "It installs as an app, works offline and needs no accounts or server. An optional PIN encrypts everything on the device. Try it as a <a href=\"__AM_URL__?floor=production\" target=\"_blank\" rel=\"noopener\">production floor</a>, <a href=\"__AM_URL__?floor=warehouse\" target=\"_blank\" rel=\"noopener\">warehouse</a>, <a href=\"__AM_URL__?floor=shop\" target=\"_blank\" rel=\"noopener\">shop</a> or <a href=\"__AM_URL__?floor=restaurant\" target=\"_blank\" rel=\"noopener\">restaurant</a>."
+        "It installs as an app, works offline and needs no accounts or server. An optional PIN encrypts everything on the device. Try it as a <a href=\"https://allocation-matrix.vercel.app/?floor=production\" target=\"_blank\" rel=\"noopener\">production floor</a>, <a href=\"https://allocation-matrix.vercel.app/?floor=warehouse\" target=\"_blank\" rel=\"noopener\">warehouse</a>, <a href=\"https://allocation-matrix.vercel.app/?floor=shop\" target=\"_blank\" rel=\"noopener\">shop</a> or <a href=\"https://allocation-matrix.vercel.app/?floor=restaurant\" target=\"_blank\" rel=\"noopener\">restaurant</a>."
       ],
       highlights: ["Fair rotation over 7 and 30 shifts", "Moves people on at every break", "Cover for absences with the fewest moves", "Four floor types: factory, warehouse, shop, restaurant", "Offline app · no accounts · optional PIN encryption"]
     },

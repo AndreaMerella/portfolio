@@ -58,6 +58,12 @@ Full-stack freelance operating system — proforma invoicing, revenue analytics,
 - URL: https://dufattur.nl
 - Creator: Andrea Merella
 
+### Allocation Matrix
+A shift board that puts the right people on the right stations, fairly. A lead taps who is in and the crew is dealt onto the stations, fair over the week and the month, moved on at every break, with cover for absences. Four floor types: production floor, warehouse, shop, restaurant. Offline app, no accounts, optional PIN encryption. Andrea built a tool like this for a company running a production floor; references on request.
+- Type: SoftwareApplication
+- URL: https://allocation-matrix.vercel.app/
+- Creator: Andrea Merella
+
 ### NOKT (formerly DRIS_LAB)
 An instrument and plugin built from a single sound. It carves one source (rain, a choir, a breakbeat, a file or the microphone) into four playable voices, with chords, a self-mutating effects patch and live code. Styles: ambient, IDM, jungle, drill'n'bass, breakcore, glitch, vaporwave. The same engine runs as a VST3 / AU plugin, a standalone desktop app and in the browser.
 - Type: SoftwareApplication
