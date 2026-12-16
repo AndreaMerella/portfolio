@@ -83,8 +83,8 @@
       role: "Product design & development",
       stack: "Vanilla JS · PWA · Offline-first · Web Crypto (AES-GCM) · jsdom test suites",
       url: "https://allocation-matrix.vercel.app/", urlLabel: "Open the demo",
-      media: { kind: "img", src: "media/allocation-matrix.webp", alt: "Allocation Matrix as a restaurant: kitchen, front of house, bar, dish and till" },
-      caseMedia: { kind: "img", src: "media/allocation-matrix-floors.webp", alt: "The same board as a production floor, a warehouse, a shop and a restaurant" },
+      media: { kind: "img", src: "media/allocation-matrix.webp?v=2", alt: "Allocation Matrix as a restaurant: kitchen, front of house, bar, dish and till" },
+      caseMedia: { kind: "img", src: "media/allocation-matrix-floors.webp?v=2", alt: "The same board as a production floor, a warehouse, a shop and a restaurant" },
       body: [
         "I designed and built a tool like this for a company running a production floor, where it is used every shift. Allocation Matrix is my generic version of the idea: the same engine runs a production floor, a warehouse, a shop or a restaurant. References on request.",
         "A lead taps who’s in and presses Shuffle. The crew is dealt onto the stations: the most important ones are filled first, nobody repeats yesterday’s job, and the work stays fair over the week and the month. At every break the board moves people on by itself, and if someone leaves mid-shift it finds cover with the fewest moves.",
