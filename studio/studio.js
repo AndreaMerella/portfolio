@@ -62,13 +62,14 @@
       tags: ["sound", "interactive", "product"], type: "Instrument & plugin · VST3 / AU",
       role: "Concept, sound design & development",
       stack: "C++17 · JUCE · QuickJS · Web Audio · AudioWorklet · PWA",
-      url: "https://andreamerella.github.io/DrisLab/", urlLabel: "Open NOKT",
+      url: "https://andreamerella.github.io/NOKT/", urlLabel: "Open NOKT",
       media: { kind: "logo", src: "media/nokt-logo.svg", alt: "NOKT" },
       caseMedia: { kind: "img", src: "media/nokt-plugin.webp", alt: "The NOKT plugin window" },
       body: [
         "NOKT is an instrument and plugin. It takes one sound (rain, surf, an electric piano, a choir, a breakbeat, your own file or your microphone) and carves it into four playable voices. Chords play on top, a patch of effects reshapes it while it plays, and a few lines of live code are the score.",
         "Pick a style, from ambient and IDM to jungle, breakcore, glitch and vaporwave, and it writes a starting piece you can keep editing. The patch mutates within limits you set, so a loop keeps evolving for hours. Export a seamless WAV loop, or play it live with scenes, breaks and the mic.",
         "The same engine runs in three places: as a VST3 / AU plugin in your DAW, as a standalone desktop app for macOS, Windows and Linux, and in a browser tab, where it installs and works offline. The plugin follows the DAW’s tempo, its knobs can be automated, MIDI plays it and renders land straight in the project. The sound engine is my own C++, and the plugin runs the web app’s code language, so presets and code work the same everywhere.",
+        "Download the plugin and app for <a href=\"https://github.com/AndreaMerella/NOKT/releases/download/app-latest/NOKT-macOS.zip\">macOS</a>, <a href=\"https://github.com/AndreaMerella/NOKT/releases/download/app-latest/NOKT-Windows.zip\">Windows</a> or <a href=\"https://github.com/AndreaMerella/NOKT/releases/download/app-latest/NOKT-Linux.zip\">Linux</a>, or <a href=\"https://andreamerella.github.io/NOKT/\" target=\"_blank\" rel=\"noopener\">open it in the browser</a>.",
         "NOKT grew out of DRIS_LAB, my earlier playground for beats and generative visuals."
       ],
       highlights: ["VST3 · AU · standalone · browser", "One sound becomes four voices", "Seven styles · RANDOM writes a new piece", "Live code is the score", "Seamless loop export · MIDI · works offline"]
