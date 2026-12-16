@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How I work · Andrea Merella</title>
+<style>
+  @font-face { font-family: "Archivo"; src: url("../studio/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+  @font-face { font-family: "Space Mono"; src: url("../studio/fonts/space-mono.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Space Mono"; src: url("../studio/fonts/space-mono-bold.woff2") format("woff2"); font-weight: 700; }
+  @page { size: A4; margin: 0; }
+  :root { --bg:#f4f1ea; --ink:#121211; --accent:#2433ff; --mute:#5d5b56; --line:#d8d3c7; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font-family: "Archivo", Helvetica, Arial, sans-serif; font-size: 9.6pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 17mm 17mm 14mm; position: relative; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; }
+  .page:last-child { page-break-after: auto; }
+  .mono { font-family: "Space Mono", monospace; font-size: 7.4pt; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.5px solid var(--ink); padding-bottom: 3mm; }
+  header b { font-weight: 800; font-size: 11pt; letter-spacing: -.01em; }
+  h1 { font-size: 30pt; line-height: 1.02; font-weight: 800; letter-spacing: -.03em; margin: 9mm 0 3mm; max-width: 150mm; }
+  h1 em { font-style: normal; color: var(--accent); }
+  .lede { font-size: 11pt; line-height: 1.45; max-width: 140mm; margin: 0 0 7mm; }
+  h2 { font-size: 11.5pt; font-weight: 800; letter-spacing: -.01em; margin: 0 0 1.6mm; }
+  .sec { padding: 4.2mm 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 38mm 1fr; gap: 6mm; }
+  .sec .mono { padding-top: 1mm; }
+  .sec p { margin: 0 0 1.8mm; }
+  .sec p:last-child { margin-bottom: 0; }
+  ol, ul { margin: 0; padding-left: 4.5mm; }
+  li { margin-bottom: 1.3mm; }
+  li b { font-weight: 700; }
+  .steps { list-style: none; padding: 0; counter-reset: s; }
+  .steps li { counter-increment: s; padding-left: 8mm; position: relative; }
+  .steps li::before { content: "0" counter(s); position: absolute; left: 0; font-family: "Space Mono", monospace; font-size: 8pt; color: var(--accent); top: .4mm; }
+  .callout { background: var(--ink); color: var(--bg); padding: 4.5mm 5mm; margin: 4mm 0 0; }
+  .callout h2 { color: var(--bg); }
+  .callout .mono { color: #b9e94a; }
+  .callout p { margin: 0; }
+  footer { margin-top: auto; padding-top: 3mm; border-top: 1.5px solid var(--ink); display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<section class="page">
+  <header>
+    <b>Andrea Merella</b>
+    <span class="mono">Design &amp; development studio · Amsterdam</span>
+  </header>
+
+  <h1>How I work, <em>so you know what to expect.</em></h1>
+  <p class="lede">I design and build websites and digital products for organizations that need them to look right, load fast and stay easy to run. One person is responsible from first call to launch, so there are no hand-offs to lose things in.</p>
+
+  <div class="sec">
+    <div class="mono">The process</div>
+    <ol class="steps">
+      <li><b>Discovery call.</b> We talk goals, audience, content, budget and deadline. I send a written summary and scope within two working days.</li>
+      <li><b>Phase 1: identity and home page.</b> Colors, typography and core components, shown through the home page. Fixed price. You approve it before anything else is built.</li>
+      <li><b>Phase 2: the rest of the site.</b> The approved identity is applied to every other template and page. Content is moved over and organized.</li>
+      <li><b>Phase 3: languages, testing and launch.</b> Translations in place, tested on phone, tablet and desktop, then launched with a checklist.</li>
+      <li><b>Handover.</b> A recorded walkthrough and a short guide, so your team can edit the site on its own.</li>
+    </ol>
+  </div>
+
+  <div class="sec">
+    <div class="mono">What is included</div>
+    <div>
+      <p>Each phase is a fixed price with <b>two rounds of revisions</b>. A round means one consolidated list of feedback from you, not a stream of separate messages.</p>
+      <p>Work is built for speed (light pages, optimized images) and for search (clean structure, page titles and descriptions, sitemap, correct language tags). Layouts adapt to mobile, tablet and desktop, and follow common accessibility practice.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="mono">Changes outside scope</div>
+    <div>
+      <p>If something goes beyond what we agreed (new pages, new features, a change after sign-off), I tell you before I start, estimate the hours, and only continue once you confirm. No surprise invoices, and no unpaid scope growth either way.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="mono">Payment</div>
+    <div>
+      <p><b>40%</b> to start, <b>30%</b> when the design is approved, <b>30%</b> at launch. Work begins once the deposit and the signed proposal are in. Each phase is invoiced on completion. Extra work is quoted in hours before it is done.</p>
+    </div>
+  </div>
+
+  <footer class="mono"><span>andreamerella.com</span><span>1 / 2</span></footer>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <header>
+    <b>Andrea Merella</b>
+    <span class="mono">How I work</span>
+  </header>
+
+  <div class="sec" style="border-top:0; padding-top:7mm;">
+    <div class="mono">If you already have a website</div>
+    <div>
+      <p>Replacing a site must not cost you your place in search results. If the current site is established, protecting its visibility is planned and priced as its own step:</p>
+      <ul>
+        <li>Before changing anything, I list every existing page and record how it performs today.</li>
+        <li>Every old address is matched to its new one with a permanent redirect, so visitors and search engines land in the right place.</li>
+        <li>Page titles, descriptions, headings and image text are carried over, and each language is marked correctly.</li>
+        <li>After launch I monitor the site for several weeks and fix anything that slips. Some short-term movement in rankings is normal, and I will tell you what to expect up front.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="mono">After launch</div>
+    <div>
+      <p>The site is yours. Recommended is managed hosting, which takes care of updates, backups and security scanning, set up in your name.</p>
+      <p><b>Optional care plan:</b> a monthly bundle of hours for content changes, small tweaks and routine checks. Requests come in by email, answered within two working days. New pages, redesigns and new features are quoted separately.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="mono">Ownership and licensing</div>
+    <div>
+      <p>Everything I deliver becomes yours once the final invoice is paid. I use properly licensed fonts, images and plugins, and I list third-party components and their licenses in the handover. If anything I delivered turns out to infringe, I fix it at my cost.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="mono">AI in my workflow</div>
+    <div>
+      <p>I use AI tools to draft, prototype and check my work. This keeps costs reasonable and turnaround short. Every design decision, every piece of delivered code and all content is reviewed by me, and I only hand over what I can stand behind.</p>
+      <p>I do not use AI to create logos or to depict real people or communities. Translations are reviewed by native speakers. Your private data is never pasted into AI tools.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="mono">What I need from you</div>
+    <div>
+      <ul>
+        <li>A single contact who gathers feedback and has the authority to approve.</li>
+        <li>Access to the current site, hosting and domain (granted by you, revoked at any time).</li>
+        <li>Brand files, text and photos you have rights to use, or a plan for who writes them.</li>
+        <li>Feedback in consolidated rounds, within the timeline we agree.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="mono">Next step</span>
+    <h2>Book a 30-minute call</h2>
+    <p>Send me the address of your current site, a rough page count, your budget range and your target date. I will reply with a short scope and a fixed price for Phase 1.</p>
+  </div>
+
+  <footer class="mono"><span>hello@andreamerella.com · andreamerella.com</span><span>2 / 2</span></footer>
+</section>
+
+</body>
+</html>
