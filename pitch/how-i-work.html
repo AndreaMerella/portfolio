@@ -8,20 +8,23 @@
   @font-face { font-family: "Space Mono"; src: url("../studio/fonts/space-mono.woff2") format("woff2"); font-weight: 400; }
   @font-face { font-family: "Space Mono"; src: url("../studio/fonts/space-mono-bold.woff2") format("woff2"); font-weight: 700; }
   @page { size: A4; margin: 0; }
-  :root { --bg:#f4f1ea; --ink:#121211; --accent:#2433ff; --mute:#5d5b56; --line:#d8d3c7; }
+  :root { --bg:#f4f4f0; --ink:#121211; --accent:#0044ff; --mute:#5d5b56; --line:#d8d3c7; }
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); }
-  body { font-family: "Archivo", Helvetica, Arial, sans-serif; font-size: 9.4pt; line-height: 1.45; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .page { width: 210mm; height: 297mm; padding: 17mm 17mm 14mm; position: relative; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; }
+  body { font-family: "Archivo", Helvetica, Arial, sans-serif; font-size: 9.1pt; line-height: 1.42; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 14mm 17mm 12mm; position: relative; page-break-after: always; overflow: hidden; display: flex; flex-direction: column; }
   .page:last-child { page-break-after: auto; }
   .mono { font-family: "Space Mono", monospace; font-size: 7.4pt; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
   header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 1.5px solid var(--ink); padding-bottom: 3mm; }
+  .brand { display:flex; align-items:center; gap:2.5mm; }
+  .brand img { height: 9mm; width: 9mm; }
+  header { align-items: center; }
   header b { font-weight: 800; font-size: 11pt; letter-spacing: -.01em; }
-  h1 { font-size: 30pt; line-height: 1.02; font-weight: 800; letter-spacing: -.03em; margin: 9mm 0 3mm; max-width: 150mm; }
+  h1 { font-size: 30pt; line-height: 1.02; font-weight: 800; letter-spacing: -.03em; margin: 6mm 0 2.5mm; max-width: 150mm; }
   h1 em { font-style: normal; color: var(--accent); }
-  .lede { font-size: 11pt; line-height: 1.45; max-width: 140mm; margin: 0 0 7mm; }
+  .lede { font-size: 11pt; line-height: 1.45; max-width: 140mm; margin: 0 0 4mm; }
   h2 { font-size: 11.5pt; font-weight: 800; letter-spacing: -.01em; margin: 0 0 1.6mm; }
-  .sec { padding: 3.3mm 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 38mm 1fr; gap: 6mm; }
+  .sec { padding: 2.7mm 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 38mm 1fr; gap: 6mm; }
   .sec .mono { padding-top: 1mm; }
   .sec p { margin: 0 0 1.8mm; }
   .sec p:last-child { margin-bottom: 0; }
@@ -43,7 +46,7 @@
 <!-- PAGE 1 -->
 <section class="page">
   <header>
-    <b>Andrea Merella</b>
+    <span class="brand"><img src="am-mark.png" alt="AM"><b>Andrea Merella</b></span>
     <span class="mono">Creative technology studio · Amsterdam</span>
   </header>
 
@@ -55,8 +58,8 @@
     <ol class="steps">
       <li><b>Discovery call.</b> We talk goals, audience, content, budget and deadline. I send a written summary and scope within two working days.</li>
       <li><b>Phase 1: identity and home page.</b> Colors, typography and core components, shown through the home page. Fixed price. You approve it before anything else is built.</li>
-      <li><b>Phase 2: the rest of the site.</b> The approved identity is applied to every other template and page. Content is moved over and organized.</li>
-      <li><b>Phase 3: languages, testing and launch.</b> Translations in place, tested on phone, tablet and desktop, then launched with a checklist.</li>
+      <li><b>Phase 2: the rest of the site.</b> The approved identity is applied to the agreed page types, pages and language versions specified in your proposal. Content is moved over and organized.</li>
+      <li><b>Phase 3: languages, testing and launch.</b> Reviewed translations in place, tested on a staging copy across phone, tablet and desktop, then launched once sign-off and final payment are complete.</li>
       <li><b>Handover.</b> A recorded walkthrough and a short guide, so your team can edit the site on its own.</li>
     </ol>
   </div>
@@ -64,8 +67,8 @@
   <div class="sec">
     <div class="mono">What is included</div>
     <div>
-      <p>Each phase is a fixed price with <b>two rounds of revisions</b>. A round means one consolidated list of feedback from you, not a stream of separate messages.</p>
-      <p>Every site is tested before launch, and any defect found in the first <b>30 days</b> is fixed at no charge. No website is ever completely free of issues, so the aim is to catch them early and fix them fast.</p>
+      <p>Each phase is a fixed price with <b>two rounds of revisions</b> for the page types, pages and languages defined in your proposal. A round means one consolidated list of feedback from you, not a stream of separate messages.</p>
+      <p>For <b>30 days</b> after launch, I fix defects in the delivered work that cause it to behave differently from the agreed specification, at no additional charge. New features, content changes, third-party service issues and problems outside the agreed scope are handled separately.</p>
       <p>Work is built for speed (light pages, optimized images) and for search (clean structure, page titles and descriptions, sitemap, correct language tags). Layouts adapt to mobile, tablet and desktop, and follow common accessibility practice.</p>
     </div>
   </div>
@@ -73,14 +76,14 @@
   <div class="sec">
     <div class="mono">Changes outside scope</div>
     <div>
-      <p>If something goes beyond what we agreed (new pages, new features, a change after sign-off), I tell you before I start, estimate the hours, and only continue once you confirm. No surprise invoices, and no unpaid scope growth either way.</p>
+      <p>If something goes beyond what we agreed (new pages, new features, a change after sign-off), I tell you before I start, estimate the hours at the hourly rate stated in your proposal, and only continue once you confirm. No surprise invoices, and no unpaid scope growth either way.</p>
     </div>
   </div>
 
   <div class="sec">
     <div class="mono">Payment</div>
     <div>
-      <p><b>40%</b> to start, <b>30%</b> when the design is approved, <b>30%</b> at launch. Work begins once the deposit and the signed proposal are in. Each phase is invoiced on completion. Extra work is quoted in hours before it is done.</p>
+      <p><b>40%</b> deposit to start, <b>30%</b> when the Phase 1 design is approved, <b>30%</b> prior to launch (upon Phase 3 sign-off). The percentages apply to the total of the signed proposal, or to Phase 1 alone if only Phase 1 is signed. Work begins once the deposit and signed proposal are in. Invoices are due within 14 days. Extra work is billed at the hourly rate stated in your proposal and confirmed before it is done. Quoted prices exclude VAT (BTW) where applicable.</p>
     </div>
   </div>
 
@@ -90,19 +93,18 @@
 <!-- PAGE 2 -->
 <section class="page">
   <header>
-    <b>Andrea Merella</b>
+    <span class="brand"><img src="am-mark.png" alt="AM"><b>Andrea Merella</b></span>
     <span class="mono">How I work</span>
   </header>
 
   <div class="sec" style="border-top:0; padding-top:7mm;">
     <div class="mono">If you already have a website</div>
     <div>
-      <p>Replacing a site must not cost you your place in search results. If the current site is established, protecting its visibility is planned and priced as its own step:</p>
+      <p>A website migration needs careful planning to protect existing content and search visibility:</p>
       <ul>
-        <li>Before changing anything, I list every existing page and record how it performs today.</li>
-        <li>Every old address is matched to its new one with a permanent redirect, so visitors and search engines land in the right place.</li>
+        <li>Before migration, I review the current site's pages, URL structure and relevant SEO information available to me, and use this review to plan content migration and URL redirects.</li>
         <li>Page titles, descriptions, headings and image text are carried over, and each language is marked correctly.</li>
-        <li>After launch I monitor the site for several weeks and fix anything that slips. Some short-term movement in rankings is normal, and I will tell you what to expect up front.</li>
+        <li>After launch, I check for broken links, redirect issues and other problems, and monitor available search and analytics data where access is provided. Search rankings and traffic can still fluctuate after a migration.</li>
       </ul>
     </div>
   </div>
@@ -118,7 +120,7 @@
   <div class="sec">
     <div class="mono">Ownership and licensing</div>
     <div>
-      <p>Everything I deliver becomes yours once the final invoice is paid. I use properly licensed fonts, images and plugins, and I list third-party components and their licenses in the handover. If anything I delivered turns out to infringe, I fix it at my cost.</p>
+      <p>Everything I deliver becomes yours once the final invoice is paid. I use third-party assets and software under their applicable licences and document relevant components in the handover. If an issue arises with a component I selected or supplied, I'll work with you to identify an appropriate solution.</p>
     </div>
   </div>
 
@@ -126,7 +128,7 @@
     <div class="mono">AI in my workflow</div>
     <div>
       <p>I use AI tools throughout my work: to explore design variations, write and test code, and check results. This keeps costs reasonable and turnaround short. I direct the work and I am responsible for what I deliver. Everything is tested on a staging copy before it goes live.</p>
-      <p>I work from your existing logo and brand assets. I do not generate logos, or images of real people or communities, with AI. Translations are checked by a native speaker of each language before launch (yours or one we agree on).</p>
+      <p>I work from your existing logo and brand assets. I do not generate logos, or images of real people or communities, with AI. Translations must be reviewed by a fluent or native speaker before launch. The client can provide reviewers, or we can agree on external review and its cost as part of the project scope.</p>
       <p>Passwords are never shared with AI tools. Content that is already public on your site may be processed with them. Private data, such as donor or beneficiary information, stays out of it.</p>
     </div>
   </div>
@@ -138,7 +140,7 @@
         <li>A single contact who gathers feedback and has the authority to approve.</li>
         <li>Access to the current site, hosting and domain through a separate account with limited permissions, which you create and can revoke at any time. I never need your main passwords.</li>
         <li>Brand files, text and photos you have rights to use, or a plan for who writes them.</li>
-        <li>Feedback in consolidated rounds, within the timeline we agree.</li>
+        <li>Feedback in consolidated rounds, within the timeline we agree. If feedback or content pauses for more than 14 days, we re-book the next available production slot.</li>
       </ul>
     </div>
   </div>
@@ -146,7 +148,7 @@
   <div class="callout">
     <span class="mono">Next step</span>
     <h2>Book a 30-minute call</h2>
-    <p>Send me the address of your current site, a rough page count, your budget range and your target date. I will reply with a short scope and a fixed price for Phase 1.</p>
+    <p>Email hello@andreamerella.com with the address of your current site, a rough page count, your budget range and your target date. I will reply with a short scope and a fixed price for Phase 1.</p>
   </div>
 
   <footer class="mono"><span>hello@andreamerella.com · andreamerella.com</span><span>2 / 2</span></footer>
