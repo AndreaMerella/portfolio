@@ -25,7 +25,7 @@
     {
       id: "vngrd", title: "VNGRD//", accent: "#b6f23a",
       lede: "A television studio that runs in a browser tab.",
-      short: "Live AV studio in the browser: music videos, live subtitles, podcasts, VJ. Plus a magazine.",
+      short: "Live AV studio in the browser: music videos, live subtitles, podcasts, VJ, your own TV channel. Plus a magazine.",
       tags: ["sound", "interactive", "product"], type: "Audiovisual software · Editorial",
       role: "Concept, sound, design, engineering & editorial",
       stack: "Web Audio · Canvas · WebGL · Three.js · WebRTC · WebMIDI",
@@ -34,11 +34,23 @@
       caseMedia: { kind: "video", src: "media/vngrd-reel.mp4", poster: "media/vngrd-reel-poster.webp" },
       body: [
         "VNGRD// LIVE takes sound and turns it into picture, live. Load a track and it shoots the music video in real time. Speak and it subtitles you in another language, burned into the recording. Plug in a controller and it becomes a VJ rig. There is also a studio for making the track and a podcast mode with a remote guest and a live transcript.",
+        "And there is VNGRD// TV: drop in your videos, press one button, and it programmes a whole day of television, with idents, name cards, trailers and a Top 10. Put it full screen and you have a channel.",
         "Nothing to install, nothing uploaded, no render wait: it records 1080p60 while it plays and the audio never leaves your machine. It behaves like a TV channel rather than a filter app, with a running order and graphics timed to the music. No framework, just the browser’s own media engines driven directly.",
         "The idents in the reel were made with AI video and edited by me. Everything between them is real footage of the app.",
         "VNGRD// MAG is the project’s magazine. Issue 01, “DATA CENTER FM: The Physics of the Hum”, follows how the sound of machines, from factories to AI data centres, gets into music and into us. Read it at <a href=\"https://vngrd.live/mag/\" target=\"_blank\" rel=\"noopener\">vngrd.live/mag</a>."
       ],
-      highlights: ["Six modes: Interpreter, Music video, Studio, Podcast, VJ, Full studio", "Records 1080p60 while it plays", "Live translated subtitles burned into the picture", "Audio never leaves the machine", "VNGRD// MAG, Issue 01 (EN / IT)"]
+      highlights: ["Seven modes: TV, Interpreter, Music video, Studio, Podcast, VJ, Full studio", "Records 1080p60 while it plays", "Live translated subtitles burned into the picture", "Audio never leaves the machine", "VNGRD// MAG, Issue 01 (EN / IT)"],
+      filmsTitle: "One film per mode",
+      filmsNote: "Tap to play, with sound. The music is synthesised, the voice-over and the faces are AI, and some scenes are staged.",
+      films: [
+        { src: "media/vngrd-film-main.mp4", poster: "media/vngrd-film-main-poster.webp", name: "The whole studio", time: "1:15" },
+        { src: "media/vngrd-film-tv.mp4", poster: "media/vngrd-film-tv-poster.webp", name: "TV", time: "0:46" },
+        { src: "media/vngrd-film-soundlab.mp4", poster: "media/vngrd-film-soundlab-poster.webp", name: "Sound Lab", time: "0:34" },
+        { src: "media/vngrd-film-director.mp4", poster: "media/vngrd-film-director-poster.webp", name: "Director", time: "0:29" },
+        { src: "media/vngrd-film-vj.mp4", poster: "media/vngrd-film-vj-poster.webp", name: "VJ", time: "0:30" },
+        { src: "media/vngrd-film-podcast.mp4", poster: "media/vngrd-film-podcast-poster.webp", name: "Podcast", time: "0:30" },
+        { src: "media/vngrd-film-interpreter.mp4", poster: "media/vngrd-film-interpreter-poster.webp", name: "Interpreter", time: "0:26" }
+      ]
     },
     {
       id: "grappolo", title: "Grappolo", accent: "#4a9df0",
@@ -842,11 +854,13 @@
         <div class="txt">${p.body.map((b) => `<p>${b}</p>`).join("")}</div>
         <div class="hl"><span class="mono faint">Highlights</span><ul>${p.highlights.map((h) => `<li>${h}</li>`).join("")}</ul></div>
       </div>
+      ${p.films ? filmsHTML(p) : ""}
       ${(p.clips || []).map((c) => `<figure class="cs-clip"><div class="cs-media"><video src="${asset(c.src)}" poster="${asset(c.poster)}" muted loop playsinline autoplay preload="auto"></video></div><figcaption class="mono mute">${c.caption}</figcaption></figure>`).join("")}
       <button class="cs-next" data-next="${next.id}">
         <div><span class="mono faint">Next project</span><div class="t">${next.title}</div></div>
         <span class="mono">→</span>
       </button>`;
+    wireFilms();
     if (!cs.classList.contains("is-open")) lastFocus = document.activeElement;
     cs.classList.add("is-open");
     document.body.classList.add("is-locked");
@@ -855,6 +869,31 @@
     if (push) history.pushState({ cs: id }, "", `#case-${id}`);
     document.title = `${p.fullTitle || p.title} · Andrea Merella`;
     Audio.page(i);
+  }
+  // Tall films with sound: nothing but the poster loads until one is tapped, and only one plays at a time.
+  function filmsHTML(p) {
+    return `<section class="cs-films" aria-labelledby="films-title">
+        <h3 id="films-title">${p.filmsTitle}</h3>
+        <div class="films-row" tabindex="0" role="group" aria-labelledby="films-title">${p.films.map((f) => `<figure class="film">
+          <div class="film-box"><video src="${asset(f.src)}" poster="${asset(f.poster)}" playsinline preload="none" aria-label="${p.title} film: ${f.name}"></video><button class="film-play" aria-label="Play ${f.name}, ${f.time}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></div>
+          <figcaption><span>${f.name}</span><span class="mono faint">${f.time}</span></figcaption></figure>`).join("")}</div>
+        <p class="films-note">${p.filmsNote}</p>
+      </section>`;
+  }
+  function wireFilms() {
+    const vids = $$(".film video", csBody);
+    vids.forEach((v) => {
+      const box = v.parentElement;
+      $(".film-play", box).addEventListener("click", () => { v.controls = true; v.play().catch(() => {}); v.focus({ preventScroll: true }); box.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); });
+      v.addEventListener("play", () => {
+        vids.forEach((o) => { if (o !== v) o.pause(); });
+        box.classList.add("is-on");
+        Audio.hush(true);                 // the site's own sound steps aside
+        if (playing) src.pause();
+      });
+      v.addEventListener("pause", () => { if (vids.every((o) => o.paused)) Audio.hush(false, 0.3); });
+      v.addEventListener("ended", () => { v.controls = false; box.classList.remove("is-on"); v.load(); });
+    });
   }
   function closeCase(push = true) {
     if (!cs.classList.contains("is-open")) return;

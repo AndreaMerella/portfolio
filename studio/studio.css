@@ -540,6 +540,19 @@ em { font-style: normal; color: var(--accent); }
 .cs-media.contain > img { object-fit: contain; }
 .cs-clip { margin: 48px 0 0; }
 .cs-clip figcaption { margin-top: 12px; font-size: 12px; letter-spacing: 0.02em; }
+.cs-films { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+.cs-films h3 { margin: 0 0 24px; font-size: clamp(26px, 2.8vw, 40px); font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+.films-row { display: flex; gap: var(--gap); margin-inline: calc(var(--pad) * -1); padding: 4px var(--pad) 16px; scroll-padding-inline: var(--pad); overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
+.film { flex: 0 0 clamp(210px, 21vw, 250px); margin: 0; scroll-snap-align: start; }
+.film-box { position: relative; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 4px; background: #000; }
+.film-box video { width: 100%; height: 100%; object-fit: contain; }
+.film-play { position: absolute; inset: 0; display: grid; place-items: end start; width: 100%; padding: 14px; cursor: pointer; }
+.film-play svg { width: 48px; height: 48px; padding: 13px; border-radius: 50%; background: #fff; fill: #000; transition: transform 0.3s var(--ease); }
+.film-play:hover svg { transform: scale(1.1); }
+.film-play:focus-visible { outline-offset: -4px; }
+.film-box.is-on .film-play { display: none; }
+.film figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; font-size: 17px; font-weight: 600; }
+.films-note { margin: 8px 0 0; max-width: 62ch; font-size: 15.5px; color: var(--mute); }
 .cs-cols { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); margin-top: 48px; }
 .cs-cols .txt { grid-column: 1 / span 7; font-size: 19px; line-height: 1.55; }
 .cs-cols .txt p { margin: 0 0 1em; }
