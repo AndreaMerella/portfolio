@@ -180,7 +180,13 @@
         "Kids level up across skill trees and keep a photo journal as proof of each mission. Parents get a protected dashboard to add missions and set screen-time reminders. A schools edition maps the missions to the Dutch core curriculum. No account, no tracking, everything stays on the device.",
         "The trailer was made with AI video, starting from real screenshots of the app."
       ],
-      highlights: ["50 missions · 7 districts · Dutch & English", "Junior and senior modes", "Photo journal & skill trees", "Parent dashboard · schools edition", "No account, no tracking, offline"]
+      highlights: ["50 missions · 7 districts · Dutch & English", "Junior and senior modes", "Photo journal & skill trees", "Parent dashboard · schools edition", "No account, no tracking, offline"],
+      filmsTitle: "The film, in two languages",
+      filmsNote: "Tap to play, with sound. The app screens are real, the city is rendered in 3D, the music is synthesised and the voice-overs are AI.",
+      films: [
+        { src: "media/amsterdam-film-en.mp4", poster: "media/amsterdam-film-en-poster.webp", name: "English", time: "1:23" },
+        { src: "media/amsterdam-film-nl.mp4", poster: "media/amsterdam-film-nl-poster.webp", name: "Nederlands", time: "1:24" }
+      ]
     },
     {
       id: "grifone", title: "Grifone Spotter", accent: "#e5002a",
