@@ -84,7 +84,12 @@
         "Download the plugin and app for <a href=\"https://github.com/AndreaMerella/NOKT/releases/download/app-latest/NOKT-macOS.zip\">macOS</a>, <a href=\"https://github.com/AndreaMerella/NOKT/releases/download/app-latest/NOKT-Windows.zip\">Windows</a> or <a href=\"https://github.com/AndreaMerella/NOKT/releases/download/app-latest/NOKT-Linux.zip\">Linux</a>, or <a href=\"https://nokt.live/\" target=\"_blank\" rel=\"noopener\">open it in the browser</a>.",
         "NOKT grew out of DRIS_LAB, my earlier playground for beats and generative visuals."
       ],
-      highlights: ["VST3 · AU · standalone · browser", "One sound becomes four voices", "Seven styles · RANDOM writes a new piece", "Live code is the score", "Seamless loop export · MIDI · works offline", "Video export for reels · 9:16 or 16:9"],
+      highlights: ["VST3 · AU · standalone · browser", "One sound becomes four voices", "Ten styles · RANDOM writes a new piece", "Live code is the score", "Seamless loop export · MIDI · works offline", "Video export for reels · 9:16 or 16:9"],
+      filmsTitle: "What is NOKT?",
+      filmsNote: "Tap to play, with sound. The whole instrument in just over a minute, from the presets to the plugin and the radio.",
+      films: [
+        { src: "media/nokt-film-tour.mp4", poster: "media/nokt-film-tour-poster.webp", name: "The tour", time: "1:16" }
+      ],
       clips: [{ src: "media/nokt-video-export.mp4", poster: "media/nokt-video-export-poster.webp", caption: "A clip made with NOKT’s VIDEO export: the preset LULLABY CORE at 174 BPM, recorded straight from the app." }]
     },
     {
