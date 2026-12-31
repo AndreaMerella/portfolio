@@ -75,7 +75,7 @@
       role: "Concept, sound design & development",
       stack: "C++17 · JUCE · QuickJS · Web Audio · AudioWorklet · PWA",
       url: "https://nokt.live/", urlLabel: "Open NOKT",
-      media: { kind: "logo", src: "media/nokt-logo.svg", alt: "NOKT" },
+      media: { kind: "video", src: "media/nokt-video-export.mp4", poster: "media/nokt-video-export-poster.webp" },
       caseMedia: { kind: "img", src: "media/nokt-plugin.webp", alt: "The NOKT plugin window" },
       body: [
         "NOKT is an instrument and plugin. It takes one sound (rain, surf, an electric piano, a choir, a breakbeat, your own file or your microphone) and carves it into four playable voices. Chords play on top, a patch of effects reshapes it while it plays, and a few lines of live code are the score.",
@@ -232,7 +232,7 @@
       highlights: ["Virtual architecture", "Custom wearables & collectibles", "Multi-chain distribution"]
     }
   ];
-  const FEATURED = ["vngrd", "grappolo", "explorer"];
+  const FEATURED = ["vngrd", "nokt", "explorer"];
   const FILTERS = [["all", "All"], ["sound", "Sound"], ["interactive", "Interactive"], ["product", "Product"], ["web", "Web"]];
   const byId = Object.fromEntries(PROJECTS.map((p) => [p.id, p]));
   const pad2 = (n) => String(n).padStart(2, "0");
