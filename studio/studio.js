@@ -75,7 +75,7 @@
       role: "Concept, sound design & development",
       stack: "C++17 · JUCE · QuickJS · Web Audio · AudioWorklet · PWA",
       url: "https://nokt.live/", urlLabel: "Open NOKT",
-      media: { kind: "video", src: "media/nokt-video-export.mp4", poster: "media/nokt-video-export-poster.webp" },
+      media: { kind: "logo", src: "media/nokt-logo.svg", alt: "NOKT" },
       caseMedia: { kind: "img", src: "media/nokt-plugin.webp", alt: "The NOKT plugin window" },
       body: [
         "NOKT is an instrument and plugin. It takes one sound (rain, surf, an electric piano, a choir, a breakbeat, your own file or your microphone) and carves it into four playable voices. Chords play on top, a patch of effects reshapes it while it plays, and a few lines of live code are the score.",
