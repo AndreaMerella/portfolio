@@ -285,6 +285,22 @@ em { font-style: normal; color: var(--accent); }
 .frame, .preview .slot, .cs-media, .row .thumb { container-type: inline-size; }
 .logo-plate { width: 100%; height: 100%; display: grid; place-items: center; background: #070605; }
 .logo-plate img { width: 62%; height: auto !important; position: static !important; object-fit: contain !important; }
+/* NOKT: every 7 s the moon beats twice, sends out a ring and its shadow goes once round. It swells under the pointer. */
+.nokt-logo { width: 62%; height: auto; overflow: visible; }
+.nokt-logo .moon, .nokt-logo .beat, .nokt-logo .shade, .nokt-logo .ring { transform-box: fill-box; transform-origin: center; }
+.nokt-logo .shade { transform-origin: calc(50% - 9px) calc(50% + 7px); }   /* the centre of the moon, seen from the shadow */
+.nokt-logo .moon { transition: transform 0.5s var(--spring); }
+.nokt-logo .beat { animation: nokt-beat 7s ease-out infinite; }
+.nokt-logo .shade { animation: nokt-shade 7s cubic-bezier(0.6, 0, 0.2, 1) infinite; }
+.nokt-logo .ring { fill: none; stroke: #ff4a00; stroke-width: 2; opacity: 0; animation: nokt-ring 7s ease-out infinite; }
+.nokt-logo .ring.touch { animation: none; }
+a:is(:hover, :focus-visible) .nokt-logo .moon { transform: scale(1.12); }
+a:is(:hover, :focus-visible) .nokt-logo .ring.touch { animation: nokt-touch 1.4s ease-out infinite; }
+@keyframes nokt-beat { 0%, 24%, 100% { transform: scale(1); } 4% { transform: scale(1.13); } 9% { transform: scale(1.01); } 13% { transform: scale(1.08); } }
+@keyframes nokt-shade { 0%, 4% { transform: rotate(0); } 40%, 100% { transform: rotate(360deg); } }
+@keyframes nokt-ring { 0%, 3% { transform: scale(1); opacity: 0; } 5% { opacity: 0.8; } 30%, 100% { transform: scale(2.3); opacity: 0; } }
+@keyframes nokt-touch { 0% { transform: scale(1.1); opacity: 0.7; } 100% { transform: scale(2.1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .nokt-logo * { animation: none !important; transition: none !important; } }
 
 /* ---------- Services ---------- */
 .services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }

@@ -75,7 +75,7 @@
       role: "Concept, sound design & development",
       stack: "C++17 · JUCE · QuickJS · Web Audio · AudioWorklet · PWA",
       url: "https://nokt.live/", urlLabel: "Open NOKT",
-      media: { kind: "logo", src: "media/nokt-logo.svg", alt: "NOKT" },
+      media: { kind: "nokt" },
       caseMedia: { kind: "img", src: "media/nokt-plugin.webp", alt: "The NOKT plugin window" },
       body: [
         "NOKT is an instrument and plugin. It takes one sound (rain, surf, an electric piano, a choir, a breakbeat, your own file or your microphone) and carves it into four playable voices. Chords play on top, a patch of effects reshapes it while it plays, and a few lines of live code are the score.",
@@ -280,6 +280,13 @@
     if (m.kind === "img") {
       const style = m.bg ? ` style="background:${m.bg}"` : "";
       return `<img src="${asset(m.src)}" alt="${m.alt || p.title}" loading="lazy" decoding="async"${style}>`;
+    }
+    if (m.kind === "nokt") {   // the logo drawn in the page, so its moon can move (studio.css, .nokt-logo)
+      return `<div class="logo-plate"><svg class="nokt-logo" viewBox="-4 -8 503.1 116" role="img" aria-label="NOKT">
+        <circle class="ring" cx="197.8" cy="50" r="53"/><circle class="ring touch" cx="197.8" cy="50" r="53"/>
+        <path fill="#fff" d="M42.40 0L94.27 71.60L94.27 0L118.67 0L118.67 100L86.93 100L34.13 26.93L34.13 100L9.73 100L9.73 0M299.60 100L276.93 100L276.93 0L302 0L302 66.13L354.40 0L381.07 0L346.67 42.13L382.40 100L353.87 100L330.80 61.60M389.60 22.27L389.60 0L492.67 0L492.67 22.27L453.73 22.27L453.73 100L428.53 100L428.53 22.27"/>
+        <g class="moon"><g class="beat"><circle cx="197.8" cy="50" r="53" fill="#ff4a00"/><circle class="shade" cx="206.8" cy="43" r="39.485" fill="#070605"/></g></g>
+      </svg></div>`;
     }
     if (m.kind === "logo") {
       return `<div class="logo-plate"><img src="${asset(m.src)}" alt="${m.alt}" loading="lazy"></div>`;
