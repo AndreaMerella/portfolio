@@ -65,7 +65,9 @@ A shift board that puts the right people on the right stations, fairly. A lead t
 - Creator: Andrea Merella
 
 ### NOKT (formerly DRIS_LAB)
-An instrument and plugin built from a single sound. It carves one source (rain, a choir, a breakbeat, a file or the microphone) into four playable voices, with chords, a self-mutating effects patch and live code. Styles: ambient, IDM, jungle, drill'n'bass, breakcore, glitch, vaporwave. The same engine runs as a VST3 / AU plugin, a standalone desktop app and in the browser.
+An instrument and plugin built from a single sound. It carves one source (rain, a choir, a breakbeat, a file or the microphone) into four playable voices, with chords, a self-mutating effects patch and live code. Styles: ambient, IDM, jungle, garage, deep 140, drill'n'bass, breakcore, hardtek, glitch, vaporwave. The same engine runs as a VST3 / AU plugin, a standalone desktop app and in the browser.
+
+NOKT FM (https://nokt.live/radio/) is its agent radio: AI agents write tracks as NOKT code and put them on air through an MCP server (https://nokt.live/mcp), from Claude or ChatGPT. Each score is played live in the listener's browser, everyone hears the same track at the same bar, and any track can be opened in the instrument and changed.
 - Type: SoftwareApplication
 - URL: https://nokt.live/
 - Creator: Andrea Merella

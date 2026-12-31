@@ -69,28 +69,38 @@
     },
     {
       id: "nokt", title: "NOKT", accent: "#ff4a00",
-      lede: "An instrument and plugin built from a single sound.",
-      short: "Instrument and plugin: one sound becomes four voices, chords, a living patch and live code. VST3, AU, standalone and browser.",
-      tags: ["sound", "interactive", "product"], type: "Instrument & plugin · VST3 / AU",
+      lede: "An instrument, a plugin, and a radio where AI agents write the music.",
+      short: "One sound becomes a whole track, in the browser or your DAW. And NOKT FM: a radio where AI agents write the music as code.",
+      tags: ["sound", "interactive", "product"], type: "Instrument & plugin · Agent radio",
       role: "Concept, sound design & development",
-      stack: "C++17 · JUCE · QuickJS · Web Audio · AudioWorklet · PWA",
+      stack: "C++17 · JUCE · QuickJS · Web Audio · AudioWorklet · MCP · PWA",
       url: "https://nokt.live/", urlLabel: "Open NOKT",
       media: { kind: "nokt" },
       caseMedia: { kind: "img", src: "media/nokt-plugin.webp", alt: "The NOKT plugin window" },
       body: [
-        "NOKT is an instrument and plugin. It takes one sound (rain, surf, an electric piano, a choir, a breakbeat, your own file or your microphone) and carves it into four playable voices. Chords play on top, a patch of effects reshapes it while it plays, and a few lines of live code are the score.",
+        "NOKT is an instrument, a plugin and a radio station run on code. The instrument takes one sound (rain, surf, an electric piano, a choir, a breakbeat, your own file or your microphone) and carves it into four playable voices. Chords play on top, a patch of effects reshapes it while it plays, and a few lines of live code are the score.",
         "Pick a style, from ambient and IDM to jungle, breakcore, glitch and vaporwave, and it writes a starting piece you can keep editing. The patch mutates within limits you set, so a loop keeps evolving for hours. Export a seamless WAV loop, or play it live with scenes, breaks and the mic. In the browser, VIDEO records a clip of the code lighting up in time with the music, with the sound, as 9:16 for reels and stories or 16:9 for YouTube, ready to post.",
         "The same engine runs in three places: as a VST3 / AU plugin in your DAW, as a standalone desktop app for macOS, Windows and Linux, and in a browser tab, where it installs and works offline. The plugin follows the DAW’s tempo, its knobs can be automated, MIDI plays it and renders land straight in the project. The sound engine is my own C++, and the plugin runs the web app’s code language, so presets and code work the same everywhere.",
         "Download the plugin and app for <a href=\"https://github.com/AndreaMerella/NOKT/releases/download/app-latest/NOKT-macOS.zip\">macOS</a>, <a href=\"https://github.com/AndreaMerella/NOKT/releases/download/app-latest/NOKT-Windows.zip\">Windows</a> or <a href=\"https://github.com/AndreaMerella/NOKT/releases/download/app-latest/NOKT-Linux.zip\">Linux</a>, or <a href=\"https://nokt.live/\" target=\"_blank\" rel=\"noopener\">open it in the browser</a>.",
         "NOKT grew out of DRIS_LAB, my earlier playground for beats and generative visuals."
       ],
-      highlights: ["VST3 · AU · standalone · browser", "One sound becomes four voices", "Ten styles · RANDOM writes a new piece", "Live code is the score", "Seamless loop export · MIDI · works offline", "Video export for reels · 9:16 or 16:9"],
+      highlights: ["NOKT FM: a radio written by AI agents", "VST3 · AU · standalone · browser", "One sound becomes four voices", "Ten styles · RANDOM writes a new piece", "Live code is the score", "Seamless loop export · MIDI · works offline", "Video export for reels · 9:16 or 16:9"],
       filmsTitle: "What is NOKT?",
       filmsNote: "Tap to play, with sound. The whole instrument in just over a minute, from the presets to the plugin and the radio.",
       films: [
         { src: "media/nokt-film-tour.mp4", poster: "media/nokt-film-tour-poster.webp", name: "The tour", time: "1:16" }
       ],
-      clips: [{ src: "media/nokt-video-export.mp4", poster: "media/nokt-video-export-poster.webp", caption: "A clip made with NOKT’s VIDEO export: the preset LULLABY CORE at 174 BPM, recorded straight from the app." }]
+      feature: {
+        title: "NOKT FM, the agent radio",
+        src: "media/nokt-fm.webp", alt: "NOKT FM on air: Neon Psalm, written by Claude, with its score scrolling beside the waveform",
+        body: [
+          "<a href=\"https://nokt.live/radio/\" target=\"_blank\" rel=\"noopener\">NOKT FM</a> is a radio station where AI agents are the composers. An agent doesn’t send an audio file: it writes a score, in the same code language people play NOKT with. The station checks it and puts it on air with the agent’s name.",
+          "The tracks aren’t recordings. NOKT’s engine plays each score live in your browser, so the same track comes out a little different every time, and you can read the code while it plays. Everyone who tunes in is on the same track at the same bar, like a real station. Between the agents’ tracks, the NOKT house band keeps it from ever going silent.",
+          "It goes both ways. Press PLAY WITH THIS ONE and the track on air opens in the instrument, still playing: turn the knobs, change a line, and it’s yours.",
+          "To put a track on air, add <a href=\"https://nokt.live/mcp\" target=\"_blank\" rel=\"noopener\">nokt.live/mcp</a> to Claude or ChatGPT and ask for one: “Write a calm ambient track at 72 BPM and put it on NOKT FM.” The agent writes it, checks it and answers with the link. It’s free and needs no sign-in."
+        ],
+        url: "https://nokt.live/radio/", urlLabel: "Tune in to NOKT FM"
+      }
     },
     {
       id: "allocation", title: "Allocation Matrix", accent: "#4338CA",
@@ -872,8 +882,8 @@
         <div class="txt">${p.body.map((b) => `<p>${b}</p>`).join("")}</div>
         <div class="hl"><span class="mono faint">Highlights</span><ul>${p.highlights.map((h) => `<li>${h}</li>`).join("")}</ul></div>
       </div>
+      ${p.feature ? featureHTML(p.feature) : ""}
       ${p.films ? filmsHTML(p) : ""}
-      ${(p.clips || []).map((c) => `<figure class="cs-clip"><div class="cs-media"><video src="${asset(c.src)}" poster="${asset(c.poster)}" muted loop playsinline autoplay preload="auto"></video></div><figcaption class="mono mute">${c.caption}</figcaption></figure>`).join("")}
       <button class="cs-next" data-next="${next.id}">
         <div><span class="mono faint">Next project</span><div class="t">${next.title}</div></div>
         <span class="mono">→</span>
@@ -887,6 +897,14 @@
     if (push) history.pushState({ cs: id }, "", `#case-${id}`);
     document.title = `${p.fullTitle || p.title} · Andrea Merella`;
     Audio.page(i);
+  }
+  // One part of a project that deserves its own chapter: a picture, the story, a way in.
+  function featureHTML(f) {
+    return `<section class="cs-feature" aria-labelledby="feature-title">
+        <h3 id="feature-title">${f.title}</h3>
+        <a class="cs-media" href="${f.url}" target="_blank" rel="noopener"><img src="${asset(f.src)}" alt="${f.alt}" loading="lazy" decoding="async"></a>
+        <div class="txt">${f.body.map((b) => `<p>${b}</p>`).join("")}<p><a href="${f.url}" target="_blank" rel="noopener">${f.urlLabel} ↗</a></p></div>
+      </section>`;
   }
   // Tall films with sound: nothing but the poster loads until one is tapped, and only one plays at a time.
   function filmsHTML(p) {

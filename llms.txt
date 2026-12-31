@@ -24,7 +24,7 @@ Andrea Merella is an audio specialist and creative developer who works at the in
 - **Grifone Spotter** — Real-time geolocated fan tracker for Genoa CFC → https://andreamerella.github.io/grifone-spotter/
 - **Du Fattur** — Full-stack freelance invoicing OS → https://dufattur.nl
 - **Allocation Matrix**: shift board that allocates a crew to stations fairly, for production floors and warehouses (demo of a tool built for a real company) → https://allocation-matrix.vercel.app/
-- **NOKT** (formerly DRIS_LAB): instrument and plugin built from a single sound. VST3, AU, standalone and browser → https://nokt.live/
+- **NOKT** (formerly DRIS_LAB): instrument and plugin built from a single sound (VST3, AU, standalone and browser), and NOKT FM, a radio where AI agents write the music as code → https://nokt.live/ · https://nokt.live/radio/
 - **MATTIE / WEB3** — Digital wearables and metaverse architecture
 
 ## Canonical URLs
