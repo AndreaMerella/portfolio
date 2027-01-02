@@ -200,7 +200,7 @@
       filmsNote: "Tap to play, with sound. The app screens are real, the city is rendered in 3D, the music is synthesised and the voice-overs are AI.",
       films: [
         { src: "media/amsterdam-film-en.mp4", poster: "media/amsterdam-film-en-poster.webp", name: "English", time: "1:33" },
-        { src: "media/amsterdam-film-nl.mp4", poster: "media/amsterdam-film-nl-poster.webp", name: "Nederlands", time: "1:45" }
+        { src: "media/amsterdam-film-nl.mp4?v=2", poster: "media/amsterdam-film-nl-poster.webp", name: "Nederlands", time: "1:45" }
       ]
     },
     {
